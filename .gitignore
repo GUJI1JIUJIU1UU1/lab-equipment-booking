@@ -1,0 +1,16 @@
+# Local credentials, conversations awaiting redaction and personal BMAD overrides
+.env
+.env.*
+!.env.example
+evidence/private/
+*.user.toml
+
+# Local dependencies, caches and editor settings
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.DS_Store
+Thumbs.db
