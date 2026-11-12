@@ -1,0 +1,2823 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "实验室共享设备预约与使用管理系统：接口契约",
+    "version": "5.0.0",
+    "description": "四模块共同开发的接口设计。定义请求、响应、权限及业务约束；交付进度与联调可用性由对应任务记录维护。角色为admin和user，业务成功同时检查HTTP状态与JSON code（健康检查按status字段判断）。"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "接口根地址；由联调环境统一配置"
+    }
+  ],
+  "paths": {
+    "/lab/health": {
+      "get": {
+        "operationId": "公共_get_lab_health",
+        "summary": "运行检查",
+        "tags": [
+          "公共"
+        ],
+        "description": "",
+        "x-story-id": "基础",
+        "x-roles": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "服务健康状态；status=UP表示服务正常。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "UP"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/overview": {
+      "get": {
+        "operationId": "公共_get_lab_overview",
+        "summary": "项目入口信息",
+        "tags": [
+          "公共"
+        ],
+        "description": "",
+        "x-story-id": "基础",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "projectName": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "admin",
+                                "user"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "operationId": "A_post_login",
+        "summary": "登录",
+        "tags": [
+          "A"
+        ],
+        "description": "",
+        "x-story-id": "US-01",
+        "x-roles": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "token": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg",
+                        "token"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register": {
+      "post": {
+        "operationId": "A_post_register",
+        "summary": "注册普通用户",
+        "tags": [
+          "A"
+        ],
+        "description": "注册普通用户；角色由服务端固定为user，不接受客户端指定管理员权限。",
+        "x-story-id": "US-01",
+        "x-roles": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/captchaImage": {
+      "get": {
+        "operationId": "A_get_captchaImage",
+        "summary": "验证码配置",
+        "tags": [
+          "A"
+        ],
+        "description": "",
+        "x-story-id": "US-01",
+        "x-roles": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "captchaEnabled": {
+                          "type": "boolean"
+                        },
+                        "uuid": {
+                          "type": "string"
+                        },
+                        "img": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg",
+                        "captchaEnabled"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "operationId": "A_post_logout",
+        "summary": "退出",
+        "tags": [
+          "A"
+        ],
+        "description": "",
+        "x-story-id": "US-01",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/getInfo": {
+      "get": {
+        "operationId": "A_get_getInfo",
+        "summary": "当前身份与权限",
+        "tags": [
+          "A"
+        ],
+        "description": "",
+        "x-story-id": "US-03",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "user": {
+                          "$ref": "#/components/schemas/User"
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "admin",
+                              "user"
+                            ]
+                          }
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg",
+                        "user",
+                        "roles",
+                        "permissions"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/getRouters": {
+      "get": {
+        "operationId": "A_get_getRouters",
+        "summary": "当前角色可见菜单",
+        "tags": [
+          "A"
+        ],
+        "description": "",
+        "x-story-id": "US-03",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "菜单节点，包含path、component、meta、children等字段。"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/system/user/profile": {
+      "get": {
+        "operationId": "A_get_system_user_profile",
+        "summary": "本人资料",
+        "tags": [
+          "A"
+        ],
+        "description": "返回登录用户本人的资料。",
+        "x-story-id": "US-02",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/User"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      },
+      "put": {
+        "operationId": "A_put_system_user_profile",
+        "summary": "修改本人资料",
+        "tags": [
+          "A"
+        ],
+        "description": "仅更新本人允许编辑的资料字段；身份与角色不可通过此接口修改。",
+        "x-story-id": "US-02",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/accounts/users": {
+      "get": {
+        "operationId": "A_get_lab_accounts_users",
+        "summary": "用户管理列表",
+        "tags": [
+          "A"
+        ],
+        "description": "管理员查询用户列表。",
+        "x-story-id": "US-03",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ManagedUser"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/accounts/users/{userId}/status": {
+      "put": {
+        "operationId": "A_put_lab_accounts_users_userId_status",
+        "summary": "启用停用普通用户",
+        "tags": [
+          "A"
+        ],
+        "description": "管理员启用或停用普通用户；管理员账号受保护。停用后已有令牌的后续受保护请求应被拒绝。",
+        "x-story-id": "US-03",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "0",
+                      "1"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/equipment": {
+      "get": {
+        "operationId": "B_get_lab_equipment",
+        "summary": "设备目录",
+        "tags": [
+          "B"
+        ],
+        "description": "按名称与状态筛选设备，返回data数组。",
+        "x-story-id": "US-05",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Equipment"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": ""
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "",
+                "AVAILABLE",
+                "MAINTENANCE"
+              ]
+            },
+            "description": ""
+          }
+        ]
+      },
+      "post": {
+        "operationId": "B_post_lab_equipment",
+        "summary": "新增设备",
+        "tags": [
+          "B"
+        ],
+        "description": "",
+        "x-story-id": "US-04",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Equipment"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/reservations/mine": {
+      "get": {
+        "operationId": "C_get_lab_reservations_mine",
+        "summary": "我的预约",
+        "tags": [
+          "C"
+        ],
+        "description": "按登录身份查询本人预约，返回data数组；管理员查询时同样只返回本人记录。",
+        "x-story-id": "US-08",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Reservation"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/reservations/pending": {
+      "get": {
+        "operationId": "C_get_lab_reservations_pending",
+        "summary": "待审批列表",
+        "tags": [
+          "C"
+        ],
+        "description": "管理员查询可处理的待审批预约；按统一规则处理已到开始时间的待审批记录。",
+        "x-story-id": "US-09",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Reservation"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/usage": {
+      "get": {
+        "operationId": "D_get_lab_usage",
+        "summary": "使用记录",
+        "tags": [
+          "D"
+        ],
+        "description": "普通用户查询本人使用记录，管理员可查询全部，返回data数组；组合筛选与分页使用/lab/usage/search。",
+        "x-story-id": "US-11",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Usage"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/usage/statistics": {
+      "get": {
+        "operationId": "D_get_lab_usage_statistics",
+        "summary": "全量基础统计",
+        "tags": [
+          "D"
+        ],
+        "description": "管理员查询不限定日期的汇总数据；日期筛选与设备排名使用/lab/usage/statistics/range。",
+        "x-story-id": "US-12",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Totals"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        }
+      }
+    },
+    "/lab/equipment/{equipmentId}": {
+      "get": {
+        "operationId": "B_get_lab_equipment_equipmentId",
+        "summary": "设备详情",
+        "tags": [
+          "B"
+        ],
+        "description": "",
+        "x-story-id": "US-05",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Equipment"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "equipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "B_put_lab_equipment_equipmentId",
+        "summary": "修改设备",
+        "tags": [
+          "B"
+        ],
+        "description": "",
+        "x-story-id": "US-04",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Equipment"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "equipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentEdit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/equipment/{equipmentId}/status": {
+      "put": {
+        "operationId": "B_put_lab_equipment_equipmentId_status",
+        "summary": "修改维护状态",
+        "tags": [
+          "B"
+        ],
+        "description": "",
+        "x-story-id": "US-06",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Equipment"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "equipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "AVAILABLE",
+                      "MAINTENANCE"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/equipment/{equipmentId}/availability": {
+      "get": {
+        "operationId": "B_get_lab_equipment_equipmentId_availability",
+        "summary": "单日24槽",
+        "tags": [
+          "B"
+        ],
+        "description": "",
+        "x-story-id": "US-06",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Availability"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "equipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          }
+        ]
+      }
+    },
+    "/lab/reservations": {
+      "post": {
+        "operationId": "C_post_lab_reservations",
+        "summary": "提交预约",
+        "tags": [
+          "C"
+        ],
+        "description": "成功code200；冲突code409/bizCode=SLOT_CONFLICT。userId由身份取得，slotEnd服务端计算。",
+        "x-story-id": "US-07",
+        "x-roles": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Reservation"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReservationInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/reservations/{reservationId}": {
+      "get": {
+        "operationId": "C_get_lab_reservations_reservationId",
+        "summary": "预约详情",
+        "tags": [
+          "C"
+        ],
+        "description": "普通用户仅本人，管理员全部。",
+        "x-story-id": "US-08",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Reservation"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/lab/reservations/{reservationId}/cancel": {
+      "post": {
+        "operationId": "C_post_lab_reservations_reservationId_cancel",
+        "summary": "取消本人预约",
+        "tags": [
+          "C"
+        ],
+        "description": "",
+        "x-story-id": "US-08",
+        "x-roles": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Reservation"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/lab/reservations/{reservationId}/review": {
+      "put": {
+        "operationId": "C_put_lab_reservations_reservationId_review",
+        "summary": "通过或驳回",
+        "tags": [
+          "C"
+        ],
+        "description": "",
+        "x-story-id": "US-09",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Reservation"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/usage/start/{reservationId}": {
+      "post": {
+        "operationId": "D_post_lab_usage_start_reservationId",
+        "summary": "开始本人使用",
+        "tags": [
+          "D"
+        ],
+        "description": "",
+        "x-story-id": "US-10",
+        "x-roles": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/UsageDetail"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/lab/usage/{usageId}/finish": {
+      "post": {
+        "operationId": "D_post_lab_usage_usageId_finish",
+        "summary": "结束本人使用",
+        "tags": [
+          "D"
+        ],
+        "description": "",
+        "x-story-id": "US-10",
+        "x-roles": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/UsageDetail"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "usageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lab/usage/search": {
+      "get": {
+        "operationId": "D_get_lab_usage_search",
+        "summary": "分页筛选使用记录",
+        "tags": [
+          "D"
+        ],
+        "description": "user只能本人；日期对同时出现、至多31天，按预约开始的上海日期。",
+        "x-story-id": "US-11",
+        "x-roles": [
+          "admin",
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Usage"
+                          }
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg",
+                        "rows",
+                        "total"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          },
+          {
+            "name": "equipmentId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "仅admin允许"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "IN_USE",
+                "COMPLETED"
+              ]
+            },
+            "description": ""
+          },
+          {
+            "name": "pageNum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": ""
+          }
+        ]
+      }
+    },
+    "/lab/usage/statistics/range": {
+      "get": {
+        "operationId": "D_get_lab_usage_statistics_range",
+        "summary": "日期统计与设备排名",
+        "tags": [
+          "D"
+        ],
+        "description": "",
+        "x-story-id": "US-12",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/Statistics"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              400,
+              401,
+              403,
+              404,
+              409,
+              500,
+              503,
+              601
+            ]
+          },
+          "msg": {
+            "type": "string"
+          },
+          "bizCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "msg"
+        ]
+      },
+      "Empty": {
+        "type": "object",
+        "properties": {}
+      },
+      "LoginInput": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "writeOnly": true
+          },
+          "code": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "ProfileInput": {
+        "type": "object",
+        "properties": {
+          "nickName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "phonenumber": {
+            "type": "string",
+            "maxLength": 11
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        "required": [
+          "nickName"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "userName": {
+            "type": "string"
+          },
+          "nickName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phonenumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1"
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "userName"
+        ]
+      },
+      "ManagedUser": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "userName": {
+            "type": "string"
+          },
+          "nickName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "user"
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "userName",
+          "role",
+          "status"
+        ]
+      },
+      "Equipment": {
+        "type": "object",
+        "properties": {
+          "equipmentId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "MAINTENANCE"
+            ]
+          }
+        },
+        "required": [
+          "equipmentId",
+          "code",
+          "name",
+          "location",
+          "description",
+          "status"
+        ]
+      },
+      "EquipmentInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "location"
+        ]
+      },
+      "EquipmentEdit": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "name",
+          "location"
+        ]
+      },
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "equipmentName": {
+            "type": "string"
+          },
+          "applicantName": {
+            "type": "string"
+          },
+          "slotStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "slotEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "CANCELLED",
+              "EXPIRED"
+            ]
+          }
+        },
+        "required": [
+          "reservationId",
+          "equipmentName",
+          "applicantName",
+          "slotStart",
+          "slotEnd",
+          "purpose",
+          "status"
+        ]
+      },
+      "ReservationInput": {
+        "type": "object",
+        "properties": {
+          "equipmentId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "slotStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "equipmentId",
+          "slotStart",
+          "purpose"
+        ]
+      },
+      "Usage": {
+        "type": "object",
+        "properties": {
+          "usageId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "equipmentName": {
+            "type": "string"
+          },
+          "applicantName": {
+            "type": "string"
+          },
+          "actualStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actualEnd": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_USE",
+              "COMPLETED"
+            ]
+          }
+        },
+        "required": [
+          "usageId",
+          "equipmentName",
+          "applicantName",
+          "actualStart",
+          "actualEnd",
+          "durationSeconds",
+          "status"
+        ]
+      },
+      "UsageDetail": {
+        "type": "object",
+        "properties": {
+          "usageId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "reservationId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "actualStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actualEnd": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_USE",
+              "COMPLETED"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "usageId",
+          "reservationId",
+          "actualStart",
+          "actualEnd",
+          "durationSeconds",
+          "status",
+          "notes"
+        ]
+      },
+      "Totals": {
+        "type": "object",
+        "properties": {
+          "reservationCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approvedCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completedUsageCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalUsageSeconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "reservationCount",
+          "approvedCount",
+          "completedUsageCount",
+          "totalUsageSeconds"
+        ]
+      },
+      "Slot": {
+        "type": "object",
+        "properties": {
+          "slotStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "slotEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "FREE",
+              "OCCUPIED",
+              "MAINTENANCE",
+              "PAST"
+            ]
+          }
+        },
+        "required": [
+          "slotStart",
+          "slotEnd",
+          "state"
+        ]
+      },
+      "ReviewInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "APPROVE"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "REJECT"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "action",
+              "reason"
+            ]
+          }
+        ]
+      },
+      "Availability": {
+        "type": "object",
+        "properties": {
+          "equipmentId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string",
+            "enum": [
+              "Asia/Shanghai"
+            ]
+          },
+          "serverNow": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          }
+        },
+        "required": [
+          "equipmentId",
+          "date",
+          "timezone",
+          "serverNow",
+          "slots"
+        ]
+      },
+      "Statistics": {
+        "type": "object",
+        "properties": {
+          "dateFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "dateTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/Totals"
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "equipmentId": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "equipmentName": {
+                  "type": "string"
+                },
+                "completedUsageCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "totalUsageSeconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reservationCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "approvedCount": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "dateFrom",
+          "dateTo",
+          "totals",
+          "equipment"
+        ]
+      }
+    }
+  }
+}
