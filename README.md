@@ -1,133 +1,147 @@
-# 软件项目管理课程项目
+# 实验室共享设备平台：成员 A 完整源码
 
-项目处于选题阶段。仓库已配置 BMAD v6.12.1，并为课程交付物预留了位置。当前的文档表头和空目录表示待开展的工作。
+覆盖 **US-01 / Story 1.1、US-02 / Story 1.2、US-03 / Story 1.3**。采用 Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8，包含前后端、认证公共组件、数据库迁移、自动化测试和联调脚本。
 
-## BMAD 开发环境
+原始工作区没有业务代码，本交付为可独立启动的 A 模块基线。团队集成时合并为一个 Spring Boot 应用、一个 Vue 应用、同一个 MySQL 数据库；B/C/D 在此基础上接入设备、预约、使用业务。
 
-本仓库使用 Codex 作为 AI 编程工具。BMAD 的角色、工作流和配置随 Git 分发，安装版本见[项目安装清单](_bmad/_config/manifest.yaml)。下表区分本机实测版本和队友电脑的配置要求。
+## 1. 目录
 
-| 工具 | Windows 实测版本 | 用途与要求 |
-| --- | --- | --- |
-| BMAD Core、BMad Method | 6.12.1 | 与讲义版本一致。克隆本仓库后即可使用已有项目配置。 |
-| Node.js / npm | 24.18.0 / 11.16.0 | 安装或重配 BMAD 时使用 `npx`，官方安装器要求 Node.js 20.12 及以上。 |
-| Python | 3.12.9 | BMAD 配置脚本要求 Python 3.11 及以上。本项目在 [`.python-version`](.python-version) 中固定已验证的 3.12.9。 |
-| uv | 0.11.28 | 运行 BMAD 的 Python 脚本，按脚本声明准备依赖。 |
-| Git | 2.55.0.windows.2 | 克隆仓库、协作提交和查看产物历史。 |
-
-### 每台开发机首次配置
-
-准备 Git 和可用的 Codex，克隆仓库并进入含本 README 的目录。已有 uv 的电脑可直接执行下面的命令。新电脑可按[官方安装说明](https://docs.astral.sh/uv/getting-started/installation/)安装 uv；已装 pipx 的电脑也可用 `pipx install uv==0.11.28` 安装本项目实测版本。
-
-以下命令适用于 Windows PowerShell 和 Linux 终端。uv 在项目根目录读取 `.python-version`，优先使用本机可用的匹配解释器；首次使用可能需要联网获取 Python 或脚本依赖。
-
-```shell
-uv --version
-uv run --python 3.12.9 python --version
-uv run _bmad/scripts/resolve_config.py --project-root . --key core.communication_language
-uv run .agents/skills/bmad-sprint-planning/scripts/sprint_plan.py validate --status-file _bmad-output/implementation-artifacts/sprint-status.yaml
+```text
+backend/
+  pom.xml
+  src/main/java/com/lab/share/auth/
+    config/             安全配置、UTC时钟、管理员首次初始化
+    controller/         A模块接口、健康检查
+    dto/                白名单请求字段、响应模型、输入校验
+    entity/             用户、登录会话
+    exception/          统一JSON错误
+    repository/         用户查询、行锁、会话撤销
+    security/           JWT、数据库会话、CurrentUser
+    service/            注册、登录、资料、启停事务
+  src/main/resources/db/migration/V1__accounts_and_sessions.sql
+  src/test/             接口集成测试与独立H2测试库
+frontend/
+  src/api/              公共Bearer请求和错误处理
+  src/stores/           身份、角色、令牌状态
+  src/router/           登录/管理员路由检查
+  src/views/            登录、注册、资料、用户管理
+docs/
+  contracts/openapi.json
+  A-module-handoff.md
+  verification.md
+scripts/
+  start-backend.ps1     从本地.env读取配置后启动
+  smoke.mjs             真实部署的HTTP检查
+compose.yaml            可选MySQL 8开发环境
+.env.example            本地配置模板
 ```
 
-版本检查应显示 `Python 3.12.9`，配置检查应返回 `Chinese`。最后一条会按冲刺脚本声明的依赖准备独立环境，加载 `ruamel.yaml` 并校验状态文件。`"ok": true` 表示脚本执行成功。选题阶段的空表会同时返回 `"valid": false` 和 `development_status is empty`；实际冲刺开始后，校验结果取决于表的内容。其他技能的依赖在首次使用时按需准备。
+## 2. 准备环境
 
-用 Codex 打开仓库根目录，在新会话的技能菜单中选择 `bmad-help`。它能读取当前项目并给出工作流建议，即完成接入。本地运行只需配置本机；如果在实验室服务器上实际运行 Codex 或脚本，再在服务器自己的用户目录克隆仓库，执行同一组命令。
+- JDK **17**、Maven **3.9+**。
+- Node.js **22.18+**（或24）、npm。
+- MySQL **8.0+**；也可用 Docker Compose 启动交付中的 MySQL。
 
-### 业务应用的环境
+分别打开 `frontend` 与 `backend`，不需要若依基础项目。复制 `.env.example` 为 `.env`，填入自己的 DB_PASSWORD、MYSQL_ROOT_PASSWORD、JWT_SECRET、ADMIN_PASSWORD。JWT_SECRET 至少32字节，可用下面命令生成后保存到本地 `.env`：
 
-当前处于选题阶段，尚无业务应用依赖。BMAD 的脚本通过 `uv run` 使用各自声明的依赖，无需手工激活虚拟环境。若业务应用选用 Python，将在实现阶段提交它自己的依赖清单或锁文件，并在“运行与测试”中记录业务环境的安装与启动命令。
+```bash
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+```
 
-<details>
-<summary>在空目录重建同版本 BMAD 配置</summary>
+`.env` 已加入忽略规则。没有内置管理员密码。首次启动指定 ADMIN_USERNAME、ADMIN_PASSWORD 创建管理员；以后可移除这两个环境变量。重启不重设已有管理员密码，也不把同名普通用户提升为管理员。
 
-从空目录重建时，准备 Node.js 20.12+ 和 npm，在目标目录运行官方安装器，选择 BMad Method 模块及 Codex 集成。已有仓库携带安装结果。上游首页还列出 v7 预览版的 Skills CLI 和插件市场入口，本项目沿用讲义的 v6.12.1 安装路径。
+### 已有 MySQL
+
+创建独立数据库 `lab_share`，字符集 utf8mb4、引擎 InnoDB，给应用账号该库的建表、索引、查询和写入权限。将 `.env` 中 DB_URL 改为实际地址。Flyway 自动执行 V1 迁移，Hibernate 只校验表结构，不自动改表。
+
+### Docker MySQL（可选）
+
+在项目根目录执行：
+
+```bash
+docker compose up -d mysql
+```
+
+默认映射本机3307，与已有3306服务分开；`.env.example` 的 DB_URL 已匹配此端口。数据使用持久卷，修改 `.env` 不会重设已初始化卷内的数据库密码。
+
+## 3. 启动
+
+Windows PowerShell，在项目根目录执行：
 
 ```powershell
-npx.cmd --yes bmad-method@6.12.1 install
+./scripts/start-backend.ps1
 ```
 
-Linux 使用 `npx --yes bmad-method@6.12.1 install`。
+脚本把本地 `.env` 的允许项加载到后端进程环境，再运行 Maven。也可在 IDE 的运行配置中设置环境变量，从 `LabShareApplication` 启动。
 
-[BMAD v6.12.1 安装说明](https://github.com/bmad-code-org/BMAD-METHOD/blob/v6.12.1/docs/start/install-bmad.md) · [uv 脚本环境说明](https://docs.astral.sh/uv/guides/scripts/)
+Linux/macOS 在终端或 IDE 配置 DB_URL、DB_USERNAME、DB_PASSWORD、JWT_SECRET、ADMIN_USERNAME、ADMIN_PASSWORD 后执行：
 
-</details>
+```bash
+cd backend
+mvn spring-boot:run
+```
 
-## 仓库目录
+另开终端：
 
-| 目录 | 用途 |
-| --- | --- |
-| [`.agents/skills/`](.agents/skills/) | Codex 从这里读取 BMAD 的角色和工作流。每个技能有自己的目录，入口文件是 `SKILL.md`。 |
-| [`_bmad/`](_bmad/) | BMAD 的运行配置、模块清单和配套脚本。子目录说明见下方。 |
-| [`_bmad-output/`](_bmad-output/) | 团队在 BMAD 流程中形成的项目文档。`project-context.md` 位于这一层，供不同角色共用。 |
-| ↳ [`planning-artifacts/`](_bmad-output/planning-artifacts/) | 规划文档，包括产品简报、需求规格、架构决策和史诗。 |
-| ↳ [`planning-artifacts/stories/`](_bmad-output/planning-artifacts/stories/) | 用户故事、前置依赖和验收条件。每个故事对应一项可以单独验收的用户目标。 |
-| ↳ [`implementation-artifacts/`](_bmad-output/implementation-artifacts/) | 实施阶段的记录，目前预留了冲刺状态文件。 |
-| [`evidence/`](evidence/) | 关键 AI 会话的原始证据，包括提示词、追问和答复。根目录的决策日志记录团队依据这些答复作出的判断。 |
-| [`src/`](src/) | 业务应用的源代码。 |
-| [`tests/`](tests/) | 业务应用的自动化测试，包括故事验收和非功能需求验证。 |
-| [`demo/`](demo/) | 最终演示录屏的位置。 |
-| [`third-party/`](third-party/) | 随项目分发的第三方许可文件，目前包含 BMAD 的许可证。 |
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
-<details>
-<summary>展开查看 <code>_bmad/</code> 各子目录</summary>
+访问 `http://localhost:5173`。后端为 `http://localhost:8080`。开发服务器将前端 `/api` 请求转发到后端并去掉该前缀；后端业务路径仍按契约使用 `/login`、`/lab/...`。
 
-| 路径 | 用途 |
-| --- | --- |
-| [`_config/`](_bmad/_config/) | 安装清单。`manifest.yaml` 记录版本、模块和适配工具，同目录的 CSV 列出技能、文件和帮助条目。 |
-| [`core/`](_bmad/core/) | BMAD 通用模块的配置和帮助目录。 |
-| [`bmm/`](_bmad/bmm/) | BMad Method 方法模块的配置和工作流目录，包含规划与实施产物的默认位置。 |
-| [`core/v6-shims/`](_bmad/core/v6-shims/) 和 [`bmm/v6-shims/`](_bmad/bmm/v6-shims/) | 两个模块各自的旧版技能名称兼容说明。 |
-| [`custom/`](_bmad/custom/) | 团队共享的自定义配置。目前的对话语言和文档语言为中文。 |
-| [`scripts/`](_bmad/scripts/) | BMAD 自带的 Python 脚本，用于读取配置、准备工作流和维护过程记录。 |
-| [`render/`](_bmad/render/) | 工作流运行时生成的临时文件。 |
+生产前端运行 `npm run build`，部署 dist，并将 `/api` 反向代理到后端，为 Vue history 路由设置 index.html 回退。后端用 `mvn package` 生成可运行 JAR。生产环境使用 HTTPS 与独立环境密钥。
 
-基础配置文件位于 [`_bmad/config.toml`](_bmad/config.toml)。
+## 4. 功能和接口
 
-</details>
-
-<details>
-<summary>展开查看 <code>.agents/skills/</code> 中的角色和工作流</summary>
-
-以下名称均省略共同前缀 `bmad-`。例如，`prd` 对应 `.agents/skills/bmad-prd/`。
-
-| 用途 | 技能目录与职责 |
-| --- | --- |
-| AI 角色 | `agent-analyst` 分析业务，`agent-pm` 梳理产品需求，`agent-architect` 设计架构，`agent-dev` 负责开发，`agent-ux-designer` 设计交互。 |
-| 选题与调研 | `brainstorming` 收集想法，`forge-idea` 质疑并检验早期设想，`deep-recon` 调研具体问题，`prfaq` 从预期用户价值反推产品设想。 |
-| 需求与设计 | `product-brief` 形成产品简报，`prd` 编写需求规格，`ux` 描述交互，`architecture` 记录架构决策，`spec` 提炼实现规格，`project-context` 维护项目约定。 |
-| 拆分与排期 | `create-epics-and-stories` 拆分史诗和故事，`sprint-planning` 检查开工条件并生成冲刺状态。 |
-| 开发与验证 | `build` 实现工作项，`build-auto` 自动执行开发流程，`code-review` 评审代码，`qa-generate-e2e-tests` 生成端到端测试，`walkthrough` 帮助人工核验改动。 |
-| 变更与复盘 | `correct-course` 分析中途变更，`retrospective` 汇总已完成工作的结果和经验。 |
-| 通用支持 | `help` 查找适用流程，`customize` 调整配置，`party-mode` 汇集多个角色的意见，`advanced-elicitation` 深入检视已有回答，`review` 审阅指定材料。 |
-
-技能内部按需带有 `steps/`（执行步骤）、`templates/`（模板）、`references/`（参考说明）、`assets/`（配套资料）、`agents/`（角色定义）、`types/`（调研类型）或 `review-prompts/`（评审提示词）。其中的 `scripts/tests/` 和 `fixtures/` 用于测试技能自身；课程项目的业务测试位于仓库根目录的 [`tests/`](tests/)。
-
-</details>
-
-## 课程讲义第 33 页 · 十项产物
-
-| 序号 | 产物与位置 | 内容 |
+| 故事 | 方法与路径 | 返回/权限 |
 | --- | --- | --- |
-| 1 | [产品简报 · product-brief.md](_bmad-output/planning-artifacts/product-brief.md) | 问题、目标用户、成功度量和范围外事项。 |
-| 2 | [需求规格 · PRD.md](_bmad-output/planning-artifacts/PRD.md) | 带编号的功能需求（FR）、可测的非功能需求（NFR）及范围边界。 |
-| 3 | [架构文档 · architecture.md](_bmad-output/planning-artifacts/architecture.md) | 架构决策记录（ADR），包括采用方案、被否决的备选方案及理由。 |
-| 4 | [史诗 · epics.md](_bmad-output/planning-artifacts/epics.md) · [用户故事 · stories/](_bmad-output/planning-artifacts/stories/README.md) | 史诗归纳用户目标，故事把目标拆为有明确验收条件的工作项。 |
-| 5 | [项目约定 · project-context.md](_bmad-output/project-context.md) | 技术栈和版本，以及不同角色在实现、评审时共同遵循的规则。 |
-| 6 | [冲刺状态 · sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) | 跟踪故事的实际状态，Git 提交历史保留状态变化。 |
-| 7 | [源码 · src/](src/) · [测试 · tests/](tests/) | 业务实现、可复跑的测试，以及各项非功能需求的验证依据。 |
-| 8 | [人机决策日志 · decision-log.md](decision-log.md) | AI 建议、团队的判断与依据、受影响的产物和事后验证，对应原始记录见[会话证据索引](evidence/README.md)。 |
-| 9 | [项目复盘 · retrospective.md](retrospective.md) | 度量结果、实验 A 的规划深度对照结论、实验 B 的变更影响分析。 |
-| 10 | [项目首页 · README.md](README.md) · [演示录屏 · demo/](demo/) | 首页汇集运行方式、团队分工和 AI 使用声明，录屏目录用于存放 10 分钟演示。 |
+| US-01 | POST `/register` | 仅创建user；code/msg |
+| US-01 | POST `/login` | 顶层token |
+| US-01 | GET `/captchaImage` | captchaEnabled=false，当前关闭验证码 |
+| US-01 | POST `/logout` | 撤销当前会话 |
+| US-02 | GET `/system/user/profile` | data为本人资料 |
+| US-02 | PUT `/system/user/profile` | 仅nickName/email/phonenumber/sex |
+| US-03 | GET `/getInfo` | 顶层user/roles/permissions |
+| US-03 | GET `/getRouters` | data菜单数组 |
+| US-03 | GET `/lab/accounts/users` | 仅admin；data数组 |
+| US-03 | PUT `/lab/accounts/users/{userId}/status` | 仅admin；管理员受保护 |
+| 公共 | GET `/lab/health` | 公开，status=UP |
+| 公共 | GET `/lab/overview` | 登录后返回项目名与角色 |
 
-## 运行与测试
+未知写入字段返回400：注册提交role、修改资料提交userId/status/password均被拒绝。注册用户名为3～30位字母/数字/下划线，转为小写；密码8～64字符，UTF-8至多72字节。手机号可空或为11位大陆手机号；邮箱可空或符合邮箱格式。
 
-业务应用尚未实现。
+成功HTTP状态与JSON code均为200。错误使用对应非2xx状态与相同code：未认证401、越权403、不存在404、用户名重复409。一般数据库错误不会被伪装成用户名重复。
 
-## 团队分工
+## 5. 安全与一致性
 
-| 成员 | 职责 | 贡献 |
-| --- | --- | --- |
+密码使用BCrypt；JWT使用HS256，默认2小时有效，可通过 TOKEN_TTL 配置，最多7天。auth_session只保存令牌SHA-256摘要、用户ID、过期时间。每次受保护请求同时检查签名、数据库会话、账号状态。
 
-## AI 使用声明
+退出撤销当前会话；停用在同一事务内撤销该用户全部会话。重新启用必须重新登录，旧令牌不会恢复。相同数据库与密钥支持多实例，重启不丢失有效会话。每小时清理过期会话。
 
-仓库初始化和文档骨架整理使用了 Codex。BMAD 版本为 6.12.1。初始化所用模型的具体版本未记录。
+登录签发与启停锁定同一用户行；资料更新重新锁定并只改白名单字段，避免旧身份快照覆盖启停状态。不提供删除用户接口，保留历史关联的userId。B/C/D继续按共同约定实现设备→预约的锁顺序。
 
-BMAD 自带文件适用[上游许可证](third-party/BMAD-LICENSE.txt)。
+## 6. 测试和交接
+
+```bash
+cd backend
+mvn test
+```
+
+默认测试使用内存H2的MySQL模式，执行同一Flyway迁移，不连接本地MySQL，不需要真实管理员密码。
+
+```bash
+cd frontend
+npm run build
+```
+
+真实后端启动后，在项目根目录运行：
+
+```bash
+node scripts/smoke.mjs
+```
+
+如果设置 SMOKE_ADMIN_USERNAME、SMOKE_ADMIN_PASSWORD，脚本追加启停与旧令牌失效检查。只操作其新建的合成测试账号，保留该账号；输出检查数量与账号名，不输出令牌。建议使用独立联调环境。
+
+实际结果见 [验证记录](docs/verification.md)；B/C/D接入方式和共享契约补充见 [A模块交接说明](docs/A-module-handoff.md)。
