@@ -605,3 +605,23 @@ td {
     font-size: 31px;
   }
 }
+
+.equipment-filters, .equipment-actions { display:flex; gap:16px; align-items:end; flex-wrap:wrap; }
+.equipment-filters { padding:20px; }
+.equipment-filters label, .equipment-form label { display:grid; gap:8px; color:#44605a; font-size:13px; }
+.equipment-filters input, .equipment-filters select, .equipment-form input, .equipment-form textarea { padding:10px; border:1px solid #dce5e1; border-radius:6px; background:white; color:#244a40; font:inherit; }
+.equipment-form { max-width:680px; padding:28px; display:grid; gap:20px; }
+.equipment-form input:disabled { background:#edf1ef; }
+.equipment-form small { color:#71847b; }
+.equipment-description, .equipment-availability { padding:24px; margin-bottom:24px; }
+.equipment-description p { white-space:pre-wrap; overflow-wrap:anywhere; }
+.equipment-availability h2, .equipment-description h2 { font-size:18px; }
+.equipment-table { overflow-x:auto; }
+.slot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.slot-card { display:grid; gap:8px; padding:16px; border:1px solid #dce5e1; border-radius:8px; font-size:13px; }
+.slot-card.FREE { background:#edf6e9; color:#34654d; }
+.slot-card.OCCUPIED { background:#fff0d9; color:#805f2a; }
+.slot-card.MAINTENANCE { background:#f8e8e5; color:#8d4e44; }
+.slot-card.PAST { background:#f0f2f1; color:#74827c; }
+.availability-legend { font-size:12px; color:#71847b; }
+@media(max-width:580px) { .sidebar { display:flex; width:100%; position:static; padding:12px; } .app-shell { flex-direction:column; } .sidebar .brand, .sidebar .nav-label, .sidebar-bottom { display:none; } .equipment-filters { padding:12px; } }

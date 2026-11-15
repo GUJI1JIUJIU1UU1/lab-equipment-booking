@@ -32,6 +32,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler({
     ConstraintViolationException.class,
+    org.springframework.web.bind.MissingServletRequestParameterException.class,
     MethodArgumentTypeMismatchException.class,
     HttpMessageNotReadableException.class,
     HttpRequestMethodNotSupportedException.class

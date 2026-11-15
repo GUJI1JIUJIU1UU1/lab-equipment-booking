@@ -28,6 +28,10 @@ const router = createRouter({
       component: () => import("../views/UserManagementView.vue"),
       meta: { admin: true },
     },
+    { path: "/equipment", name: "equipment", component: () => import("../views/EquipmentListView.vue") },
+    { path: "/equipment/new", name: "equipment-create", component: () => import("../views/EquipmentFormView.vue"), meta: { admin: true } },
+    { path: "/equipment/:id/edit", name: "equipment-edit", component: () => import("../views/EquipmentFormView.vue"), meta: { admin: true } },
+    { path: "/equipment/:id", name: "equipment-detail", component: () => import("../views/EquipmentDetailView.vue") },
     { path: "/:pathMatch(.*)*", redirect: "/profile" },
   ],
 });

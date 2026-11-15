@@ -1,8 +1,8 @@
-# 实验室共享设备平台：成员 A 完整源码
+# 实验室共享设备平台
 
-覆盖 **US-01 / Story 1.1、US-02 / Story 1.2、US-03 / Story 1.3**。采用 Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8，包含前后端、认证公共组件、数据库迁移、自动化测试和联调脚本。
+本分支覆盖 A 的 **US-01～03** 和 B 的 **US-04～06**。采用 Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8，包含前后端、认证公共组件、数据库迁移、自动化测试和联调脚本。
 
-原始工作区没有业务代码，本交付为可独立启动的 A 模块基线。团队集成时合并为一个 Spring Boot 应用、一个 Vue 应用、同一个 MySQL 数据库；B/C/D 在此基础上接入设备、预约、使用业务。
+B 的设备目录、数据库迁移、复验命令和联调边界见 [B 模块交接](docs/B-module-handoff.md)。B 模块使用 Codex CLI 0.169.0 和 gpt-6.1-sol，详见[会话证据索引](evidence/README.md)。
 
 ## 1. 目录
 

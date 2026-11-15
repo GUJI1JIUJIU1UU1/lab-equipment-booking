@@ -1,1 +1,6 @@
-development_status: {}
+# B 分支自测后进入评审。全组门禁和跨模块验收仍由团队确认。
+development_status:
+  epic-2: in-progress
+  2-1-equipment-maintenance: review
+  2-2-equipment-search: review
+  2-3-equipment-availability: review

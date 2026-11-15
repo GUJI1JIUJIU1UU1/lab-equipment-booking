@@ -8,7 +8,7 @@ const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
 const pageTitle = computed(() =>
-  route.name === "users" ? "用户管理" : "个人资料",
+  route.path.startsWith("/equipment") ? "设备信息与时段" : route.name === "users" ? "用户管理" : "个人资料",
 );
 const logoutError = ref("");
 async function signOut() {
@@ -36,13 +36,14 @@ async function signOut() {
       <RouterLink v-if="auth.isAdmin" class="nav-item" to="/system/user"
         ><UsersRound :size="17" />用户管理</RouterLink
       >
+      <RouterLink class="nav-item" to="/equipment">设备目录</RouterLink>
       <div class="sidebar-bottom">
         <span class="status-dot"></span><span>服务已连接</span>
       </div>
     </aside>
     <main class="main-area">
       <header class="topbar">
-        <div class="breadcrumb">账户与权限 <span>/</span> {{ pageTitle }}</div>
+        <div class="breadcrumb">实验室平台 <span>/</span> {{ pageTitle }}</div>
         <div class="top-user">
           <span class="avatar">{{
             auth.user?.nickName?.slice(0, 1) || "U"
