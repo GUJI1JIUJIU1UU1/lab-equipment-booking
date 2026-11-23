@@ -1,0 +1,4 @@
+sampled_at_utc,expired_count,pending_count,total_count,round,note
+<YYYY-MM-DDTHH:MM:SS.ffffffZ>,0,101,101,before,启动验收应用前
+<YYYY-MM-DDTHH:MM:SS.ffffffZ>,100,1,101,first_batch,首轮定时任务后
+<YYYY-MM-DDTHH:MM:SS.ffffffZ>,101,0,101,second_batch,下一轮定时任务后
