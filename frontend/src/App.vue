@@ -1,14 +1,24 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { LogOut, ShieldCheck, UserRound, UsersRound } from "lucide-vue-next";
+import { CalendarDays, ClipboardCheck, LogOut, ShieldCheck, UserRound, UsersRound } from "lucide-vue-next";
 import { useAuthStore } from "./stores/auth";
 
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
 const pageTitle = computed(() =>
-  route.path.startsWith("/equipment") ? "设备信息与时段" : route.name === "users" ? "用户管理" : "个人资料",
+  route.path.startsWith("/equipment")
+    ? "设备信息与时段"
+    : route.name === "reservations"
+      ? "我的预约"
+      : route.name === "reservations-manage"
+        ? "预约管理"
+        : route.name === "reservations-pending"
+          ? "待审批预约"
+          : route.name === "users"
+            ? "用户管理"
+            : "个人资料",
 );
 const logoutError = ref("");
 async function signOut() {
@@ -37,6 +47,12 @@ async function signOut() {
         ><UsersRound :size="17" />用户管理</RouterLink
       >
       <RouterLink class="nav-item" to="/equipment">设备目录</RouterLink>
+      <RouterLink v-if="!auth.isAdmin" class="nav-item" to="/reservations"
+        ><CalendarDays :size="17" />我的预约</RouterLink
+      >
+      <RouterLink v-if="auth.isAdmin" class="nav-item" to="/reservations/manage"
+        ><ClipboardCheck :size="17" />预约管理</RouterLink
+      >
       <div class="sidebar-bottom">
         <span class="status-dot"></span><span>服务已连接</span>
       </div>

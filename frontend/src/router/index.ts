@@ -32,6 +32,9 @@ const router = createRouter({
     { path: "/equipment/new", name: "equipment-create", component: () => import("../views/EquipmentFormView.vue"), meta: { admin: true } },
     { path: "/equipment/:id/edit", name: "equipment-edit", component: () => import("../views/EquipmentFormView.vue"), meta: { admin: true } },
     { path: "/equipment/:id", name: "equipment-detail", component: () => import("../views/EquipmentDetailView.vue") },
+    { path: "/reservations", name: "reservations", component: () => import("../views/MyReservationsView.vue") },
+    { path: "/reservations/manage", name: "reservations-manage", component: () => import("../views/AdminReservationManageView.vue"), meta: { admin: true } },
+    { path: "/reservations/pending", name: "reservations-pending", component: () => import("../views/AdminReservationsView.vue"), meta: { admin: true } },
     { path: "/:pathMatch(.*)*", redirect: "/profile" },
   ],
 });

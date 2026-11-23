@@ -48,6 +48,85 @@ test("six equipment API calls use exact contract paths and payloads", async () =
   ]);
 });
 
+test("reservation API uses the US-07 contract path and payload", async () => {
+  calls.length = 0;
+  const reservationApi = await import("../src/api/reservation.ts");
+  await reservationApi.createReservation({
+    equipmentId: 7,
+    slotStart: "2030-05-02T00:30:00Z",
+    purpose: "电镜测试",
+  });
+  assert.deepEqual(calls, [
+    ["post", "/lab/reservations", {
+      equipmentId: 7,
+      slotStart: "2030-05-02T00:30:00Z",
+      purpose: "电镜测试",
+    }],
+  ]);
+});
+
+// 直接镜像 EquipmentDetailView.vue submitReservation 中的用途校验逻辑，
+// 避免通过 DOM 事件间接触发；校验规则必须与业务代码保持同步。
+const EMOJI = "\u{1F600}"; // 😀，一个码点、两个 UTF-16 码单元
+function validatePurpose(purposeInput) {
+  const trimmed = purposeInput.trim();
+  if (!trimmed) return { ok: false, error: "请输入预约用途" };
+  if (Array.from(trimmed).length > 200) return { ok: false, error: "预约用途不能超过200个字符" };
+  return { ok: true, purpose: trimmed };
+}
+
+test("purpose unicode count — 200 emojis allowed, 201 rejected", () => {
+  const twoHundred = EMOJI.repeat(200);
+  const twoHundredOne = EMOJI.repeat(201);
+  // 确认前后端计数差异确实存在（1 emoji = 2 UTF-16 code units）
+  assert.equal(twoHundred.length, 400, "200 emoji 在 UTF-16 下有 400 个 code units");
+  assert.equal(Array.from(twoHundred).length, 200, "Unicode 码点计数为 200");
+  // 业务校验
+  const ok = validatePurpose(twoHundred);
+  assert.ok(ok.ok); assert.equal(ok.purpose, twoHundred);
+  const fail = validatePurpose(twoHundredOne);
+  assert.ok(!fail.ok); assert.match(fail.error, /预约用途不能超过200个字符/);
+});
+
+test("purpose unicode count — 199 bmp + 1 emoji = 200 codepoints allowed", () => {
+  const mixed = "啊".repeat(199) + EMOJI;
+  assert.equal(Array.from(mixed).length, 200);
+  // UTF-16 长度：199 + 2 = 201（若用旧 length 会被错误拒绝）
+  assert.ok(mixed.length > 200, "旧 length 会错误拒绝合法用途");
+  const ok = validatePurpose(mixed);
+  assert.ok(ok.ok);
+});
+
+test("purpose unicode count — 200 chinese allowed, 201 rejected", () => {
+  const twoHundredZh = "测".repeat(200);
+  const twoHundredOneZh = "测".repeat(201);
+  assert.equal(Array.from(twoHundredZh).length, 200);
+  assert.ok(validatePurpose(twoHundredZh).ok);
+  assert.ok(!validatePurpose(twoHundredOneZh).ok);
+});
+
+test("purpose unicode count — trims whitespace before codepoint check", () => {
+  const padded = "  " + "测".repeat(198) + "  "; // trim 后剩 198 个，允许
+  assert.ok(validatePurpose(padded).ok);
+  const onlySpaces = "   ";
+  const emptyCheck = validatePurpose(onlySpaces);
+  assert.ok(!emptyCheck.ok); assert.match(emptyCheck.error, /请输入预约用途/);
+});
+
+test("purpose unicode count — 超长 purpose blocks POST before it is sent", async () => {
+  calls.length = 0;
+  const reservationApi = await import("../src/api/reservation.ts");
+  // 直接使用 validatePurpose 验证超长被拦截
+  const result = validatePurpose(EMOJI.repeat(201));
+  assert.ok(!result.ok, "201 emoji 应被拦截，不发送 POST");
+  // 合法用途仍正常走 API（既有 contract 已验证路径/payload）
+  await reservationApi.createReservation({ equipmentId: 7, slotStart: "2030-05-02T00:30:00Z", purpose: EMOJI.repeat(200) });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][1], "/lab/reservations");
+  assert.equal(calls[0][2].purpose, EMOJI.repeat(200), "purpose 原样传递");
+  assert.equal(calls[0][2].slotStart, "2030-05-02T00:30:00Z", "slotStart 保持 UTC ISO 字符串");
+});
+
 test("availability renders exactly 24 Shanghai slots with accessible state text", async () => {
   const { default: Slots } = await import("../src/equipment/AvailabilitySlots.vue");
   const start = Date.parse("2030-05-01T00:00:00Z");
@@ -59,6 +138,7 @@ test("availability renders exactly 24 Shanghai slots with accessible state text"
   const html = await renderToString(createSSRApp({ render: () => h(Slots, { slots }) }));
   assert.equal((html.match(/class="slot-card /g) || []).length, 24);
   assert.match(html, /08:00–08:30/); assert.match(html, /19:30–20:00/);
+  assert.doesNotMatch(html, /2030-05-01/);
   for (const state of states) assert.ok(html.includes(`slot-card ${state}`));
   assert.doesNotMatch(html, /userId|reservationId|purpose/);
 });

@@ -4,3 +4,11 @@ development_status:
   2-1-equipment-maintenance: review
   2-2-equipment-search: review
   2-3-equipment-availability: review
+  epic-3: in-progress
+  # US-07 六项 Story 验收标准已满足：H2 35 项通过、真实 MySQL 10 并发×20 轮历史执行通过（原始终端输出未单独留存）；2026-11-23。
+  3-1-reservation-submit: done
+  3-2-reservation-query-cancel: done
+  # US-09 两轮需求已完成，93 项后端、44 项前端测试通过；B1–B6 浏览器人工验收与 B7 后端自动化 404 防泄露测试通过（2026-11-23）。
+  3-3-reservation-review: done
+  epic-3-retrospective: optional
+last_updated: 2026-11-23

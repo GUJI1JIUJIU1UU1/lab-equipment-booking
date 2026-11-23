@@ -1534,6 +1534,85 @@
       }
     },
     "/lab/reservations": {
+      "get": {
+        "operationId": "C_get_lab_reservations",
+        "summary": "预约总览",
+        "tags": [
+          "C"
+        ],
+        "description": "管理员查询全部预约，默认返回全部五种状态；支持按单一状态筛选。仅 PENDING 可批准或驳回。",
+        "x-story-id": "US-09",
+        "x-roles": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP200不一定成功。先判断JSON code；成功200，业务/权限错误使用非200 code。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200,
+                          "enum": [
+                            200
+                          ]
+                        },
+                        "msg": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Reservation"
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "msg"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED",
+                "CANCELLED",
+                "EXPIRED"
+              ]
+            },
+            "description": "不传表示全部状态；非法值返回 400。"
+          }
+        ]
+      },
       "post": {
         "operationId": "C_post_lab_reservations",
         "summary": "提交预约",
@@ -2525,6 +2604,12 @@
               "CANCELLED",
               "EXPIRED"
             ]
+          },
+          "reviewReason": {
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true,
+            "description": "仅 REJECTED 预约返回驳回原因；其他状态不返回该字段。普通用户仅能看到本人预约的驳回原因。"
           }
         },
         "required": [

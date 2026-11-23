@@ -1,8 +1,10 @@
 # 实验室共享设备平台
 
-本分支覆盖 A 的 **US-01～03** 和 B 的 **US-04～06**。采用 Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8，包含前后端、认证公共组件、数据库迁移、自动化测试和联调脚本。
+本分支覆盖 A 的 **US-01～03**、B 的 **US-04～06** 和 C 的 **US-07～09**。采用 Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8，包含前后端、认证公共组件、数据库迁移、自动化测试和联调脚本。
 
 B 的设备目录、数据库迁移、复验命令和联调边界见 [B 模块交接](docs/B-module-handoff.md)。B 模块使用 Codex CLI 0.169.0 和 gpt-6.1-sol，详见[会话证据索引](evidence/README.md)。
+
+C 的预约提交（US-07）、我的预约与取消/过期（US-08）、审批与管理员预约管理（US-09）复用同一前后端技术栈（Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8），验收记录见 `_bmad-output/implementation-artifacts/acceptance/`，决策见 `decision-log.md`。C 模块开发使用 GitHub Copilot（原始导出会话见 `chat.md`，模型版本未在导出中记录）与 TRAE（本轮审查与收尾），模型版本未记录。
 
 ## 1. 目录
 
@@ -135,6 +137,22 @@ mvn test
 cd frontend
 npm run build
 ```
+
+### C 模块复验与验收入口
+
+以下为 C 模块复验命令；既有执行结果以各 Story 最终验收归档为准。
+
+```bash
+mvn -f backend/pom.xml "-Dtest=ReservationIntegrationTest,ReservationReviewIntegrationTest,ReservationAdminQueryIntegrationTest" test
+cd frontend
+npm test
+npx vue-tsc -b
+npm run build
+```
+
+- [US-07 最终验收](_bmad-output/implementation-artifacts/acceptance/us07/final-acceptance.md)：预约提交、冲突控制及 MySQL 10×20 历史证据说明。
+- [US-08 最终验收](_bmad-output/implementation-artifacts/acceptance/us08/final-acceptance.md)：本人查询、取消、过期及隔离验收保留事项。
+- [US-09 最终验收](_bmad-output/implementation-artifacts/acceptance/us09/final-acceptance.md)：审批、管理员预约管理及 B1–B7 证据分类。
 
 真实后端启动后，在项目根目录运行：
 

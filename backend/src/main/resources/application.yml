@@ -2,7 +2,7 @@ server:
   port: ${SERVER_PORT:8080}
 spring:
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/lab_share?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/lab_share?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&preserveInstants=true&useSSL=false}
     username: ${DB_USERNAME:lab_app}
     password: ${DB_PASSWORD:}
   jpa:

@@ -9,6 +9,16 @@ export interface Envelope<T> {
   roles?: string[];
   permissions?: string[];
 }
+
+export class HttpError extends Error {
+  status?: number;
+
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = "HttpError";
+    this.status = status;
+  }
+}
 export interface User {
   userId: number;
   userName: string;
@@ -32,7 +42,9 @@ http.interceptors.response.use(
     if (body?.code !== 200) {
       if (body?.code === 401)
         window.dispatchEvent(new Event("lab:unauthorized"));
-      return Promise.reject(new Error(body?.msg || "响应格式错误"));
+      return Promise.reject(
+        new HttpError(body?.msg || "响应格式错误", body?.code),
+      );
     }
     return response;
   },
@@ -44,7 +56,10 @@ http.interceptors.response.use(
       window.dispatchEvent(new Event("lab:unauthorized"));
     }
     return Promise.reject(
-      new Error(error.response?.data?.msg || error.message || "网络请求失败"),
+      new HttpError(
+        error.response?.data?.msg || error.message || "网络请求失败",
+        error.response?.status,
+      ),
     );
   },
 );

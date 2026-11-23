@@ -618,10 +618,42 @@ td {
 .equipment-availability h2, .equipment-description h2 { font-size:18px; }
 .equipment-table { overflow-x:auto; }
 .slot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
-.slot-card { display:grid; gap:8px; padding:16px; border:1px solid #dce5e1; border-radius:8px; font-size:13px; }
+.slot-card { display:grid; gap:8px; padding:16px; border:1px solid #dce5e1; border-radius:8px; font-size:13px; text-align:left; font-family:inherit; }
+.slot-card.FREE { cursor:pointer; }
 .slot-card.FREE { background:#edf6e9; color:#34654d; }
 .slot-card.OCCUPIED { background:#fff0d9; color:#805f2a; }
 .slot-card.MAINTENANCE { background:#f8e8e5; color:#8d4e44; }
 .slot-card.PAST { background:#f0f2f1; color:#74827c; }
 .availability-legend { font-size:12px; color:#71847b; }
 @media(max-width:580px) { .sidebar { display:flex; width:100%; position:static; padding:12px; } .app-shell { flex-direction:column; } .sidebar .brand, .sidebar .nav-label, .sidebar-bottom { display:none; } .equipment-filters { padding:12px; } }
+
+.reservation-filter { display:grid; gap:8px; color:#44605a; font-size:13px; }
+.reservation-filter select { padding:9px 12px; border:1px solid #dce5e1; border-radius:6px; background:#fff; color:#244a40; font:inherit; }
+.reservation-actions { display:flex; gap:14px; align-items:center; white-space:nowrap; }
+.table-action.danger { color:#bc5c55; }
+.table-action.danger:hover { color:#9c4038; }
+.table-action:disabled { opacity:0.5; cursor:not-allowed; }
+.reservation-status { display:inline-flex; align-items:center; padding:4px 9px; border-radius:5px; font-size:11px; font-weight:700; }
+.reservation-status.PENDING { background:#fff0d9; color:#805f2a; }
+.reservation-status.APPROVED { background:#edf6e9; color:#34654d; }
+.reservation-status.CANCELLED { background:#f0f2f1; color:#74827c; }
+.reservation-status.REJECTED { background:#f8e8e5; color:#8d4e44; }
+.reservation-status.EXPIRED { background:#eef2fa; color:#56698f; }
+.reservation-detail { padding:24px; margin-top:24px; }
+.reservation-detail-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.reservation-detail-head h2 { margin:0; font-size:18px; color:#193a36; }
+.reservation-detail dl { display:grid; grid-template-columns:88px 1fr; gap:12px 18px; margin:0; }
+.reservation-detail dt { color:#7d8d88; font-size:12px; }
+.reservation-detail dd { margin:0; color:#244a40; font-size:13px; overflow-wrap:anywhere; }
+.reservation-detail-actions { display:flex; justify-content:flex-end; margin-top:22px; }
+.danger-button { border-color:#eccfca; color:#bc5c55; }
+.danger-button:hover { background:#fbf1ef; }
+.modal-backdrop { position:fixed; inset:0; background:#0d211e73; display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+.modal-card { width:min(460px,100%); background:#fff; border-radius:12px; padding:26px; box-shadow:0 20px 50px #10231f33; }
+.modal-card h2 { margin:0 0 18px; font-size:19px; color:#193a36; }
+.modal-card dl { display:grid; grid-template-columns:78px 1fr; gap:12px 14px; margin:0; }
+.modal-card dt { color:#7d8d88; font-size:12px; }
+.modal-card dd { margin:0; color:#244a40; font-size:13px; overflow-wrap:anywhere; }
+.modal-hint { color:#8c9b96; font-size:12px; margin:18px 0 0; }
+.modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:24px; }
+@media(max-width:580px) { .reservation-detail dl, .modal-card dl { grid-template-columns:1fr; gap:6px; } }
