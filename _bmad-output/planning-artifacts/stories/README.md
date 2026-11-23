@@ -14,3 +14,18 @@
 | 4.1 / US-10 | 预约人登记使用，依赖 3.3 | FR-10 / ADR-02、05、06 | 只允许本人批准预约按时开始；重复操作返回同一记录，维护期间能结束已开始使用 |
 | 4.2 / US-11 | 按权限查询记录，依赖 4.1 | FR-11 / ADR-02 | 普通用户仅看到本人，管理员按设备、用户和日期分页筛选 |
 | 4.3 / US-12 | 管理员查看统计，依赖 4.1 | FR-12 / ADR-01、04 | 日期按预约上海日期；已完成时长按秒累加；空区间返回零或空列表 |
+
+## 独立 Story 文件
+
+- [1-1-us-01-register-login-logout.md](1-1-us-01-register-login-logout.md)
+- [1-2-us-02-profile.md](1-2-us-02-profile.md)
+- [1-3-us-03-account-status.md](1-3-us-03-account-status.md)
+- [2-1-us-04-equipment-maintenance.md](2-1-us-04-equipment-maintenance.md)
+- [2-2-us-05-equipment-search.md](2-2-us-05-equipment-search.md)
+- [2-3-us-06-equipment-availability.md](2-3-us-06-equipment-availability.md)
+- [3-1-us-07-reservation-submit.md](3-1-us-07-reservation-submit.md)
+- [3-2-us-08-reservation-query-cancel.md](3-2-us-08-reservation-query-cancel.md)
+- [3-3-us-09-reservation-review.md](3-3-us-09-reservation-review.md)
+- [4-1-us-10-usage-start-end.md](4-1-us-10-usage-start-end.md)
+- [4-2-us-11-usage-query.md](4-2-us-11-usage-query.md)
+- [4-3-us-12-usage-statistics.md](4-3-us-12-usage-statistics.md)
