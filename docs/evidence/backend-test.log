@@ -1,0 +1,81 @@
+Access is denied.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.lab:lab-share-auth >-----------------------
+[INFO] Building lab-share-auth 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-cli) @ lab-share-auth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.lab.share.auth.AccountIntegrationTest
+16:12:53.136 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.lab.share.auth.AccountIntegrationTest]: AccountIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:12:53.294 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.lab.share.auth.LabShareApplication for test class com.lab.share.auth.AccountIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-14T16:12:53.899+08:00  INFO 38128 --- [           main] c.lab.share.auth.AccountIntegrationTest  : Starting AccountIntegrationTest using Java 17.0.12 with PID 38128 (started by wyt in C:\Users\wyt\Documents\Codex\2026-11-14\https-github-com-guji1jiujiu1uu1-bmad-team\outputs\lab-a-module\backend)
+2026-11-14T16:12:53.902+08:00  INFO 38128 --- [           main] c.lab.share.auth.AccountIntegrationTest  : The following 1 profile is active: "test"
+2026-11-14T16:12:54.893+08:00  INFO 38128 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-14T16:12:54.992+08:00  INFO 38128 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 83 ms. Found 2 JPA repository interfaces.
+2026-11-14T16:12:55.989+08:00  INFO 38128 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-14T16:12:56.352+08:00  INFO 38128 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:lab_auth_test user=SA
+2026-11-14T16:12:56.355+08:00  INFO 38128 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-14T16:12:56.432+08:00  INFO 38128 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:lab_auth_test (H2 2.2)
+2026-11-14T16:12:56.440+08:00  WARN 38128 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-11-14T16:12:56.469+08:00  INFO 38128 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-11-14T16:12:56.473+08:00  INFO 38128 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.019s)
+2026-11-14T16:12:56.485+08:00  INFO 38128 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-11-14T16:12:56.550+08:00  INFO 38128 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-11-14T16:12:56.561+08:00  INFO 38128 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - accounts and sessions"
+2026-11-14T16:12:57.037+08:00  INFO 38128 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "PUBLIC", now at version v1 (execution time 00:00.458s)
+2026-11-14T16:12:57.186+08:00  INFO 38128 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-14T16:12:57.315+08:00  INFO 38128 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-14T16:12:57.403+08:00  INFO 38128 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-14T16:13:07.783+08:00  INFO 38128 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-14T16:13:07.936+08:00  WARN 38128 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-11-14T16:13:08.138+08:00  WARN 38128 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-11-14T16:13:08.141+08:00  WARN 38128 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-11-14T16:13:08.141+08:00  WARN 38128 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-11-14T16:13:08.167+08:00  WARN 38128 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-11-14T16:13:09.046+08:00  INFO 38128 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-14T16:13:09.073+08:00  INFO 38128 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-14T16:13:09.563+08:00  INFO 38128 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-14T16:13:11.664+08:00  INFO 38128 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-14T16:13:11.664+08:00  INFO 38128 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-14T16:13:11.665+08:00  INFO 38128 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-14T16:13:11.701+08:00  INFO 38128 --- [           main] c.lab.share.auth.AccountIntegrationTest  : Started AccountIntegrationTest in 18.223 seconds (process running for 19.349)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-14T16:13:17.760+08:00  WARN 38128 --- [           main] o.s.web.servlet.PageNotFound             : No mapping for GET /missing
+2026-11-14T16:13:18.372+08:00  WARN 38128 --- [pool-3-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-11-14T16:13:18.372+08:00  WARN 38128 --- [pool-3-thread-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-11-14T16:13:18.372+08:00  WARN 38128 --- [pool-3-thread-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-11-14T16:13:18.372+08:00 ERROR 38128 --- [pool-3-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_SYS_USER_USERNAME_INDEX_A ON PUBLIC.SYS_USER(USER_NAME NULLS FIRST) VALUES ( /* 21 */ 'same_name' )"; SQL statement:
+insert into sys_user (created_at,email,nick_name,password,phonenumber,role,sex,status,updated_at,user_name,user_id) values (?,?,?,?,?,?,?,?,?,?,default) [23505-224]
+2026-11-14T16:13:18.372+08:00 ERROR 38128 --- [pool-3-thread-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_SYS_USER_USERNAME_INDEX_A ON PUBLIC.SYS_USER(USER_NAME NULLS FIRST) VALUES ( /* 21 */ 'same_name' )"; SQL statement:
+insert into sys_user (created_at,email,nick_name,password,phonenumber,role,sex,status,updated_at,user_name,user_id) values (?,?,?,?,?,?,?,?,?,?,default) [23505-224]
+2026-11-14T16:13:18.372+08:00 ERROR 38128 --- [pool-3-thread-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_SYS_USER_USERNAME_INDEX_A ON PUBLIC.SYS_USER(USER_NAME NULLS FIRST) VALUES ( /* 21 */ 'same_name' )"; SQL statement:
+insert into sys_user (created_at,email,nick_name,password,phonenumber,role,sex,status,updated_at,user_name,user_id) values (?,?,?,?,?,?,?,?,?,?,default) [23505-224]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.45 s -- in com.lab.share.auth.AccountIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.101 s
+[INFO] Finished at: 2026-11-14T16:13:18+08:00
+[INFO] ------------------------------------------------------------------------

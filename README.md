@@ -145,3 +145,19 @@ node scripts/smoke.mjs
 如果设置 SMOKE_ADMIN_USERNAME、SMOKE_ADMIN_PASSWORD，脚本追加启停与旧令牌失效检查。只操作其新建的合成测试账号，保留该账号；输出检查数量与账号名，不输出令牌。建议使用独立联调环境。
 
 实际结果见 [验证记录](docs/verification.md)；B/C/D接入方式和共享契约补充见 [A模块交接说明](docs/A-module-handoff.md)。
+
+## 7. 评分与开发过程材料（2026-11-24 补充）
+
+- [A 交付核查与剩余事项](docs/A-delivery-checklist.md)
+- [根目录人机决策日志](decision-log.md)
+- [A 范围 PRD](_bmad-output/planning-artifacts/PRD.md)
+- [架构决策 ADR](docs/architecture-decisions.md)、[需求到测试追溯](docs/traceability.md)、[故事与验收](docs/stories-and-acceptance.md)
+- [评审及交叉检查](docs/review-and-handoff.md)、[原始证据索引](docs/evidence/README.md)、[演示与协作](docs/demo-and-collaboration.md)
+- [实验 A 协议](docs/experiment-a/protocol.md)、[复盘与实验状态](retrospective.md)
+
+这些是根据现存证据补齐的交付材料，不倒填为历史预规划或人工验收。实验 B 按用户转述的老师后续通知免做；实验 A 五项指标已确认，正式对照仍未完成。生产代码保持原样，开放问题如实登记。
+
+
+## 最终提交入口（2026-12-02）
+
+请先读[提交说明](00-提交说明.md)和[实验A结果报告](experiments/实验A-结果报告.md)。早期的未执行/待启动描述保留为历史阶段状态，最终状态与跨日限制以这两份文件为准。

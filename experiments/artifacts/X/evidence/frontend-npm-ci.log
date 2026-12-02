@@ -1,0 +1,6 @@
+COMMAND: npm.cmd ci --offline --no-audit --no-fund --cache C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/npm-cache
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/vue-tsc/-/vue-tsc-2.2.12.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error Log files were not written due to an error writing to the directory: C:\Users\wyt\Documents\Codex\2026-11-14\https-github-com-guji1jiujiu1uu1-bmad-team\work\npm-cache\_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+EXIT_CODE: 1

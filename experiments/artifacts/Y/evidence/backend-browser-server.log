@@ -1,0 +1,52 @@
+Access is denied.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.lab:lab-share-auth >-----------------------
+[INFO] Building lab-share-auth 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.3.5:run (default-cli) > test-compile @ lab-share-auth >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lab-share-auth ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lab-share-auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lab-share-auth ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab-share-auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.3.5:run (default-cli) < test-compile @ lab-share-auth <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.3.5:run (default-cli) @ lab-share-auth ---
+[WARNING] The POM for org.springframework.boot:spring-boot-buildpack-platform:jar:3.3.5 is missing, no dependency information available
+[WARNING] The POM for org.springframework.boot:spring-boot-loader-tools:jar:3.3.5 is missing, no dependency information available
+[WARNING] The POM for org.apache.maven.shared:maven-common-artifact-filters:jar:3.3.2 is missing, no dependency information available
+[WARNING] The POM for io.micrometer:micrometer-observation:jar:1.12.11 is missing, no dependency information available
+[WARNING] The POM for org.apache.maven.plugins:maven-shade-plugin:jar:3.5.0 is missing, no dependency information available
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.026 s
+[INFO] Finished at: 2026-11-24T16:30:19+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.3.5:run (default-cli) on project lab-share-auth: Execution default-cli of goal org.springframework.boot:spring-boot-maven-plugin:3.3.5:run failed: Plugin org.springframework.boot:spring-boot-maven-plugin:3.3.5 or one of its dependencies could not be resolved:
+[ERROR] 	Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-buildpack-platform:jar:3.3.5 has not been downloaded from it before.
+[ERROR] 	Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-loader-tools:jar:3.3.5 has not been downloaded from it before.
+[ERROR] 	Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.shared:maven-common-artifact-filters:jar:3.3.2 has not been downloaded from it before.
+[ERROR] 	Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact io.micrometer:micrometer-observation:jar:1.12.11 has not been downloaded from it before.
+[ERROR] 	Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.plugins:maven-shade-plugin:jar:3.5.0 has not been downloaded from it before.
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException

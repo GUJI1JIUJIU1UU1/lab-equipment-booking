@@ -1,0 +1,32 @@
+[
+  {
+    "file": "experiments/artifacts/validation/X/type-probe.log",
+    "originalSha256": "8eb7861b63d3525f8a369ee7d3485674623e4b488b606e13681c076d2b4416cc",
+    "deliveredSha256": "99c28c497ad9c16c932c5f6c03833f2ca7abcd5c691b7ae06513888e94eb1293",
+    "treatment": "JWT removed; no result counters modified"
+  },
+  {
+    "file": "experiments/artifacts/validation/Y/contract-test.log",
+    "originalSha256": "9e584636a6da01ca61f87212ba08b60b72ec02f4bc3c54154226d0dcfaa5a776",
+    "deliveredSha256": "20939292080ae007c47ac9825b79b87315602260664b67db16e8e4b0782ec0ab",
+    "treatment": "JWT removed; no result counters modified"
+  },
+  {
+    "file": "experiments/artifacts/validation/Y/type-probe.log",
+    "originalSha256": "9fccb0e20667557a01395f0a58eac716c2cc8be415bc84a60a36de02976f106f",
+    "deliveredSha256": "d36b371ff9f877ea609d37f96f292e4b4e45c15d9de211fee529fe5a0c9b67ac",
+    "treatment": "JWT removed; no result counters modified"
+  },
+  {
+    "file": "experiments/artifacts/X/evidence/backend-test-encoding-failure.log",
+    "originalSha256": "be0201a4a275958de642e5b74fd59b036bd8196464a6122e6dd11ebee668821f",
+    "deliveredSha256": "fc3db2d8d4016db8778f8d8817103a5ba31a83a81314b106ca13b235168d46c7",
+    "treatment": "JWT removed; no result counters modified"
+  },
+  {
+    "file": "experiments/artifacts/Y/evidence/backend-tests-first-run.log",
+    "originalSha256": "ae13abf6dd1f86178c94fa32d08edad13a1c1762c485281f2b9a0c79aab190c4",
+    "deliveredSha256": "0d6185b257445d4ba75ec88dd79e7671bead9fe99347f172557c9414e4569687",
+    "treatment": "JWT removed; no result counters modified"
+  }
+]

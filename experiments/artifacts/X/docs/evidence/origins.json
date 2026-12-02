@@ -1,0 +1,26 @@
+[
+  {
+    "artifact": "backend-test.log",
+    "original": "C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/backend-test.log",
+    "sha256": "c16025a613a96f5d9442d26d01a6880cfd8f46211d17d427dbed12d21259343b",
+    "treatment": "byte-for-byte copy"
+  },
+  {
+    "artifact": "frontend-build.log",
+    "original": "C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/frontend-build.log",
+    "sha256": "401561cafac7b5cb929eba022117482a7d73494ff1206e32c21a6e165a74c880",
+    "treatment": "byte-for-byte copy"
+  },
+  {
+    "artifact": "http-smoke.log",
+    "original": "C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/http-smoke.log",
+    "sha256": "ff4d963833e907ac2a73e5d6ef303803e6a87f63c41bee0b05939a8943201d26",
+    "treatment": "byte-for-byte copy"
+  },
+  {
+    "artifact": "surefire-summary.txt",
+    "original": "C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/outputs/lab-a-module/backend/target/surefire-reports/com.lab.share.auth.AccountIntegrationTest.txt",
+    "sha256": "f9f3ee3e526d51444c037cbd770e5fec3166aebcb9aed0ebc872b854ca70c439",
+    "treatment": "byte-for-byte copy"
+  }
+]

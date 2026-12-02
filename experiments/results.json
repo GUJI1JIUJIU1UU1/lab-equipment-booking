@@ -1,0 +1,99 @@
+{
+  "firstReview": {
+    "X": {
+      "pass": false,
+      "pcRules": [
+        "PC-A-06"
+      ],
+      "adrConflictRootCauses": 1
+    },
+    "Y": {
+      "pass": false,
+      "pcRules": [
+        "PC-A-06"
+      ],
+      "adrConflictRootCauses": 2
+    }
+  },
+  "finalSuites": {
+    "X": [
+      {
+        "name": "com.lab.share.auth.ComponentHttpIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "234.351"
+      },
+      {
+        "name": "com.lab.share.auth.ContractHoldoutIntegrationTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "56.667"
+      },
+      {
+        "name": "com.lab.share.auth.ProfileIntegrationTest",
+        "tests": "32",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "1909.933"
+      },
+      {
+        "name": "com.lab.share.auth.TypeProbeIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.034"
+      }
+    ],
+    "Y": [
+      {
+        "name": "com.lab.share.auth.ComponentHttpIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "235.542"
+      },
+      {
+        "name": "com.lab.share.auth.ContractHoldoutIntegrationTest",
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "1954.011"
+      },
+      {
+        "name": "com.lab.share.auth.TypeProbeIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.205"
+      },
+      {
+        "name": "com.lab.share.auth.UserManagementIntegrationTest",
+        "tests": "27",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "10.201"
+      }
+    ]
+  },
+  "dates": {
+    "initialComparison": "2026-11-24",
+    "followup": "2026-12-02"
+  },
+  "limitations": [
+    "n=1 per arm",
+    "followup crosses dates",
+    "agent conversation proxy",
+    "model configuration not independently attested",
+    "short post-Done observation"
+  ]
+}

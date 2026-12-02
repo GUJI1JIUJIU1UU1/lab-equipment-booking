@@ -1,0 +1,7 @@
+Experiment local runtime (shared identically for both arms)
+Java: D:/Application/Java/jdk-17
+Maven: C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/tools/apache-maven-3.9.9/bin/mvn.cmd
+Maven dependency cache: C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/m2
+Node/npm available in PATH. npm cache: C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/npm-cache
+Backend tests: use existing application-test.yml H2 profile, no real DB.
+Never read other project roots, counterpart arm or production solution. Tool/cache paths above may be used only as executables/dependency stores. Persist logs under evidence/.
