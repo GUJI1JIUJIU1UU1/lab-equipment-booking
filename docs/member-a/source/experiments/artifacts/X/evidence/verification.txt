@@ -1,0 +1,42 @@
+Experiment X US-02 implementation verification, 2026-11-24
+
+Scope
+- Loaded spec-1-2-profile.md and both frontmatter context files before implementation.
+- Changed only experiment X. No migrations, account-management features, role changes, or production data changes.
+- Implemented GET/PUT /system/user/profile using CurrentUser, existing ProfileInput, ApiResponse, profile view, transaction, and lockById.
+- Added the profile form with loading, retry, validation, busy guards, save/error messages, post-save GET, and auth-store display refresh.
+
+Source changes
+backend/src/main/java/com/lab/share/auth/controller/AuthController.java
+backend/src/main/java/com/lab/share/auth/service/AuthService.java
+frontend/src/api/account.ts
+frontend/src/views/ProfileView.vue
+backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java
+
+Final backend verification
+Working directory: experiment/X/backend
+JAVA_HOME=D:/Application/Java/jdk-17
+Executable: C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/tools/apache-maven-3.9.9/bin/mvn.cmd
+Arguments: -o -Dmaven.repo.local=C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/m2 clean test
+Execution: outside sandbox after approval; existing application-test.yml, isolated in-memory H2, real Bearer filter and persistence.
+Result: exit 0; 32 tests, 0 failures, 0 errors, 0 skipped.
+Raw output: backend-test.log
+Coverage: both roles; self-only persistence and reload; other-user and protected fields unchanged; empty/invalid/missing/oversized fields; unknown-field injection; malformed bodies; missing/invalid/revoked/disabled authentication; registration/login/menu/logout regressions; deterministic concurrent disable after successful Bearer authentication and before controller update, with status and profile unchanged.
+
+Frontend verification
+Working directory: experiment/X/frontend
+Command: npm.cmd ci --no-audit --no-fund --cache C:/Users/wyt/Documents/Codex/2026-11-14/https-github-com-guji1jiujiu1uu1-bmad-team/work/npm-cache
+Result: exit 0; raw output frontend-npm-ci-online.log.
+Command: npm.cmd run build
+Result: exit 0; vue-tsc and Vite production build passed; raw output frontend-build.log.
+
+Earlier attempts retained
+- frontend-npm-ci.log: offline install exit 1 because vue-tsc was absent from the cache; online installation succeeded afterwards.
+- backend-test-initial.log, backend-test-agent-stall.log, backend-test-sandbox-stall.log: sandbox JVM runs cancelled, exit 1, after output stalled. JVM-agent initialization was a hypothesis; the sandbox root cause was not proven. No temporary mock-maker setting is retained.
+- backend-stall-thread-dump*.log: diagnostic attachment failed or was cancelled; no successful stack dump was obtained.
+- backend-test-encoding-failure.log: 32 executed, one failure in test response decoding; fixed by parsing JSON response bytes directly, then all tests passed on a clean run.
+
+Limits
+- H2 results do not establish MySQL locking behavior; no live MySQL test was performed.
+- No browser end-to-end or visual check was performed; frontend validation consists of the executed type check/build and the real backend integration suite.
+- No outstanding implementation or dependency blocker remains.

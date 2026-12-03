@@ -6,47 +6,133 @@ B 的设备目录、数据库迁移、复验命令和联调边界见 [B 模块�
 
 C 的预约提交（US-07）、我的预约与取消/过期（US-08）、审批与管理员预约管理（US-09）复用同一前后端技术栈（Vue 3、TypeScript、Spring Boot 3.3.5、Java 17、MySQL 8），验收记录见 `_bmad-output/implementation-artifacts/acceptance/`，决策见 `decision-log.md`。C 模块开发使用 GitHub Copilot与TRAE（审查与收尾），模型版本未记录。原交接提及的`chat.md`不在当前提交目录，关键会话需由C补齐或指明现有证据入口。
 
-## 1. 目录
+## 与 BMAD 智能体交互的过程
+
+团队按A账号、B设备、C预约、D使用管理划分任务。成员向智能体提供业务目标、规划材料、模块边界和可检查的验收标准，由智能体提出方案、实现代码并运行测试；成员负责确认业务取舍、限制修改范围和实际操作验收。以下依据已留存记录概括实际过程，具体工具和模型见“团队分工与AI使用声明”。
+
+### 从需求到交付怎样推进
+
+| 阶段 | 成员给出的输入与判断 | 智能体的工作及实际技能 | 留下的产物与依据 |
+| --- | --- | --- | --- |
+| 明确范围与共同约定 | 确定普通用户、管理员两种角色，划分4个史诗、12个故事；约定接口、数据归属和验收条件 | 依据需求整理规划和技术方案；B的决策记录包含`bmad-architecture`对权限、有效占用和锁顺序的分析 | [PRD](_bmad-output/planning-artifacts/PRD.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture.md)、[共同契约](docs/contracts/01-四模块范围与共同开发约定.md)、[决策日志](decision-log.md) |
+| 澄清矛盾并同步规划 | 发现“没有完成使用就全部归零”会漏掉已有预约，确认预约指标与完成使用指标分别统计 | 使用`bmad-correct-course`分析影响，同步D相关PRD、故事、架构和接口约定 | [需求修正过程](docs/experiment-a-plan.md#2-bmad-定向需求一致性修正记录)、D-017 |
+| 实施前确认规格 | 为US-11提供PRD、ADR、故事卡、项目规则和接口契约；确认两个接口、一个独立页面及最小公共接入 | `bmad-build`读取上下文、形成实施规格，在批准检查点等待确认；收到“批准并继续”后实施 | [X会话中的规格与批准](evidence/experiment-a/x/conversation-record.md)、D-018 |
+| 编写功能和验证结果 | 要求只完成指定故事，保护已有模块，交付可运行功能、测试输出和未验证项 | US-10及US-11使用`bmad-build`实施并执行其内置审查，保留失败和修正记录 | [US-10技能执行](evidence/us10/bmad-execution.md)、[X首次评审](evidence/experiment-a/x/first-review.md)、源码及测试 |
+| 独立复审和定向修正 | 依据复审结果确认补齐接口时间断言、修复错误重试后的键盘焦点，限制为本功能页面和测试 | US-11外部复审实际使用`bmad-code-review`；开发会话沿用`bmad-build`定向修正 | [外部复审](evidence/experiment-a/x/external-review.md)、[修正核验](evidence/experiment-a/x/external-fix-verification.json)、D-020 |
+| 整合、验收和状态收尾 | 分别验收功能后，实际操作“登记→查询→结束→统计”及角色隔离，确认接受联合交付 | 使用`bmad-build`整合增量并验证；使用`bmad-sprint-planning`校验进度文件，依据人工接受更新状态 | [整合规格](_bmad-output/implementation-artifacts/spec-d-integration.md)、[联合接受](evidence/experiment-a/integration/acceptance.json)、[冲刺进度](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+
+这张表汇总有记录支持的阶段，不表示所有成员都执行过完全相同的技能链。US-11开发会话中的首轮审查属于`bmad-build`内部步骤；后续外部复审才是另一次`bmad-code-review`。A的补充规划包含事后回溯整理，具体范围见[A材料说明](docs/member-a/README.md)。
+
+### 一次实际交互：US-11使用记录查询
+
+以下是已留存交互的摘要，完整任务输入与回复节选见[X关键会话](evidence/experiment-a/x/conversation-record.md)。
+
+1. **提出任务。** 要求读取项目内`bmad-build`技能，结合PRD、架构、故事卡、项目规则和契约完成US-11。交付两个查询接口和独立页面，不开发统计功能；只允许必要的菜单、路由和测试入口接入。
+2. **确认方案。** 智能体先形成规格并暂停。检查规格覆盖权限、筛选、分页、日期和排序要求后，明确批准继续，保留批准依据。
+3. **检查交付。** 智能体实现并自测，在首次正式评审前保存交付版本。内置评审提出修改后，保留首次结论，另存修正结果。
+4. **决定怎样修。** 外部复审发现已完成记录的结束时间断言不足，以及重试后的焦点问题。确认补测试、局部修改页面，保留正确的后端业务逻辑，不扩大修改范围。
+5. **实际验收。** 登录不同角色，检查本人记录隔离、管理员筛选、分页、时间和页面操作；确认接受后完成状态收尾，再进行三个D故事的联合验收。
+
+提示词的关键是同时说明**目标、上下文、可改范围、可验证结果和需要人工决定的节点**。例如，“完成查询页面”被具体化为“普通用户只能查本人记录；管理员可筛选；分页和日期边界符合故事；提交实际测试输出；需要改变业务规则时先提出选项”。这些约束让交付可以检查，也让人工取舍有明确依据。
+
+### 交互记录与实验A如何区分
+
+- **关键提示词、追问和回复**保存在[evidence索引](evidence/README.md)指向的会话材料中，分别注明原文节选、摘要或补记。
+- **人的取舍和理由**写入[decision-log.md](decision-log.md)，记录触发、智能体建议、判断依据、结果和验证；测试通过或智能体自行修复不自动算成人工否决。
+- **实验A主报告**采用D的US-11／US-12：X获得完整规划并使用`bmad-build`；Y在独立会话中只获得自然语言需求和必要工程，未调用BMAD。Y通过提问确认统计日期口径，再开发、接受统一要求下的评审反馈并修正。方法和五项指标见[复盘](retrospective.md)，A的重新实施实验独立作为[补充案例](docs/member-a/README.md#补充案例的定位)。
+
+## 1. 最终项目文件结构
+
+下图列出交付工程的主要目录和关键文件；同类源码、测试及日志作归类展示，不逐个展开。前后端实际代码位于`backend/`和`frontend/`，BMAD技能、规划文档及过程证据分开保存。
 
 ```text
-backend/
-  pom.xml
-  src/main/java/com/lab/share/auth/
-    config/             安全配置、UTC时钟、管理员首次初始化
-    controller/         A模块接口、健康检查
-    dto/                白名单请求字段、响应模型、输入校验
-    entity/             用户、登录会话
-    exception/          统一JSON错误
-    repository/         用户查询、行锁、会话撤销
-    security/           JWT、数据库会话、CurrentUser
-    service/            注册、登录、资料、启停事务
-    equipment/          B设备及可用时段
-    reservation/        C预约、取消与审批
-    usage/              D使用登记及记录查询
-    statistics/         D使用统计
-  src/main/resources/db/migration/  V1账号、V2设备预约、V3使用记录
-  src/test/             接口集成测试与独立H2测试库
-frontend/
-  src/api/              公共Bearer请求和错误处理
-  src/stores/           身份、角色、令牌状态
-  src/router/           登录/管理员路由检查
-  src/views/            账号、设备、预约及UsageRegistration/UsageRecords/UsageStatistics页面
-docs/
-  contracts/openapi.json
-  A-module-handoff.md
-  B-module-handoff.md
-  D-module-handoff.md   D完整交接、需求追溯、NFR与复现
-  verification.md
-evidence/
-  README.md            全组证据入口
-  us10/                使用登记验证与历史过程
-  experiment-a/        X/Y、整合验证及人工接受
-scripts/
-  start-backend.ps1     从本地.env读取配置后启动
-  smoke.mjs             真实部署的HTTP检查
-compose.yaml            可选MySQL 8开发环境
-.env.example            本地配置模板
+BMAD-Team-Project/
+├─ README.md                         项目说明、交互过程、启动与交付入口
+├─ decision-log.md                   全组人机决策与依据
+├─ retrospective.md                  D实验A主报告、项目复盘及A补充案例入口
+├─ .agents/skills/                   已安装BMAD技能的调用入口（SKILL.md）
+├─ _bmad/                            BMAD工作流、配置及辅助脚本
+├─ _bmad-output/
+│  ├─ project-context.md             技术栈版本与共同实现规则
+│  ├─ planning-artifacts/
+│  │  ├─ product-brief.md            问题、目标用户、成功度量与范围
+│  │  ├─ PRD.md                      FR、NFR及需求边界
+│  │  ├─ architecture.md             架构和ADR（含备选方案与理由）
+│  │  ├─ epics.md                    4个史诗
+│  │  └─ stories/                    12个用户故事及可验证验收条件
+│  └─ implementation-artifacts/
+│     ├─ sprint-status.yaml          故事进度
+│     ├─ epic-*-context.md           实施时使用的史诗上下文
+│     ├─ spec-*.md                   故事实施及整合规格
+│     └─ acceptance/                 C模块分故事验收记录
+├─ backend/
+│  ├─ pom.xml                        Spring Boot及后端依赖
+│  ├─ src/main/java/com/lab/share/auth/
+│  │  ├─ LabShareApplication.java    后端启动入口
+│  │  ├─ config/                    安全配置、UTC时钟及管理员初始化
+│  │  ├─ controller/                A账号接口及公共健康检查
+│  │  ├─ dto/                       A与公共请求、响应及字段校验
+│  │  ├─ entity/                    用户、登录会话
+│  │  ├─ exception/                 统一错误处理
+│  │  ├─ repository/                账号、会话的数据访问
+│  │  ├─ security/                  JWT、会话验证与当前身份
+│  │  ├─ service/                   A注册、登录、资料及启停业务
+│  │  ├─ equipment/                 B设备管理与可用时段
+│  │  ├─ reservation/               C预约、取消、过期及审批
+│  │  ├─ usage/                     D使用登记及记录查询
+│  │  └─ statistics/                D使用统计
+│  ├─ src/main/resources/
+│  │  ├─ application.yml            应用配置（从环境读取连接及密钥）
+│  │  └─ db/migration/              V1账号、V2设备预约、V3使用记录
+│  └─ src/test/                     后端集成测试及H2隔离测试配置
+├─ frontend/
+│  ├─ package.json / package-lock.json  前端依赖、版本锁定及命令
+│  ├─ src/
+│  │  ├─ App.vue / main.ts          应用布局、菜单和启动入口
+│  │  ├─ api/                      账号、设备、预约、登记、查询及统计请求
+│  │  ├─ stores/                   身份、角色和令牌状态
+│  │  ├─ router/                   页面路由及登录、管理员访问检查
+│  │  ├─ views/                    A/B/C/D业务页面
+│  │  ├─ equipment/                设备时段组件与时间处理
+│  │  ├─ reservation/              预约审批组件和交互逻辑
+│  │  └─ style.css                 公共界面样式
+│  └─ tests/                       页面、路由、时间及联合接入测试
+├─ docs/
+│  ├─ contracts/                   四模块约定、接口字典、交接提示词、OpenAPI
+│  ├─ A-module-handoff.md          A基础模块与共享接口交接
+│  ├─ B-module-handoff.md          B设备模块交接
+│  ├─ D-module-handoff.md          D需求追溯、NFR覆盖与交接
+│  ├─ experiment-a-plan.md         D实验方法、输入及计数规则
+│  ├─ verification.md              既有验证记录
+│  └─ member-a/                    A补充材料入口、来源清单及归档
+├─ evidence/
+│  ├─ README.md                    全组过程证据入口
+│  ├─ B-US04-US06-codex-cli.md     B关键会话留存
+│  ├─ us10/                       D使用登记技能执行及验证证据
+│  └─ experiment-a/               D实验X/Y、评审、修正与联合接受证据
+├─ scripts/
+│  ├─ start-backend.ps1            读取本地.env并启动后端
+│  ├─ smoke.mjs                   账号等HTTP冒烟检查
+│  ├─ smoke-equipment.mjs          设备HTTP冒烟检查
+│  └─ migrations/                 历史数据修复及回退参考脚本
+├─ third-party/BMAD-LICENSE.txt    BMAD许可文件
+├─ demo/                          演示材料预留目录，当前仅占位
+├─ src/、tests/                   初期预留目录；实际代码和测试在前后端内
+├─ compose.yaml                   可选MySQL开发环境
+├─ .env.example                   本地环境配置模板
+└─ .gitignore                     排除密钥、缓存、构建产物和本地实验副本
 ```
+
+四个模块共用同一个应用，查找入口如下：
+
+| 模块 | 后端主要位置（相对`backend/src/main/java/com/lab/share/auth/`） | 前端页面（位于`frontend/src/views/`） |
+| --- | --- | --- |
+| A：账号与权限 | `controller/`、`service/`及共享认证包 | `LoginView.vue`、`RegisterView.vue`、`ProfileView.vue`、`UserManagementView.vue` |
+| B：设备 | `equipment/` | `EquipmentListView.vue`、`EquipmentFormView.vue`、`EquipmentDetailView.vue` |
+| C：预约与审批 | `reservation/` | `MyReservationsView.vue`、`AdminReservationsView.vue`、`AdminReservationManageView.vue` |
+| D：使用与统计 | `usage/`、`statistics/` | `UsageRegistrationView.vue`、`UsageRecordsView.vue`、`UsageStatisticsView.vue` |
+
+本机的`.env`、`.idea/`、`experimentA/`完整实验副本、`frontend/node_modules/`、`frontend/dist/`与`backend/target/`不属于提交材料。仓库保留配置模板、源码、锁文件及整理后的实验依据；课程十项产物的直接链接见文末。
 
 ## 2. 准备环境
 
@@ -197,7 +283,7 @@ node scripts/smoke.mjs
 
 D负责US-10登记开始/结束、US-11使用记录查询、US-12使用统计。用户已接受整合后的联合流程，Epic4已完成；这不替代其他模块的状态或全部NFR证据。普通用户菜单为“使用登记”和“使用记录”，管理员为“使用记录”和“使用统计”。正常启动方式沿用第2～3节，实验隔离端口不作为正式工程默认值；启动前核对数据库，新环境会执行V1～V3，不要把本地实验配置覆盖到共享工程。
 
-前后端命令均从仓库根目录执行：前端 `npm --prefix frontend test`；后端在隔离测试终端执行 `mvn -f backend/pom.xml -Dspring.profiles.active=test test`，前置环境隔离见D交接。D详细接口、权限、通用测试方法及证据见 [D模块交接](docs/D-module-handoff.md)。实验A的五项指标、限制和阶段记录见 [复盘](retrospective.md) 与 [证据索引](evidence/experiment-a/README.md)。本地实验副本、数据库、依赖与凭证不进入仓库；整理后的证据尚未提交/推送。
+前后端命令均从仓库根目录执行：前端 `npm --prefix frontend test`；后端在隔离测试终端执行 `mvn -f backend/pom.xml -Dspring.profiles.active=test test`，前置环境隔离见D交接。D详细接口、权限、通用测试方法及证据见 [D模块交接](docs/D-module-handoff.md)。实验A的五项指标、限制和阶段记录见 [复盘](retrospective.md) 与 [证据索引](evidence/experiment-a/README.md)。本地实验副本、数据库、依赖与凭证不进入仓库；提交材料使用上述整理后的证据入口。
 
 | D页面 | 路径 | 可访问角色 |
 | --- | --- | --- |
@@ -217,7 +303,7 @@ AI使用声明（D）：AI实际参与US-10～12的需求澄清、开发与测�
 
 | 成员 | 模块与故事 | 已留存的工具、模型与参与范围 |
 | --- | --- | --- |
-| A | 账号、资料、权限；US-01～03 | 交接说明记载使用AI辅助实现和验证；具体工具、模型版本待A确认 |
+| A | 账号、资料、权限；US-01～03 | 新增材料确认整理与实验使用Codex；初始开发工具、精确版本和历史模型仍待确认，见[A材料入口](docs/member-a/README.md) |
 | B | 设备维护、检索、可用时段；US-04～06 | Codex CLI 0.169.0、gpt-6.1-sol；实施与校验，见[关键会话](evidence/B-US04-US06-codex-cli.md) |
 | C | 预约、取消、审批；US-07～09 | GitHub Copilot开发、TRAE审查与收尾；模型版本未留存；原交接提到的`chat.md`待C补齐或更正路径 |
 | D | 使用登记、记录查询、统计；US-10～12 | VS Code Codex扩展、GPT-6 Astra；澄清、开发、测试、评审、整合和文档整理；详细声明见上节 |
@@ -238,3 +324,12 @@ AI使用声明（D）：AI实际参与US-10～12的需求澄清、开发与测�
 | 10. 使用说明与演示 | 本README；10分钟录屏及其可访问链接待全组补齐 |
 
 `_bmad/`和`.agents/skills/`保存项目安装的BMAD工作流与技能；`_bmad-output/planning-artifacts/`保存共同规划，`implementation-artifacts/`保存实施规格、进度与验收材料。`docs/contracts/`提供模块对接约定，`evidence/`保存可核对的关键过程及实际输出。各产物的最终提交缺口见[D交接中的全组产物表](docs/D-module-handoff.md#全组课程产物与待办)。
+
+
+## A模块补充材料
+
+在现有四模块系统基础上纳入A的交付补充，入口为[A文档与证据](docs/member-a/README.md)。包含账号需求到测试的追溯、局部ADR、历史验证日志、评审待办及已有故事重新实施的实验A补充案例（US-02／US-03）。原系统启动步骤、D模块与实验结果保持有效。
+
+A留存材料明确使用Codex整理和开展实验，但精确工具版本、历史模型标识及切换条件未充分留存；不沿用D的模型声明。新增会话摘要见[A会话留存](docs/member-a/source/docs/evidence/session-record.md)，仅代表其注明的阶段。
+
+A的局部FR-A／ADR-A／PC-A与全组编号通过映射关联；根决策日志纳入D-021～D-027并按日期排序，原编号保留。课程实验A以[根目录复盘](retrospective.md)中的D实验为主报告，A实验作为[补充案例](docs/member-a/README.md#补充案例的定位)，计数与评审结果不合并。A实验副本修复没有移入根backend/frontend，完整历史副本可从所记录的A源提交取得。

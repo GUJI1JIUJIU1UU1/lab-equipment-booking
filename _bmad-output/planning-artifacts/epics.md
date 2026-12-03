@@ -214,3 +214,8 @@ inputDocuments:
 作为管理员，我希望查看预约及实际使用汇总，并按日期查看有预约设备的使用排名，以便了解设备使用情况。
 
 验收：见[US-12独立Story](stories/4-3-us-12-usage-statistics.md)。
+
+
+## Epic 1的补充材料
+
+A的US-01～03验收明细及测试映射见[A故事补充](../../docs/member-a/source/docs/stories-and-acceptance.md)与[A追溯矩阵](../../docs/member-a/source/docs/traceability.md)。本项目仍为4个Epic、12个故事；A实验重做US-02/03不新增故事，也不自动改变主项目人工接受状态。

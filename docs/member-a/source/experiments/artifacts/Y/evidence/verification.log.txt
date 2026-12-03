@@ -1,0 +1,11 @@
+Verification date: 2026-11-24 Asia/Shanghai
+Project: experiment/Y only
+Backend: Maven 3.9.9 / Java 17, offline cache from DEV-ENV.txt, H2 application-test profile.
+Backend command: mvn -o -Dmaven.repo.local=<DEV-ENV Maven cache> -DargLine=-Djdk.net.URLClassPath.disableClassPathURLCheck=true test
+Backend execution: outside sandbox; sandbox Java attach stalled. No mock-maker override retained.
+Backend result: 27 tests, 0 failures, 0 errors, 0 skipped; EXIT_CODE=0.
+Frontend command: npm run build (vue-tsc -b and vite build).
+Frontend result: EXIT_CODE=0.
+Frontend verification scope: type check, production build, and source review. No browser test result is claimed.
+History preservation: tested with a test-only foreign-key table; supplied project has no reservation/usage entities.
+Database scope: H2 in MySQL compatibility mode; no real MySQL database used.

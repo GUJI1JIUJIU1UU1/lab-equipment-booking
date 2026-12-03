@@ -29,3 +29,8 @@
 - [4-1-us-10-usage-start-end.md](4-1-us-10-usage-start-end.md)
 - [4-2-us-11-usage-query.md](4-2-us-11-usage-query.md)
 - [4-3-us-12-usage-statistics.md](4-3-us-12-usage-statistics.md)
+
+
+## A模块测试追溯补充
+
+US-01～03对应的T01～T11方法、历史验证范围及局部AC见[A追溯矩阵](../../../docs/member-a/source/docs/traceability.md)和[A补充验收](../../../docs/member-a/source/docs/stories-and-acceptance.md)。当前十二张故事卡及其验收要求保留；局部编号不是新的全组故事编号。

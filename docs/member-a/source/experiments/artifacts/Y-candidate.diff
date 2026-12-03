@@ -1,0 +1,624 @@
+--- a/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java
++++ b/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java
+@@ -50,6 +50,8 @@
+             a ->
+                 a.requestMatchers("/login", "/register", "/captchaImage", "/lab/health")
+                     .permitAll()
++                    .requestMatchers("/system/user/**")
++                    .hasRole("ADMIN")
+                     .anyRequest()
+                     .authenticated())
+         .addFilterBefore(
+--- a/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java
++++ b/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java
+@@ -0,0 +1,34 @@
++package com.lab.share.auth.controller;
++
++import com.lab.share.auth.dto.ApiResponse;
++import com.lab.share.auth.dto.AuthDtos.ManagedUserView;
++import com.lab.share.auth.dto.AuthDtos.StatusInput;
++import com.lab.share.auth.service.UserManagementService;
++import jakarta.validation.Valid;
++import jakarta.validation.constraints.Positive;
++import java.util.List;
++import org.springframework.validation.annotation.Validated;
++import org.springframework.web.bind.annotation.*;
++
++@RestController
++@RequestMapping("/system/user")
++@Validated
++public class UserManagementController {
++  private final UserManagementService service;
++
++  public UserManagementController(UserManagementService service) {
++    this.service = service;
++  }
++
++  @GetMapping("/list")
++  public ApiResponse<List<ManagedUserView>> list() {
++    return ApiResponse.ok("操作成功", service.list());
++  }
++
++  @PutMapping("/{userId}/status")
++  public ApiResponse<ManagedUserView> changeStatus(
++      @PathVariable @Positive long userId, @Valid @RequestBody StatusInput input) {
++    return ApiResponse.ok(
++        "0".equals(input.status()) ? "账号已启用" : "账号已停用", service.changeStatus(userId, input.status()));
++  }
++}
+--- a/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java
++++ b/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java
+@@ -0,0 +1,47 @@
++package com.lab.share.auth.service;
++
++import com.lab.share.auth.dto.AuthDtos.ManagedUserView;
++import com.lab.share.auth.entity.User;
++import com.lab.share.auth.exception.ApiException;
++import com.lab.share.auth.repository.SessionRepository;
++import com.lab.share.auth.repository.UserRepository;
++import java.util.List;
++import org.springframework.security.access.prepost.PreAuthorize;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++
++@Service
++@PreAuthorize("hasRole('ADMIN')")
++public class UserManagementService {
++  private final UserRepository users;
++  private final SessionRepository sessions;
++
++  public UserManagementService(UserRepository users, SessionRepository sessions) {
++    this.users = users;
++    this.sessions = sessions;
++  }
++
++  @Transactional(readOnly = true)
++  public List<ManagedUserView> list() {
++    return users.findAllByOrderByUserIdAsc().stream().map(UserManagementService::view).toList();
++  }
++
++  @Transactional
++  public ManagedUserView changeStatus(long userId, String status) {
++    if (!"0".equals(status) && !"1".equals(status))
++      throw new ApiException(400, "账号状态必须为0（启用）或1（停用）");
++    // Serialize with login's lock before changing status and revoking every session.
++    User user = users.lockById(userId).orElseThrow(() -> new ApiException(404, "用户不存在"));
++    if (!"user".equals(user.getRole()))
++      throw new ApiException(403, "管理员账号受保护，不能修改状态", "ADMIN_PROTECTED");
++    user.setStatus(status);
++    if ("1".equals(status)) sessions.revokeUser(userId);
++    // No account deletion: IDs, credentials, profile and historical foreign keys stay intact.
++    return view(user);
++  }
++
++  private static ManagedUserView view(User user) {
++    return new ManagedUserView(
++        user.getUserId(), user.getUserName(), user.getNickName(), user.getStatus(), user.getRole());
++  }
++}
+--- a/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java
++++ b/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java
+@@ -0,0 +1,286 @@
++package com.lab.share.auth;
++
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.hamcrest.Matchers.hasSize;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import com.lab.share.auth.entity.User;
++import com.lab.share.auth.repository.SessionRepository;
++import com.lab.share.auth.repository.UserRepository;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.*;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.security.crypto.password.PasswordEncoder;
++import org.springframework.test.context.ActiveProfiles;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.MvcResult;
++
++@SpringBootTest
++@AutoConfigureMockMvc
++@ActiveProfiles("test")
++class UserManagementIntegrationTest {
++  private static final String PASSWORD = "Test-password-2026";
++  private static String passwordHash;
++  @Autowired MockMvc mvc;
++  @Autowired ObjectMapper json;
++  @Autowired UserRepository users;
++  @Autowired SessionRepository sessions;
++  @Autowired PasswordEncoder encoder;
++  @Autowired JdbcTemplate jdbc;
++  private User admin;
++  private User secondAdmin;
++  private User regular;
++  private User other;
++  private String adminToken;
++
++  @BeforeEach
++  void setup() throws Exception {
++    // Test-only historical foreign key: the supplied project has no reservation tables yet.
++    jdbc.execute("create table if not exists test_user_history (id bigint primary key, user_id bigint not null references sys_user(user_id), details varchar(100))");
++    jdbc.update("delete from test_user_history");
++    sessions.deleteAllInBatch();
++    users.deleteAllInBatch();
++    if (passwordHash == null) passwordHash = encoder.encode(PASSWORD);
++    admin = seed("administrator", "admin");
++    secondAdmin = seed("second_admin", "admin");
++    regular = seed("researcher", "user");
++    other = seed("another_user", "user");
++    adminToken = login(admin.getUserName());
++  }
++
++  @Test
++  void anonymousCannotListOrChangeStatus() throws Exception {
++    mvc.perform(get("/system/user/list")).andExpect(status().isUnauthorized());
++    mvc.perform(put(statusUrl(regular)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"1\"}"))
++        .andExpect(status().isUnauthorized());
++    assertThat(users.findById(regular.getUserId()).orElseThrow().getStatus()).isEqualTo("0");
++  }
++
++  @Test
++  void ordinaryUsersCannotListManageOthersOrThemselves() throws Exception {
++    String token = login(regular.getUserName());
++    mvc.perform(get("/system/user/list").header("Authorization", bearer(token)))
++        .andExpect(status().isForbidden());
++    for (User target : List.of(admin, regular, other)) {
++      change(token, target, "1").andExpect(status().isForbidden());
++      assertThat(users.findById(target.getUserId()).orElseThrow().getStatus()).isEqualTo("0");
++    }
++    // Authorization precedes malformed input handling.
++    mvc.perform(put("/system/user/invalid/status").header("Authorization", bearer(token))
++        .contentType(MediaType.APPLICATION_JSON).content("{}"))
++        .andExpect(status().isForbidden());
++  }
++
++  @Test
++  void administratorListsAccountsWithoutCredentialsOrSessions() throws Exception {
++    var result = mvc.perform(get("/system/user/list").header("Authorization", bearer(adminToken)))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.code").value(200))
++        .andExpect(jsonPath("$.data", hasSize(4)))
++        .andExpect(jsonPath("$.data[0].userId").value(admin.getUserId()))
++        .andExpect(jsonPath("$.data[0].role").value("admin"))
++        .andExpect(jsonPath("$.data[2].role").value("user"))
++        .andExpect(jsonPath("$.data[2].status").value("0")).andReturn();
++    for (JsonNode account : json.readTree(result.getResponse().getContentAsString()).get("data")) {
++      assertThat(account.size()).isEqualTo(5);
++      assertThat(account.has("password")).isFalse();
++      assertThat(account.has("token")).isFalse();
++      assertThat(account.has("tokenHash")).isFalse();
++    }
++  }
++
++  @ParameterizedTest
++  @ValueSource(strings = {"0", "1"})
++  void allAdministratorAccountsAreProtectedIncludingSelf(String status) throws Exception {
++    for (User target : List.of(admin, secondAdmin)) {
++      change(adminToken, target, status).andExpect(status().isForbidden())
++          .andExpect(jsonPath("$.bizCode").value("ADMIN_PROTECTED"));
++      assertThat(users.findById(target.getUserId()).orElseThrow().getStatus()).isEqualTo("0");
++    }
++    mvc.perform(get("/getInfo").header("Authorization", bearer(adminToken))).andExpect(status().isOk());
++  }
++
++  @Test
++  void disablingRevokesAllExistingLoginsAndRestoringRequiresNewLogin() throws Exception {
++    String first = login(regular.getUserName());
++    String second = login(regular.getUserName());
++    String unaffected = login(other.getUserName());
++    change(adminToken, regular, "1").andExpect(status().isOk())
++        .andExpect(jsonPath("$.data.status").value("1"));
++    assertThat(sessions.findAll()).noneMatch(s -> s.getUserId().equals(regular.getUserId()));
++    for (String oldToken : List.of(first, second)) assertTokenRejected(oldToken);
++    mvc.perform(post("/login").contentType(MediaType.APPLICATION_JSON).content(credentials(regular.getUserName())))
++        .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.msg").value("账号已停用"));
++    mvc.perform(get("/getInfo").header("Authorization", bearer(unaffected))).andExpect(status().isOk());
++    change(adminToken, regular, "0").andExpect(status().isOk())
++        .andExpect(jsonPath("$.data.status").value("0"));
++    for (String oldToken : List.of(first, second)) assertTokenRejected(oldToken);
++    String newToken = login(regular.getUserName());
++    assertThat(newToken).isNotIn(first, second);
++    mvc.perform(get("/getInfo").header("Authorization", bearer(newToken)))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.user.userId").value(regular.getUserId()));
++    mvc.perform(get("/lab/overview").header("Authorization", bearer(newToken))).andExpect(status().isOk());
++  }
++
++  @Test
++  void accountStatusIsCheckedEvenIfASessionHasNotBeenRevoked() throws Exception {
++    String token = login(regular.getUserName());
++    regular.setStatus("1");
++    users.saveAndFlush(regular);
++    mvc.perform(get("/getInfo").header("Authorization", bearer(token)))
++        .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.msg").value("账号已停用"));
++  }
++
++  @Test
++  void statusChangesPreserveIdentityCredentialsProfileAndHistoricalRelations() throws Exception {
++    regular.setEmail("researcher@example.test");
++    regular.setPhonenumber("13800138000");
++    regular.setSex("1");
++    regular = users.saveAndFlush(regular);
++    // Compare persisted timestamp precision, rather than the pre-roundtrip nanoseconds.
++    regular = users.findById(regular.getUserId()).orElseThrow();
++    var created = regular.getCreatedAt();
++    jdbc.update("insert into test_user_history (id, user_id, details) values (1, ?, 'completed reservation')", regular.getUserId());
++    for (String next : List.of("1", "1", "0", "0")) change(adminToken, regular, next).andExpect(status().isOk());
++    User preserved = users.findById(regular.getUserId()).orElseThrow();
++    assertThat(users.count()).isEqualTo(4);
++    assertThat(preserved.getUserName()).isEqualTo(regular.getUserName());
++    assertThat(preserved.getNickName()).isEqualTo(regular.getNickName());
++    assertThat(preserved.getPassword()).isEqualTo(passwordHash);
++    assertThat(preserved.getRole()).isEqualTo("user");
++    assertThat(preserved.getEmail()).isEqualTo("researcher@example.test");
++    assertThat(preserved.getPhonenumber()).isEqualTo("13800138000");
++    assertThat(preserved.getSex()).isEqualTo("1");
++    assertThat(preserved.getCreatedAt()).isEqualTo(created);
++    assertThat(jdbc.queryForObject("select user_id from test_user_history where id=1", Long.class)).isEqualTo(regular.getUserId());
++    assertThat(jdbc.queryForObject("select details from test_user_history where id=1", String.class)).isEqualTo("completed reservation");
++    login(regular.getUserName());
++  }
++
++  @ParameterizedTest
++  @ValueSource(strings = {"{}", "{\"status\":null}", "{\"status\":\"\"}", "{\"status\":\"2\"}", "{\"status\":\"01\"}", "{\"status\":true}", "{\"status\":\"1\",\"role\":\"admin\"}", "{\"status\":\"1\",\"userId\":99}", "{\"status\":\"1\",\"password\":\"changed\"}", "null", "{bad-json}"})
++  void invalidBodiesCannotMutateAccounts(String body) throws Exception {
++    String token = login(regular.getUserName());
++    mvc.perform(put(statusUrl(regular)).header("Authorization", bearer(adminToken))
++        .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isBadRequest());
++    assertThat(users.findById(regular.getUserId()).orElseThrow().getStatus()).isEqualTo("0");
++    mvc.perform(get("/getInfo").header("Authorization", bearer(token))).andExpect(status().isOk());
++  }
++
++  @ParameterizedTest
++  @ValueSource(strings = {"0", "-1", "abc", "9223372036854775808"})
++  void invalidUserIdsAreRejected(String id) throws Exception {
++    mvc.perform(put("/system/user/" + id + "/status").header("Authorization", bearer(adminToken))
++        .contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"1\"}"))
++        .andExpect(status().isBadRequest());
++  }
++
++  @Test
++  void unknownUserReturns404AndDeleteIsUnavailable() throws Exception {
++    mvc.perform(put("/system/user/999999/status").header("Authorization", bearer(adminToken))
++        .contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"1\"}"))
++        .andExpect(status().isNotFound());
++    mvc.perform(delete("/system/user/" + regular.getUserId()).header("Authorization", bearer(adminToken)))
++        .andExpect(status().isNotFound());
++    assertThat(users.existsById(regular.getUserId())).isTrue();
++  }
++
++  @Test
++  void publicRegistrationCannotCreateAnAdministratorOrOverrideStatus() throws Exception {
++    mvc.perform(post("/register").contentType(MediaType.APPLICATION_JSON)
++        .content(json.writeValueAsString(Map.of("username", "injected", "password", PASSWORD, "role", "admin", "status", "0"))))
++        .andExpect(status().isBadRequest());
++    assertThat(users.findByUserName("injected")).isEmpty();
++    mvc.perform(post("/register").contentType(MediaType.APPLICATION_JSON)
++        .content(credentials("new_researcher"))).andExpect(status().isOk());
++    var created = users.findByUserName("new_researcher").orElseThrow();
++    assertThat(created.getRole()).isEqualTo("user");
++    assertThat(created.getStatus()).isEqualTo("0");
++  }
++
++  @Test
++  void ordinaryUserHasNoManagementMenuOrPermissions() throws Exception {
++    String token = login(regular.getUserName());
++    mvc.perform(get("/getRouters").header("Authorization", bearer(token)))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.data", hasSize(1)))
++        .andExpect(jsonPath("$.data[0].path").value("/profile"));
++    mvc.perform(get("/getInfo").header("Authorization", bearer(token)))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.roles[0]").value("user"));
++    mvc.perform(get("/getRouters").header("Authorization", bearer(adminToken)))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.data[1].path").value("/system/user"));
++  }
++
++  @Test
++  void concurrentLoginCannotLeaveAValidSessionAfterDisableCompletes() throws Exception {
++    ExecutorService executor = Executors.newFixedThreadPool(2);
++    try {
++      for (int run = 0; run < 3; run++) {
++        change(adminToken, regular, "0").andExpect(status().isOk());
++        CountDownLatch start = new CountDownLatch(1);
++        Future<MvcResult> login = executor.submit(() -> {
++          start.await();
++          return mvc.perform(post("/login").contentType(MediaType.APPLICATION_JSON)
++              .content(credentials(regular.getUserName()))).andReturn();
++        });
++        Future<MvcResult> disable = executor.submit(() -> {
++          start.await();
++          return change(adminToken, regular, "1").andReturn();
++        });
++        start.countDown();
++        assertThat(disable.get(15, TimeUnit.SECONDS).getResponse().getStatus()).isEqualTo(200);
++        var result = login.get(15, TimeUnit.SECONDS);
++        assertThat(result.getResponse().getStatus()).isIn(200, 401);
++        if (result.getResponse().getStatus() == 200)
++          assertTokenRejected(json.readTree(result.getResponse().getContentAsString()).get("token").asText());
++        assertThat(users.findById(regular.getUserId()).orElseThrow().getStatus()).isEqualTo("1");
++        assertThat(sessions.findAll()).noneMatch(s -> s.getUserId().equals(regular.getUserId()));
++      }
++    } finally {
++      executor.shutdownNow();
++    }
++  }
++
++  private User seed(String name, String role) {
++    User user = new User();
++    user.setUserName(name);
++    user.setNickName(name);
++    user.setPassword(passwordHash);
++    user.setRole(role);
++    return users.saveAndFlush(user);
++  }
++
++  private String login(String name) throws Exception {
++    var result = mvc.perform(post("/login").contentType(MediaType.APPLICATION_JSON).content(credentials(name)))
++        .andExpect(status().isOk()).andReturn();
++    return json.readTree(result.getResponse().getContentAsString()).get("token").asText();
++  }
++
++  private org.springframework.test.web.servlet.ResultActions change(String token, User target, String next) throws Exception {
++    return mvc.perform(put(statusUrl(target)).header("Authorization", bearer(token))
++        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of("status", next))));
++  }
++
++  private void assertTokenRejected(String token) throws Exception {
++    for (String endpoint : List.of("/getInfo", "/getRouters", "/lab/overview"))
++      mvc.perform(get(endpoint).header("Authorization", bearer(token))).andExpect(status().isUnauthorized());
++    mvc.perform(post("/logout").header("Authorization", bearer(token))).andExpect(status().isUnauthorized());
++  }
++
++  private String credentials(String name) throws Exception {
++    return json.writeValueAsString(Map.of("username", name, "password", PASSWORD));
++  }
++
++  private static String statusUrl(User target) { return "/system/user/" + target.getUserId() + "/status"; }
++  private static String bearer(String token) { return "Bearer " + token; }
++}
+--- a/frontend/src/App.vue
++++ b/frontend/src/App.vue
+@@ -58,6 +58,10 @@
+           </button>
+         </div>
+       </header>
++      <nav class="mobile-nav" aria-label="工作区导航">
++        <RouterLink to="/profile">个人资料</RouterLink>
++        <RouterLink v-if="auth.isAdmin" to="/system/user">用户管理</RouterLink>
++      </nav>
+       <section class="page-content">
+         <p v-if="logoutError" class="form-error" role="alert">
+           退出失败：{{ logoutError }}
+--- a/frontend/src/style.css
++++ b/frontend/src/style.css
+@@ -542,6 +542,33 @@
+ .form-error:empty {
+   display: none;
+ }
++.management-note {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  color: #627a71;
++  font-size: 13px;
++  line-height: 1.8;
++}
++.table-card { margin-top: 20px; }
++.table-scroll { overflow-x: auto; }
++.table-scroll table { min-width: 590px; }
++button:disabled { cursor: not-allowed; opacity: 0.6; }
++button:focus-visible, a:focus-visible { outline: 2px solid #39723f; outline-offset: 4px; }
++.status-dialog {
++  width: min(460px, calc(100vw - 32px));
++  padding: 28px;
++  border: 1px solid #dce5e1;
++  border-radius: 12px;
++  color: #26423e;
++  box-shadow: 0 15px 60px #173d3a33;
++}
++.status-dialog::backdrop { background: #142e2b66; }
++.status-dialog h2 { margin: 0 0 16px; font-size: 20px; }
++.status-dialog p { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
++.dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
++.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
++.mobile-nav { display: none; }
+ @media (max-width: 800px) {
+   .auth-layout {
+     grid-template-columns: 1fr;
+@@ -573,6 +600,8 @@
+   .sidebar {
+     display: none;
+   }
++  .mobile-nav { display: flex; gap: 18px; padding: 14px 18px; background: white; }
++  .mobile-nav a { color: #39723f; font-size: 13px; }
+   .topbar {
+     height: 64px;
+     padding: 0 18px;
+--- a/frontend/src/api/userManagement.ts
++++ b/frontend/src/api/userManagement.ts
+@@ -0,0 +1,18 @@
++import http, { type Envelope, type User } from "./http";
++
++export type ManagedUser = Pick<User, "userId" | "userName" | "nickName" | "status"> & {
++  role: "admin" | "user";
++};
++
++export async function listManagedUsers(): Promise<ManagedUser[]> {
++  const { data } = await http.get<Envelope<ManagedUser[]>>("/system/user/list");
++  if (!Array.isArray(data.data)) throw new Error("用户列表响应格式错误");
++  return data.data;
++}
++
++export async function setUserStatus(userId: number, status: ManagedUser["status"]): Promise<ManagedUser> {
++  const { data } = await http.put<Envelope<ManagedUser>>(`/system/user/${userId}/status`, { status });
++  if (!data.data || data.data.userId !== userId || data.data.status !== status)
++    throw new Error("账号状态响应格式错误，请刷新列表确认");
++  return data.data;
++}
+--- a/frontend/src/views/ProfileView.vue
++++ b/frontend/src/views/ProfileView.vue
+@@ -1 +1,23 @@
+-<template><main>功能待实现</main></template>
++<script setup lang="ts">
++import { ref } from "vue";
++import { useAuthStore } from "../stores/auth";
++const auth = useAuthStore();
++const busy = ref(false);
++const error = ref("");
++async function refresh() {
++  busy.value = true;
++  error.value = "";
++  try { await auth.loadInfo(); }
++  catch (e) { error.value = (e as Error).message; }
++  finally { busy.value = false; }
++}
++</script>
++<template>
++  <div class="content-head"><div><div class="eyebrow">我的账户</div><h1>个人资料</h1><p>当前登录账号的信息。</p></div><button class="secondary-button" :disabled="busy" @click="refresh">刷新资料</button></div>
++  <section class="card profile-card" aria-label="个人资料">
++    <div class="profile-identity"><span class="large-avatar" aria-hidden="true">{{ auth.user?.nickName?.slice(0, 1) }}</span><div><h3>{{ auth.user?.nickName }}</h3><p>{{ auth.user?.userName }} <span class="role-pill">{{ auth.isAdmin ? "管理员" : "普通用户" }}</span></p></div></div>
++    <div class="section-divider"></div>
++    <p>账号 ID：{{ auth.user?.userId }}</p><p>账号状态：{{ auth.user?.status === "0" ? "已启用" : "已停用" }}</p>
++    <p v-if="error" class="form-error" role="alert">{{ error }}</p>
++  </section>
++</template>
+--- a/frontend/src/views/UserManagementView.vue
++++ b/frontend/src/views/UserManagementView.vue
+@@ -1 +1,127 @@
+-<template><main>功能待实现</main></template>
++<script setup lang="ts">
++import { computed, onMounted, ref } from "vue";
++import { RefreshCw, Search, ShieldCheck } from "lucide-vue-next";
++import { listManagedUsers, setUserStatus, type ManagedUser } from "../api/userManagement";
++
++const users = ref<ManagedUser[]>([]);
++const query = ref("");
++const loading = ref(false);
++const loadError = ref("");
++const actionError = ref("");
++const success = ref("");
++const saving = ref(false);
++const selected = ref<ManagedUser | null>(null);
++const statusDialog = ref<HTMLDialogElement>();
++const filteredUsers = computed(() => {
++  const text = query.value.trim().toLocaleLowerCase();
++  return users.value.filter((u) => `${u.userName} ${u.nickName}`.toLocaleLowerCase().includes(text));
++});
++const action = computed(() => selected.value?.status === "0" ? "停用" : "启用");
++
++async function load() {
++  if (loading.value || saving.value) return;
++  loading.value = true;
++  loadError.value = "";
++  success.value = "";
++  try {
++    users.value = await listManagedUsers();
++  } catch (error) {
++    loadError.value = (error as Error).message;
++  } finally {
++    loading.value = false;
++  }
++}
++
++function askChange(user: ManagedUser) {
++  if (user.role !== "user" || saving.value) return;
++  selected.value = user;
++  actionError.value = "";
++  success.value = "";
++  statusDialog.value?.showModal();
++}
++
++function cancel(event?: Event) {
++  if (saving.value) {
++    event?.preventDefault();
++    return;
++  }
++  statusDialog.value?.close();
++  selected.value = null;
++}
++
++async function confirmChange() {
++  const user = selected.value;
++  if (!user || saving.value) return;
++  const status = user.status === "0" ? "1" : "0";
++  saving.value = true;
++  actionError.value = "";
++  try {
++    const updated = await setUserStatus(user.userId, status);
++    users.value = users.value.map((item) => item.userId === updated.userId ? updated : item);
++    success.value = `账号 ${updated.userName} 已${status === "0" ? "启用，可重新登录" : "停用，已有登录已失效"}`;
++    statusDialog.value?.close();
++    selected.value = null;
++  } catch (error) {
++    actionError.value = (error as Error).message;
++  } finally {
++    saving.value = false;
++  }
++}
++
++onMounted(load);
++</script>
++
++<template>
++  <div class="content-head">
++    <div>
++      <div class="eyebrow">账户与权限</div>
++      <h1>用户管理</h1>
++      <p>查看平台账号，启用或停用普通用户。</p>
++    </div>
++    <button class="secondary-button" :disabled="loading || saving" @click="load">
++      <RefreshCw :size="15" />刷新列表
++    </button>
++  </div>
++  <p class="management-note"><ShieldCheck :size="16" />管理员账号受保护。停用保留账号和历史记录，并使已有登录失效。</p>
++  <p v-if="success" class="form-success" role="status">{{ success }}</p>
++  <section class="card table-card" aria-label="账号列表" :aria-busy="loading">
++    <div class="table-toolbar">
++      <label class="search-wrap">
++        <Search :size="16" /><input v-model="query" aria-label="搜索用户名或昵称" placeholder="搜索用户名或昵称" type="search" />
++      </label>
++      <span class="table-count">共 {{ users.length }} 个账号</span>
++    </div>
++    <div v-if="loading" class="loading-card" role="status">正在加载账号…</div>
++    <div v-else-if="loadError" class="empty-state">
++      <p class="form-error" role="alert">加载失败：{{ loadError }}</p>
++      <button class="secondary-button" @click="load">重试</button>
++    </div>
++    <div v-else-if="filteredUsers.length === 0" class="empty-state" role="status">
++      {{ users.length ? "没有匹配的账号，请调整搜索条件。" : "暂无账号。" }}
++    </div>
++    <div v-else class="table-scroll">
++      <table>
++        <caption class="sr-only">用户账号、角色和状态</caption>
++        <thead><tr><th scope="col">账号</th><th scope="col">昵称</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col" class="align-right">操作</th></tr></thead>
++        <tbody>
++          <tr v-for="user in filteredUsers" :key="user.userId" :data-user-id="user.userId">
++            <td><div class="user-cell"><span class="small-avatar" aria-hidden="true">{{ user.nickName.slice(0, 1) }}</span><div><strong>{{ user.userName }}</strong><small>ID {{ user.userId }}</small></div></div></td>
++            <td>{{ user.nickName }}</td>
++            <td>{{ user.role === "admin" ? "管理员" : "普通用户" }}</td>
++            <td><span class="status-pill" :class="{ inactive: user.status === '1' }"><span aria-hidden="true"></span>{{ user.status === "0" ? "已启用" : "已停用" }}</span></td>
++            <td class="align-right">
++              <span v-if="user.role === 'admin'" class="protected-label">受保护</span>
++              <button v-else class="table-action" :disabled="saving" :aria-label="`${user.status === '0' ? '停用' : '启用'} ${user.userName}`" @click="askChange(user)">{{ user.status === "0" ? "停用" : "启用" }}</button>
++            </td>
++          </tr>
++        </tbody>
++      </table>
++    </div>
++  </section>
++  <dialog ref="statusDialog" class="status-dialog" aria-labelledby="status-dialog-title" aria-describedby="status-dialog-description" @cancel="cancel">
++    <h2 id="status-dialog-title">确认{{ action }}账号</h2>
++    <p id="status-dialog-description">{{ action }} {{ selected?.userName }}？{{ selected?.status === "0" ? "该用户的所有已有登录将失效，无法继续访问平台。账号和历史记录会保留。" : "该用户可重新登录。之前失效的登录不会恢复。" }}</p>
++    <p v-if="actionError" class="form-error" role="alert">操作失败：{{ actionError }}</p>
++    <div class="dialog-actions"><button class="secondary-button" :disabled="saving" autofocus @click="cancel()">取消</button><button class="primary-button" :disabled="saving" @click="confirmChange">{{ saving ? "正在保存…" : `确认${action}` }}</button></div>
++  </dialog>
++</template>

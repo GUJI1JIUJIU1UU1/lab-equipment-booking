@@ -1,0 +1,88 @@
+{
+  "sourceSha256": "0a9036a7d191e6c54890389802cb30c1618edf8060da26a2b8dc7a851c86bdfd",
+  "note": "Selected XML fields only; properties and system output omitted. Not a new execution.",
+  "tests": "11",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "12.482",
+  "cases": [
+    {
+      "name": "onlyAdminManagesUsersAndAdminCannotBeDisabled",
+      "time": "3.228",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "disablingRevokesAllTokensAndReenableRequiresNewLoginWithoutDeletingHistory",
+      "time": "0.602",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "expiredOrTamperedTokenCannotAuthenticate",
+      "time": "0.201",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "registrationHashesPasswordRejectsDuplicateAndPrivilegeInjection",
+      "time": "0.221",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "publicConfigurationAndRoleMenusHaveContractShapes",
+      "time": "0.269",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "profileOnlyChangesAuthenticatedUsersAllowedFieldsAndPersists",
+      "time": "0.32",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "wrongPasswordUnknownUserMissingAndForgedTokensAreRejected",
+      "time": "0.253",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "malformedJsonAndInvalidIdsReturn400RatherThan500",
+      "time": "0.146",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "everyProtectedAccountEndpointRequiresAuthentication",
+      "time": "0.07",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "logoutRevokesOnlyCurrentSessionAndStoresOnlyDigest",
+      "time": "0.278",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    },
+    {
+      "name": "simultaneousRegistrationStillCreatesOnlyOneAccount",
+      "time": "0.158",
+      "failureCount": 0,
+      "errorCount": 0,
+      "skippedCount": 0
+    }
+  ]
+}
