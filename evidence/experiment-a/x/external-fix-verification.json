@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-30T00:22:18.212434+08:00",
+  "type": "targeted_external_fix_verification",
+  "developer_snapshot_at": "2026-11-29T23:44:44.9454510+08:00",
+  "source": "collected-fix",
+  "historical_evidence_checked": {
+    "backend_pass": 141,
+    "backend_skip": 7,
+    "frontend_pass": 100,
+    "frontend_skip": 0,
+    "backend_build": "success",
+    "frontend_build": "success",
+    "date": "2026-11-29"
+  },
+  "organizer_rerun": {
+    "date": "2026-11-30",
+    "backend_targeted": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "frontend_targeted": {
+      "pass": 22,
+      "fail": 0,
+      "skip": 0
+    },
+    "backend_build": "success",
+    "full_regression_repeated": false
+  },
+  "closed_items": [
+    "EXT-01",
+    "EXT-02"
+  ],
+  "human_acceptance": false,
+  "done": false,
+  "first_review_metric": "0/1",
+  "post_done_rework": false,
+  "commands": [
+    {
+      "cwd": "D:\\BMAD-Team-Project\\experimentA\\organizer\\X-browser-acceptance-20261130\\workspace",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/focused-check.ps1 -Task backend-test",
+      "selector": "-Dtest=UsageQueryIntegrationTest",
+      "output": "evidence/focused-backend-output.txt"
+    },
+    {
+      "cwd": "D:\\BMAD-Team-Project\\experimentA\\organizer\\X-browser-acceptance-20261130\\workspace\\frontend",
+      "command": "D:/nodejs/node.exe --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/usage-query-ui.test.mjs",
+      "output": "evidence/focused-frontend-output.txt"
+    },
+    {
+      "cwd": "D:\\BMAD-Team-Project\\experimentA\\organizer\\X-browser-acceptance-20261130\\workspace",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task backend-build",
+      "output": "evidence/package-output.txt"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "Path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsController.java",
+    "SHA256": "F32310778110C7BD8DC6C65C7BCB67A0145C4F0249620C52A437122AA821990E",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsDtos.java",
+    "SHA256": "C48A7FF5CBEE19C774ADB5DB79386999DE0236B7EE012FFA38DEAF27AD49261B",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsService.java",
+    "SHA256": "EF9F8FCBF2BA6E845CB649C0BB9A694A39054561D1194701A591CAD536AF44B6",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsRepository.java",
+    "SHA256": "455E096CE0807F856CD06614B1A8FF0A8175DAAAFF1CA7FB4A8C3018FDE2A212",
+    "ChangedThisRound": false
+  },
+  {
+    "Path": "backend/src/test/java/com/lab/share/auth/statistics/StatisticsIntegrationTest.java",
+    "SHA256": "F95FF2ABF671287991D9BAB04559DF79E4311CD34524A4F9296A89862727AAB2",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "frontend/src/api/statistics.ts",
+    "SHA256": "A164DFF04F5C60BAA546B79E5D2E0779F641AA3C7B305DF378989EE6D93652A9",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "frontend/src/views/UsageStatisticsView.vue",
+    "SHA256": "16BAB6AD2780B9952B6515FC3BFD1D43A0C66FCF9860375AB0BF9E3628EE600B",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "frontend/tests/statistics-ui.test.mjs",
+    "SHA256": "5F45434215134DB27AB5F48686B4B7501B3E8323F0E16FED1018CD5B96F64ADB",
+    "ChangedThisRound": true
+  },
+  {
+    "Path": "frontend/src/App.vue",
+    "SHA256": "287C31234530F57F7E7EA91764627C974C6CDC6C7B0C3D44F4081D5D7EBBD4D5",
+    "ChangedThisRound": false
+  },
+  {
+    "Path": "frontend/src/router/index.ts",
+    "SHA256": "B56DD8741F166529940EEA382C6901583BCB4062EDFC5CB62AF6678A87E719B1",
+    "ChangedThisRound": false
+  },
+  {
+    "Path": "frontend/package.json",
+    "SHA256": "2DFC00C0F0676372C8A2C3536C671C1050B8786928123E99B29FDBFDA37089D2",
+    "ChangedThisRound": false
+  }
+]

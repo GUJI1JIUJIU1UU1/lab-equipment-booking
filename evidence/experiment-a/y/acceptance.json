@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-30T17:32:46.721576+08:00",
+  "confirmation_date": "2026-11-30",
+  "user_quote": "我已经实际验收了 Y 的界面，检查结果与上次给出的预期一致，没有发现问题，确认接受 US-12。",
+  "operation_start": null,
+  "operation_end": null,
+  "scope": "Y实验交付US-12 accepted/done；原项目尚未整合",
+  "source": "本次用户消息原文；记录时间不是原始消息或浏览器操作时间",
+  "manifest_sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+  "first_review": "0/1",
+  "pre_acceptance_corrections_are_rework": false
+}

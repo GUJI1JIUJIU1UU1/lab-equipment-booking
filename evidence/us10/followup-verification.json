@@ -1,0 +1,686 @@
+{
+  "phase": "2026-11-25 US-10 targeted follow-up",
+  "backend": {
+    "discovered": 140,
+    "passed": 133,
+    "skipped": 7,
+    "failed": 0,
+    "suites": [
+      {
+        "name": "com.lab.share.auth.AccountIntegrationTest",
+        "tests": "11",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "onlyAdminManagesUsersAndAdminCannotBeDisabled",
+            "skipped": false
+          },
+          {
+            "name": "disablingRevokesAllTokensAndReenableRequiresNewLoginWithoutDeletingHistory",
+            "skipped": false
+          },
+          {
+            "name": "expiredOrTamperedTokenCannotAuthenticate",
+            "skipped": false
+          },
+          {
+            "name": "registrationHashesPasswordRejectsDuplicateAndPrivilegeInjection",
+            "skipped": false
+          },
+          {
+            "name": "publicConfigurationAndRoleMenusHaveContractShapes",
+            "skipped": false
+          },
+          {
+            "name": "profileOnlyChangesAuthenticatedUsersAllowedFieldsAndPersists",
+            "skipped": false
+          },
+          {
+            "name": "wrongPasswordUnknownUserMissingAndForgedTokensAreRejected",
+            "skipped": false
+          },
+          {
+            "name": "malformedJsonAndInvalidIdsReturn400RatherThan500",
+            "skipped": false
+          },
+          {
+            "name": "everyProtectedAccountEndpointRequiresAuthentication",
+            "skipped": false
+          },
+          {
+            "name": "logoutRevokesOnlyCurrentSessionAndStoresOnlyDigest",
+            "skipped": false
+          },
+          {
+            "name": "simultaneousRegistrationStillCreatesOnlyOneAccount",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.equipment.EquipmentIntegrationTest",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "statusWriteWaitsForSharedEquipmentLock",
+            "skipped": false
+          },
+          {
+            "name": "databaseRejectsDuplicateOccupationAndReleasesInactiveSlot",
+            "skipped": false
+          },
+          {
+            "name": "equipmentCrudFiltersAndImmutableUniqueCode",
+            "skipped": false
+          },
+          {
+            "name": "realOccupationUtcBoundariesReleaseAndPrivacy",
+            "skipped": false
+          },
+          {
+            "name": "rolesAndInputBoundaries",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.reservation.ReservationAdminQueryIntegrationTest",
+        "tests": "12",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "doesNotExposeAuditFieldsAndKeepsPendingSemantics",
+            "skipped": false
+          },
+          {
+            "name": "emptyStatusBehavesLikeAll",
+            "skipped": false
+          },
+          {
+            "name": "mineExposesOwnReviewReason",
+            "skipped": false
+          },
+          {
+            "name": "ordersBySlotStartDescending",
+            "skipped": false
+          },
+          {
+            "name": "exposesReviewReasonOnlyForRejected",
+            "skipped": false
+          },
+          {
+            "name": "filtersByEachOfFiveStatuses",
+            "skipped": false
+          },
+          {
+            "name": "adminQueriesAllReservationsByDefault",
+            "skipped": false
+          },
+          {
+            "name": "rejectsNonAdminAndAnonymous",
+            "skipped": false
+          },
+          {
+            "name": "detailHidesOthersReviewReasonFromRegularUser",
+            "skipped": false
+          },
+          {
+            "name": "adminDetailExposesReviewReason",
+            "skipped": false
+          },
+          {
+            "name": "rejectsInvalidStatusWithBadRequest",
+            "skipped": false
+          },
+          {
+            "name": "projectsStartedPendingAsExpiredAndPersists",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.reservation.ReservationIntegrationTest",
+        "tests": "37",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "tenConcurrentRequestsLeaveOneReservation",
+            "skipped": false
+          },
+          {
+            "name": "deadlockRollsBackFirstTransactionBeforeRetry",
+            "skipped": false
+          },
+          {
+            "name": "detailEnforcesOwnershipAndAllowsAdminAccess",
+            "skipped": false
+          },
+          {
+            "name": "cancelEnforcesOwnershipAdminRoleAndExistence",
+            "skipped": false
+          },
+          {
+            "name": "cancellationAndExpirationRaceLeavesExpiredState",
+            "skipped": false
+          },
+          {
+            "name": "minePersistsExpiredPendingAndReleasesActiveSlots",
+            "skipped": false
+          },
+          {
+            "name": "expirationLocksMultipleDevicesAndReservationsInStableOrder",
+            "skipped": false
+          },
+          {
+            "name": "mineReturnsOnlyOwnReservationsWithStableOrdering",
+            "skipped": false
+          },
+          {
+            "name": "cancelledSlotCanBeReservedAgain",
+            "skipped": false
+          },
+          {
+            "name": "cancellationLocksEquipmentBeforeReservationAndUsesConditionalUpdate",
+            "skipped": false
+          },
+          {
+            "name": "zeroConditionalUpdateRereadsFinalState",
+            "skipped": false
+          },
+          {
+            "name": "cancellationDeadlockRollsBackFirstTransactionBeforeRetry",
+            "skipped": false
+          },
+          {
+            "name": "createsReservationAndReturnsUtcTimes",
+            "skipped": false
+          },
+          {
+            "name": "rejectsDuplicateActiveOccupation",
+            "skipped": false
+          },
+          {
+            "name": "secondDeadlockIsNotRetriedAgain",
+            "skipped": false
+          },
+          {
+            "name": "expirationDoesNotOverwriteConcurrentApproval",
+            "skipped": false
+          },
+          {
+            "name": "repeatedCancellationIsIdempotentAndPreservesCancelledAt",
+            "skipped": false
+          },
+          {
+            "name": "schedulerProcessesAtMostOneHundredReservationsPerBatch",
+            "skipped": false
+          },
+          {
+            "name": "anonymousReservationQueriesReturnUnauthorized",
+            "skipped": false
+          },
+          {
+            "name": "startedPendingIsPersistedExpiredBeforeConflictResponse",
+            "skipped": false
+          },
+          {
+            "name": "rejectsPurposePastSlotInvalidSlotAndMaintenance",
+            "skipped": false
+          },
+          {
+            "name": "concurrentCancellationTransitionsOnlyOnce",
+            "skipped": false
+          },
+          {
+            "name": "rejectedAndExpiredReservationsCannotBeCancelled",
+            "skipped": false
+          },
+          {
+            "name": "detailPersistsExpiredPendingAndReleasesActiveSlot",
+            "skipped": false
+          },
+          {
+            "name": "cancelRejectsNonPositiveReservationIds",
+            "skipped": false
+          },
+          {
+            "name": "startedApprovedRemainsApprovedAndReturnsStartedConflict",
+            "skipped": false
+          },
+          {
+            "name": "startedApprovedAndCancelledStatusesAreNotProjected",
+            "skipped": false
+          },
+          {
+            "name": "anonymousAndDisabledUserCancellationReturnUnauthorized",
+            "skipped": false
+          },
+          {
+            "name": "acceptsShanghaiAtEightAndAtNineteenThirty",
+            "skipped": false
+          },
+          {
+            "name": "cancelsFuturePendingAndReleasesActiveSlot",
+            "skipped": false
+          },
+          {
+            "name": "cancelsFutureApprovedAndReleasesActiveSlot",
+            "skipped": false
+          },
+          {
+            "name": "secondCancellationDeadlockIsNotRetriedAgain",
+            "skipped": false
+          },
+          {
+            "name": "zeroCancellationUpdateRereadsFinalStateWithoutOverwriting",
+            "skipped": false
+          },
+          {
+            "name": "rejectsShanghaiBeforeEightAndAtTwenty",
+            "skipped": false
+          },
+          {
+            "name": "schedulerBatchExpiresOnlyDuePendingReservations",
+            "skipped": false
+          },
+          {
+            "name": "mineReturnsEmptyArrayWhenUserHasNoReservations",
+            "skipped": false
+          },
+          {
+            "name": "rejectsAdminSubmissionAndPastOccupiedSlotBeforeConflict",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.reservation.ReservationReviewIntegrationTest",
+        "tests": "30",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "pendingExpiresAtMostOneHundredPerCall",
+            "skipped": false
+          },
+          {
+            "name": "concurrentRejectionsPreserveOneReason",
+            "skipped": false
+          },
+          {
+            "name": "pendingPersistsDuePendingAsExpired",
+            "skipped": false
+          },
+          {
+            "name": "reviewPermissionsAndIdValidation",
+            "skipped": false
+          },
+          {
+            "name": "concurrentApprovalAndRejectionOneWins",
+            "skipped": false
+          },
+          {
+            "name": "expiredReservationCannotBeReviewed",
+            "skipped": false
+          },
+          {
+            "name": "pendingReturnsOnlyFuturePendingReservations",
+            "skipped": false
+          },
+          {
+            "name": "concurrentApprovalAndUserCancellationFollowTransitionRules",
+            "skipped": false
+          },
+          {
+            "name": "approveFuturePendingWritesAuditFieldsAndKeepsActiveSlot",
+            "skipped": false
+          },
+          {
+            "name": "cancelledReservationCannotBeReviewed",
+            "skipped": false
+          },
+          {
+            "name": "approveMaintenanceEquipmentReturnsUnavailable",
+            "skipped": false
+          },
+          {
+            "name": "rejectMaintenanceEquipmentSucceeds",
+            "skipped": false
+          },
+          {
+            "name": "secondReviewDeadlockIsNotRetriedAgain",
+            "skipped": false
+          },
+          {
+            "name": "startedPendingApprovalPersistsExpiredBeforeConflict",
+            "skipped": false
+          },
+          {
+            "name": "rejectAfterApprovalReturnsConflictWithoutOverwrite",
+            "skipped": false
+          },
+          {
+            "name": "pendingOrdersBySlotStartThenId",
+            "skipped": false
+          },
+          {
+            "name": "repeatedApprovalIsIdempotentWithoutRewritingAuditFields",
+            "skipped": false
+          },
+          {
+            "name": "startedPendingRejectionPersistsExpiredBeforeConflict",
+            "skipped": false
+          },
+          {
+            "name": "approveIgnoresReasonAndRejectsUnknownFields",
+            "skipped": false
+          },
+          {
+            "name": "rejectFuturePendingStoresStrippedReasonAndReleasesSlot",
+            "skipped": false
+          },
+          {
+            "name": "repeatedRejectionIsIdempotentWithoutRewritingAuditFields",
+            "skipped": false
+          },
+          {
+            "name": "rejectWithoutReasonReturnsBadRequest",
+            "skipped": false
+          },
+          {
+            "name": "concurrentApprovalsBothReturnOk",
+            "skipped": false
+          },
+          {
+            "name": "approveAfterRejectionReturnsConflictWithoutOverwrite",
+            "skipped": false
+          },
+          {
+            "name": "rejectTwoHundredOneCodePointsReturnsBadRequest",
+            "skipped": false
+          },
+          {
+            "name": "reviewDeadlockRollsBackAndRetriesOnce",
+            "skipped": false
+          },
+          {
+            "name": "rejectTwoHundredOneRawCodePointsDespiteStrippableReturnsBadRequest",
+            "skipped": false
+          },
+          {
+            "name": "rejectReasonIsStrippedAndInnerSpacesKept",
+            "skipped": false
+          },
+          {
+            "name": "rejectExactlyTwoHundredCodePointsSucceeds",
+            "skipped": false
+          },
+          {
+            "name": "rejectBlankReasonReturnsBadRequest",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.usage.UsageIntegrationTest",
+        "tests": "38",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "cases": [
+          {
+            "name": "permissionsAllOperations",
+            "skipped": false
+          },
+          {
+            "name": "fullLifecycleAndPersistence",
+            "skipped": false
+          },
+          {
+            "name": "checksLatestStateAfterEquipmentLock(boolean)[1]",
+            "skipped": false
+          },
+          {
+            "name": "checksLatestStateAfterEquipmentLock(boolean)[2]",
+            "skipped": false
+          },
+          {
+            "name": "unicodeCodepoints",
+            "skipped": false
+          },
+          {
+            "name": "otherAndMissingHaveSameMessage",
+            "skipped": false
+          },
+          {
+            "name": "nextBookingCanStartWhilePreviousInUse",
+            "skipped": false
+          },
+          {
+            "name": "emptyNotes(String)[1]",
+            "skipped": false
+          },
+          {
+            "name": "emptyNotes(String)[2]",
+            "skipped": false
+          },
+          {
+            "name": "inUseContainsNullEndFields",
+            "skipped": false
+          },
+          {
+            "name": "invalidPathIdsReturn400WithoutWrites(String)[1]",
+            "skipped": false
+          },
+          {
+            "name": "invalidPathIdsReturn400WithoutWrites(String)[2]",
+            "skipped": false
+          },
+          {
+            "name": "invalidPathIdsReturn400WithoutWrites(String)[3]",
+            "skipped": false
+          },
+          {
+            "name": "invalidPathIdsReturn400WithoutWrites(String)[4]",
+            "skipped": false
+          },
+          {
+            "name": "nonApproved(String)[1]",
+            "skipped": false
+          },
+          {
+            "name": "nonApproved(String)[2]",
+            "skipped": false
+          },
+          {
+            "name": "nonApproved(String)[3]",
+            "skipped": false
+          },
+          {
+            "name": "nonApproved(String)[4]",
+            "skipped": false
+          },
+          {
+            "name": "missingResources",
+            "skipped": false
+          },
+          {
+            "name": "databaseConstraints",
+            "skipped": false
+          },
+          {
+            "name": "startRejectsClientFields",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[1]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[2]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[3]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[4]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[5]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[6]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[7]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[8]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[9]",
+            "skipped": false
+          },
+          {
+            "name": "invalidInput(String)[10]",
+            "skipped": false
+          },
+          {
+            "name": "halfOpenBoundary",
+            "skipped": false
+          },
+          {
+            "name": "unauthorizedRequestsNeverTakeEquipmentLock",
+            "skipped": false
+          },
+          {
+            "name": "maintenanceFirstStartDenied",
+            "skipped": false
+          },
+          {
+            "name": "concurrentStartAndFinishKeepFirstResult",
+            "skipped": false
+          },
+          {
+            "name": "queryNullExplicitAndReadOnly",
+            "skipped": false
+          },
+          {
+            "name": "clockRegressionDoesNotCorrupt",
+            "skipped": false
+          },
+          {
+            "name": "repeatsAndOvertimeMaintenanceFinish",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "name": "com.lab.share.auth.usage.UsageMySqlTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "7",
+        "cases": [
+          {
+            "name": "uniqueForeignKeyAndChecksAreEnforced",
+            "skipped": true
+          },
+          {
+            "name": "thousandSupplementaryCharactersFitProductionVarchar",
+            "skipped": true
+          },
+          {
+            "name": "lockWaitRechecksCommittedMaintenance",
+            "skipped": true
+          },
+          {
+            "name": "connectorUtcMicrosecondsAndDurationRoundTrip",
+            "skipped": true
+          },
+          {
+            "name": "concurrentStartAndFinishKeepSingleFirstResult",
+            "skipped": true
+          },
+          {
+            "name": "upgradePreservesV1V2SyntheticData",
+            "skipped": true
+          },
+          {
+            "name": "lockWaitRechecksEndBoundary",
+            "skipped": true
+          }
+        ]
+      }
+    ]
+  },
+  "frontend": {
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0,
+    "existing": 49,
+    "usage_view": 24,
+    "usage_production_routing": 5,
+    "TZ": "UTC"
+  },
+  "build": "passed",
+  "mysql": "not rerun; prior 7/7 evidence retained",
+  "browser": "pending manual acceptance",
+  "redacted_lines": {
+    "backend-d-first": 0,
+    "backend-regression": 45,
+    "frontend-regression": 0,
+    "frontend-build": 0
+  },
+  "scope_check": {
+    "modified": [
+      "_bmad-output/implementation-artifacts/spec-4-1-usage-start-end.md",
+      "backend/src/test/java/com/lab/share/auth/usage/UsageIntegrationTest.java",
+      "decision-log.md",
+      "evidence/us10/README.md",
+      "evidence/us10/bmad-execution.md",
+      "evidence/us10/review-triage.md",
+      "frontend/package.json",
+      "frontend/src/App.vue",
+      "frontend/src/views/UsageRegistrationView.vue",
+      "frontend/tests/usage-ui.test.mjs"
+    ],
+    "added": [
+      "docs/D-module-handoff.md",
+      "evidence/us10/followup-backend-d-first.txt",
+      "evidence/us10/followup-backend-regression.txt",
+      "evidence/us10/followup-frontend-build.txt",
+      "evidence/us10/followup-frontend-d-first.txt",
+      "evidence/us10/followup-frontend-regression.txt",
+      "evidence/us10/followup-verification.json",
+      "frontend/tests/usage-routing.test.mjs"
+    ],
+    "deleted": [
+      "_bmad-output/implementation-artifacts/us10-implementation.md",
+      "evidence/us10/review-fix-results.md"
+    ],
+    "protected_files_unchanged": true,
+    "D001_D015_byte_identical": true,
+    "broken_current_links": [],
+    "old_deleted_link_targets": [],
+    "checks": "SHA256 against start-of-turn baseline; markdown link targets checked across Git-visible repo files",
+    "usage_business_script_unchanged": true
+  }
+}

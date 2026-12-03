@@ -1086,7 +1086,7 @@
         "tags": [
           "D"
         ],
-        "description": "普通用户查询本人使用记录，管理员可查询全部，返回data数组；组合筛选与分页使用/lab/usage/search。",
+        "description": "普通用户仅查询本人记录，管理员查询全部；返回data数组。按actualStart降序、usageId降序。组合筛选与分页使用/lab/usage/search。US-11已实现并整合，2026-11-30获联合人工接受。",
         "x-story-id": "US-11",
         "x-roles": [
           "admin",
@@ -1139,6 +1139,16 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "401": {
+            "description": "未登录或令牌失效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -1150,7 +1160,7 @@
         "tags": [
           "D"
         ],
-        "description": "管理员查询不限定日期的汇总数据；日期筛选与设备排名使用/lab/usage/statistics/range。",
+        "description": "仅管理员，不限日期的全历史四项汇总；reservationCount含五种预约状态，approvedCount仅当前APPROVED，completedUsageCount及totalUsageSeconds仅计COMPLETED。与日期接口口径相同，但不要求不同数据范围的总值相等。US-12已实现并整合，2026-11-30获联合人工接受。",
         "x-story-id": "US-12",
         "x-roles": [
           "admin"
@@ -1199,6 +1209,26 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "401": {
+            "description": "未登录或令牌失效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "仅管理员可查询统计。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -1916,7 +1946,7 @@
         "tags": [
           "D"
         ],
-        "description": "",
+        "description": "仅普通用户本人操作；服务器UTC时间；设备→预约→使用记录锁序；重复返回首次记录，完成后重复开始也返回原记录。首次开始要求APPROVED、非维护和slotStart ≤ now < slotEnd；结束允许超时及维护。",
         "x-story-id": "US-10",
         "x-roles": [
           "user"
@@ -1965,6 +1995,56 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "400": {
+            "description": "请求字段、类型或参数不合法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或账号停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "管理员无登记权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "预约或使用记录不存在或不属于本人",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态或服务器时间冲突；首次开始时设备维护返回bizCode=EQUIPMENT_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -1988,7 +2068,7 @@
         "tags": [
           "D"
         ],
-        "description": "",
+        "description": "仅普通用户本人操作；服务器UTC时间；设备→预约→使用记录锁序；重复返回首次记录，完成后重复开始也返回原记录。首次开始要求APPROVED、非维护和slotStart ≤ now < slotEnd；结束允许超时及维护。",
         "x-story-id": "US-10",
         "x-roles": [
           "user"
@@ -2037,6 +2117,56 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "400": {
+            "description": "请求字段、类型或参数不合法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或账号停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "管理员无登记权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "预约或使用记录不存在或不属于本人",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态或服务器时间冲突；首次开始时设备维护返回bizCode=EQUIPMENT_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -2062,7 +2192,8 @@
                     "type": "string",
                     "maxLength": 1000
                   }
-                }
+                },
+                "additionalProperties": false
               }
             }
           }
@@ -2076,7 +2207,7 @@
         "tags": [
           "D"
         ],
-        "description": "user只能本人；日期对同时出现、至多31天，按预约开始的上海日期。",
+        "description": "user仅本人，admin全部；user传userId一律403（包括本人ID）。日期成对可选、含两端且最多31天，按预约开始的上海日期；页面初始不限制日期。合法但不存在的设备/用户ID返回空rows和total=0；非法类型、日期或分页参数400。actualStart降序、usageId降序。US-11已实现并整合，2026-11-30获联合人工接受。",
         "x-story-id": "US-11",
         "x-roles": [
           "admin",
@@ -2134,6 +2265,36 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "401": {
+            "description": "未登录或令牌失效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "角色权限不足；普通用户不得使用userId查询条件或访问统计。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法类型、日期或分页参数（如适用）。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -2145,7 +2306,7 @@
               "type": "string",
               "format": "date"
             },
-            "description": ""
+            "description": "与另一端日期同时提供，含首尾、最多31天，按预约开始的上海日期。"
           },
           {
             "name": "dateTo",
@@ -2155,7 +2316,7 @@
               "type": "string",
               "format": "date"
             },
-            "description": ""
+            "description": "与另一端日期同时提供，含首尾、最多31天，按预约开始的上海日期。"
           },
           {
             "name": "equipmentId",
@@ -2166,7 +2327,7 @@
               "format": "int64",
               "minimum": 1
             },
-            "description": ""
+            "description": "合法但不存在的ID返回空结果。"
           },
           {
             "name": "userId",
@@ -2177,7 +2338,7 @@
               "format": "int64",
               "minimum": 1
             },
-            "description": "仅admin允许"
+            "description": "仅admin允许；user传入（包括本人ID）返回403。合法但不存在的ID返回空结果。"
           },
           {
             "name": "status",
@@ -2225,7 +2386,7 @@
         "tags": [
           "D"
         ],
-        "description": "",
+        "description": "仅管理员；按预约开始的上海日期，含起止且最多31天，跨午夜完成仍归预约开始日。只按日期筛选。设备仅列范围内有预约者（含无完成使用者），不补全设备零行；按totalUsageSeconds降序、equipmentId升序。同一范围四项汇总与设备合计一致。无完成使用仅完成数/秒数为0，预约指标保留；无预约才全零及空设备数组。US-12已实现并整合，2026-11-30获联合人工接受。",
         "x-story-id": "US-12",
         "x-roles": [
           "admin"
@@ -2274,6 +2435,36 @@
           },
           "default": {
             "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "401": {
+            "description": "未登录或令牌失效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "仅管理员可查询统计。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法类型、日期或分页参数（如适用）。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -2285,7 +2476,7 @@
               "type": "string",
               "format": "date"
             },
-            "description": ""
+            "description": "必填，与另一端组成合法日期范围，含首尾且最多31天；按预约开始的上海日期。"
           },
           {
             "name": "dateTo",
@@ -2295,7 +2486,149 @@
               "type": "string",
               "format": "date"
             },
-            "description": ""
+            "description": "必填，与另一端组成合法日期范围，含首尾且最多31天；按预约开始的上海日期。"
+          }
+        ]
+      }
+    },
+    "/lab/usage/by-reservation/{reservationId}": {
+      "get": {
+        "operationId": "D_get_lab_usage_by_reservation",
+        "summary": "查询本人预约使用状态",
+        "tags": [
+          "D"
+        ],
+        "description": "纯读，不创建记录、不修改预约、不触发过期；本人预约无记录返回HTTP 200、code=200、data:null；其他人或不存在404。",
+        "x-story-id": "US-10",
+        "x-roles": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；无记录明确返回data:null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        200
+                      ]
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "usageId": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 1
+                        },
+                        "reservationId": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 1
+                        },
+                        "actualStart": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "actualEnd": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "durationSeconds": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "nullable": true
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "IN_USE",
+                            "COMPLETED"
+                          ]
+                        },
+                        "notes": {
+                          "type": "string",
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": [
+                        "usageId",
+                        "reservationId",
+                        "actualStart",
+                        "actualEnd",
+                        "durationSeconds",
+                        "status",
+                        "notes"
+                      ],
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "HTTP层异常或服务错误；不要按成功处理。"
+          },
+          "401": {
+            "description": "未登录或账号停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "管理员无登记权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "预约不存在或不属于本人",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
           }
         ]
       }
@@ -2746,19 +3079,23 @@
         "properties": {
           "reservationCount": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "统计范围内全部五种状态的预约数量。"
           },
           "approvedCount": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "范围内当前APPROVED预约数量，不统计历史上曾批准。"
           },
           "completedUsageCount": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "关联范围内预约的COMPLETED使用记录数量；IN_USE不计。"
           },
           "totalUsageSeconds": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "上述COMPLETED记录实际使用秒数之和；IN_USE不计。"
           }
         },
         "required": [
@@ -2899,22 +3236,27 @@
                 },
                 "completedUsageCount": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "关联范围内预约的COMPLETED使用记录数量；IN_USE不计。"
                 },
                 "totalUsageSeconds": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "上述COMPLETED记录实际使用秒数之和；IN_USE不计。"
                 },
                 "reservationCount": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "统计范围内全部五种状态的预约数量。"
                 },
                 "approvedCount": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "范围内当前APPROVED预约数量，不统计历史上曾批准。"
                 }
               }
-            }
+            },
+            "description": "仅范围内有预约的设备，包括无完成使用者；按完成秒数降序、设备ID升序。不补全设备零行，无预约返回空数组。"
           }
         },
         "required": [

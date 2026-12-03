@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-11-30T17:58:43.939991+08:00",
+  "phase": "integration_review_after_experiment_acceptance",
+  "skill": "bmad-build",
+  "render_exit_code": 0,
+  "rendered_workflow": "_bmad/render/bmad-build/bmad-team-project-8b8c5ffec101/ab41e4fb270f4b7b510e/workflow.md",
+  "scope": "3 shared entry files plus new joint routing test against pre-integration backup; 16 accepted imported files separately hash verified",
+  "layers": [
+    {
+      "agent": "integration_blind_review",
+      "result": "No substantiated findings",
+      "finding_floor_not_fabricated": true
+    },
+    {
+      "agent": "integration_edge_review",
+      "result": []
+    },
+    {
+      "agent": "integration_verification_review",
+      "result": "No verification gaps found"
+    }
+  ],
+  "new_findings": [],
+  "experiment_first_review_metrics_unchanged": true,
+  "user_overrides": [
+    "Proceed on existing dirty branch with reversible backup; no branch switch",
+    "No commit or push; stop pending joint human acceptance; do not mark root stories done"
+  ],
+  "joint_human_acceptance": false
+}

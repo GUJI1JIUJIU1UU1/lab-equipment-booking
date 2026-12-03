@@ -1,0 +1,12 @@
+{
+  "phase": "integration_environment_verification",
+  "initial_failure": "Permission contract mismatch",
+  "initial_failure_supported_time": "2026-11-30T17:43:13.431+08:00",
+  "cause": "PowerShell POST probe omitted explicit JSON body/content type; it used form content type. Existing public exception handler maps HttpMediaTypeNotSupportedException to 500.",
+  "valid_json_admin_start": 403,
+  "preexisting_location": "backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+  "business_code_modified": false,
+  "action": "Corrected only the isolated probe to send application/json and {}; preserved first automatic record and used another synthetic reservation for full recheck. Recovered only newly-created isolated login credentials after initial script exited.",
+  "classification": "environment probe error plus observed preexisting unsupported-media error mapping; not X/Y calculation defect or accepted-story rework",
+  "remaining": "Unsupported media type can still yield 500; normal contract requests and role refusals passed. No A/shared-handler changes made."
+}

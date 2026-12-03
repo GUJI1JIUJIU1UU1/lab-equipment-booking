@@ -8,3 +8,6 @@ application-local.yml
 .env
 *.tsbuildinfo
 .vscode/
+
+# Local experiment working copies and organizer workspace
+/experimentA/

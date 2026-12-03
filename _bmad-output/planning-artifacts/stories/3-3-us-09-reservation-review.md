@@ -50,12 +50,24 @@
 **Then** 返回403。
 
 **Given** PENDING到达或超过开始时间\
-**When** 定时任务、查询或审批访问该预约\
-**Then** PENDING持久化为EXPIRED且不能批准。
+**When** 管理员对该预约执行审批并完成锁内校验\
+**Then** PENDING持久化为EXPIRED，HTTP返回409，不能批准。
+
+**Given** 待审批范围存在到期PENDING\
+**When** 查询待审批列表\
+**Then** 响应不包含到期PENDING；未被本批持久化的积压记录由后台任务继续处理。
 
 **Given** 定时过期、取消和审批同时竞争同一PENDING预约\
 **When** 三个操作并发完成\
-**Then** 最终只可能合法地为APPROVED、CANCELLED或EXPIRED；不允许状态覆盖或重复审批。
+**Then** 操作均在开始前完成时，终态只能为APPROVED或CANCELLED；锁内校验时仍为PENDING且已到开始时间则成为EXPIRED；已经批准或取消的结果不能被过期任务覆盖。
+
+**Given** 预约已为APPROVED或REJECTED\
+**When** 分别重复原APPROVE或REJECT动作\
+**Then** 返回HTTP 200及原预约，审批人、审批时间和首次驳回原因不变。
+
+**Given** 预约已为APPROVED或REJECTED\
+**When** 改为执行相反审批动作\
+**Then** 返回HTTP 409且状态不变。CANCELLED和EXPIRED预约的任何审批也返回409。
 
 ## 补充需求（2026-11-22 浏览器人工验收反馈）
 
@@ -86,7 +98,7 @@
 
 **Given** 管理员已登录\
 **When** 打开预约管理并保持默认筛选\
-**Then** 返回全部五种状态的预约，字段完整。
+**Then** 不按状态排除预约，每行含设备名称、申请人、预约起止时间、用途和状态；合成数据含五种状态时五种均可见。
 
 **Given** 管理员选择某一状态筛选\
 **When** 查询执行\

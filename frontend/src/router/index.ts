@@ -35,6 +35,9 @@ const router = createRouter({
     { path: "/reservations", name: "reservations", component: () => import("../views/MyReservationsView.vue") },
     { path: "/reservations/manage", name: "reservations-manage", component: () => import("../views/AdminReservationManageView.vue"), meta: { admin: true } },
     { path: "/reservations/pending", name: "reservations-pending", component: () => import("../views/AdminReservationsView.vue"), meta: { admin: true } },
+    { path: "/usage", name: "usage-registration", component: () => import("../views/UsageRegistrationView.vue"), meta: { user: true } },
+    { path: "/usage-records", name: "usage-records", component: () => import("../views/UsageRecordsView.vue") },
+    { path: "/statistics", name: "usage-statistics", component: () => import("../views/UsageStatisticsView.vue"), meta: { admin: true } },
     { path: "/:pathMatch(.*)*", redirect: "/profile" },
   ],
 });
@@ -51,6 +54,7 @@ router.beforeEach(async (to) => {
   }
   if (to.meta.guest && auth.token) return "/profile";
   if (to.meta.admin && !auth.isAdmin) return "/profile";
+  if (to.meta.user && auth.isAdmin) return "/profile";
   return true;
 });
 export default router;

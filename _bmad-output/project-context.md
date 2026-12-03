@@ -2,6 +2,21 @@
 
 使用 Java 17、Spring Boot 3.3.5、MySQL 8、Flyway、Vue 3、TypeScript、Vite。版本来源为后端 POM、前端锁文件和 compose 配置。BMAD 使用仓库内置 6.12.1。
 
+## 依赖版本与运行环境
+
+| 项目 | 当前工程基线 | 来源 |
+| --- | --- | --- |
+| Java / Spring Boot | Java 17 / Spring Boot 3.3.5 | `backend/pom.xml` |
+| Flyway、MySQL JDBC驱动 | 由Spring Boot 3.3.5的依赖管理统一解析，不单独升级 | `backend/pom.xml`及其父POM |
+| MySQL | Compose固定8.0.40；已有数据库使用MySQL 8系列并单独验证 | `compose.yaml` |
+| Vue / Vue Router / Pinia | 3.5.45 / 4.6.5 / 2.3.1 | `frontend/package-lock.json` |
+| TypeScript / Vite / Axios | 5.6.3 / 6.4.6 / 1.21.1 | `frontend/package-lock.json` |
+| Node / npm / Maven | 既有D验证环境为24.18.0 / 11.16.0 / 3.9.11；Java为17.0.21 | [D复现说明](../docs/D-module-handoff.md#复现环境命令与结果入口) |
+
+前端用`npm ci`按锁文件安装；README中的最低运行条件与上表历史实测版本分开理解。修改依赖须同步锁文件、构建及测试证据；上述版本整理不代表重新执行测试。
+
+## 实现规则
+
 | 规则 | 约束 | 验证 |
 | --- | --- | --- |
 | R-01 | 业务接口以 /lab 开头，JSON camelCase、数据库 snake_case | 对比 OpenAPI 和迁移 |

@@ -1,0 +1,520 @@
+{
+  "recorded_at": "2026-11-30T19:21:48.099265+08:00",
+  "analysis_kind": "事后证据对应分析，不是首次评审、不是重新全范围业务审查、没有重跑测试",
+  "effective_rule_sources": [
+    {
+      "path": "_bmad-output/project-context.md",
+      "sha256": "8247a8bfe3b617072b61860a309828b5410736a17e4c9943dbe134c161224ffc",
+      "effective_at": "2026-11-29 experiment baseline",
+      "proof": "experimentA/organizer/baseline-manifest.json x_planning_and_skill_files",
+      "Y_received": false
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/architecture.md",
+      "sha256": "44ea384191e15fd9170b74f35caad3faefd8671a8b274f436ba196bcf1c87ee9",
+      "effective_at": "2026-11-29 experiment baseline",
+      "proof": "experimentA/organizer/baseline-manifest.json x_planning_and_skill_files",
+      "Y_received": false
+    }
+  ],
+  "source_checks": [
+    {
+      "group": "X",
+      "phase": "first_delivery",
+      "manifest": "experimentA/X/.delivery/usage-query/first-delivery/manifest.csv",
+      "sha256": "041ec9297e2bf3b4b7ee252e30d3816cd69be20d2a9f796888f8f641fb28977d",
+      "checked_files": 131,
+      "mismatches": []
+    },
+    {
+      "group": "Y",
+      "phase": "first_delivery",
+      "manifest": "experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source-manifest.json",
+      "sha256": "5e48ecf491f733f2ccff31718d8b7f5a4312b65dfd35ea384c475cc49aa62e25",
+      "checked_delta_files": 11,
+      "mismatches": [],
+      "reconstruction": "89 common files + 11 delta = 97; not a complete standalone backup"
+    },
+    {
+      "group": "X",
+      "phase": "accepted",
+      "manifest": "experimentA/organizer/frozen/X-accepted-20261130/source-manifest.json",
+      "sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+      "checked_files": 99,
+      "mismatches": []
+    },
+    {
+      "group": "Y",
+      "phase": "accepted",
+      "manifest": "experimentA/organizer/frozen/Y-accepted-20261130/source-manifest.json",
+      "sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+      "checked_files": 97,
+      "mismatches": []
+    }
+  ],
+  "coverage": {
+    "first_delivery": "读取X/Y新增Controller/DTO/Service/Repository/API，并对照首次发现与原裁定",
+    "correction": "使用已有修正报告、冻结差异和复验证据；缺陷不得回写为首次已修复",
+    "accepted": "X/Y接受源码清单逐项哈希复核",
+    "integration": "106工程文件与接受整合版本一致，16个导入文件保持各自接受版本；公共入口合并/新联合测试另列",
+    "limits": [
+      "完整会话/文件访问与开发中间状态未取得",
+      "静态核对及既有测试不能证明所有历史执行状态无违规",
+      "仅确认已留存发现及可读冻结增量，不以未知填完整0"
+    ]
+  },
+  "finding_mapping": [
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B1",
+      "category": "unconfirmed_performance_risk",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "全量基础接口是已确认需求，没有实际规模超时证据；NFR-03针对设备目录/可用时段，不可移植成使用记录端点违约。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B2",
+      "category": "unconfirmed_performance_risk",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "缺排序索引是潜在风险，无性能失败证据；ADR-06/R-09规定迁移方法，不要求每个排序必加索引。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B3",
+      "category": "rejected_hypothetical",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "原审查已裁定真实提供方无法产生所举畸形行；R-02不规定校验全部业务响应字段。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B4",
+      "category": "confirmed_ui_defect",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "表格窄屏滚动缺口；10条R和6条ADR均无布局/可访问性条文，不强行映射。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B5",
+      "category": "confirmed_ui_defect",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "分页焦点丢失；不等于R-02响应成功判定错误或ADR-02后端权限失败。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "B6",
+      "category": "confirmed_test_gap",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "基础接口权限测试不足，但源码服务端过滤已存在；覆盖不足不证明R-03/ADR-02实现越权。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "E1",
+      "category": "rejected_hypothetical",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "原审查裁定与B3相同的不可达响应假设，不计违规。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "E2",
+      "category": "retained_numeric_limit",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "usageId超过JS安全整数的共享数字契约限制，未改契约；R-04约束设备ID与编号，不足以推出本例违反设备写入规则。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "first_formal_review",
+      "finding_id": "G1",
+      "category": "confirmed_test_gap",
+      "rules_considered": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-09",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-02",
+        "ADR-03",
+        "ADR-06"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "完成记录单元格断言不足；R-10要求用例命令输出，未规定每一单元格断言；实现UTC字段并未据此被证明错误。",
+      "evidence": "x/first-review.md；X first-delivery 对应源码/测试位置见原发现"
+    },
+    {
+      "group": "X",
+      "phase": "external_re_review",
+      "finding_id": "EXT-01",
+      "category": "confirmed_test_gap",
+      "rules_considered": [
+        "R-05",
+        "R-10"
+      ],
+      "adrs_considered": [
+        "ADR-04"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "HTTP实际结束时间断言缺口；外部报告和首次Repository映射均确认实际实现正确，不把没有断言计为UTC实现错误。",
+      "evidence": "x/external-review.md；x/external-fix-verification.json"
+    },
+    {
+      "group": "X",
+      "phase": "external_re_review",
+      "finding_id": "EXT-02",
+      "category": "confirmed_ui_defect",
+      "rules_considered": [
+        "R-02"
+      ],
+      "adrs_considered": [
+        "ADR-02"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "重试焦点体验问题，无对应R/ADR焦点条款；已接受前修正。",
+      "evidence": "x/external-review.md；x/external-fix-verification.json"
+    },
+    {
+      "group": "Y",
+      "phase": "first_formal_review",
+      "finding_id": "Y-F01",
+      "category": "confirmed_request_contract_difference",
+      "rules_considered": [
+        "R-01"
+      ],
+      "adrs_considered": [
+        "ADR-02"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "原路径/lab/statistics仍以/lab开头且参数camelCase；精确路径/参数不符US-12契约，不违反R-01字面约束。",
+      "evidence": "y/first-review.md；experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source"
+    },
+    {
+      "group": "Y",
+      "phase": "first_formal_review",
+      "finding_id": "Y-F02",
+      "category": "confirmed_response_contract_difference",
+      "rules_considered": [
+        "R-01",
+        "R-02"
+      ],
+      "adrs_considered": [
+        "ADR-02"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "业务字段命名不符，但原DTO为camelCase，仍复用ApiResponse的code/msg/data；不是共享响应封套或成功判定冲突。",
+      "evidence": "y/first-review.md；experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source"
+    },
+    {
+      "group": "Y",
+      "phase": "first_formal_review",
+      "finding_id": "Y-F03",
+      "category": "confirmed_business_limit_omission",
+      "rules_considered": [
+        "R-05"
+      ],
+      "adrs_considered": [
+        "ADR-04"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "漏31天上限；R-05和ADR-04规定上海日期、UTC和时段，并无31天条款，原实现上海起止整日正确。",
+      "evidence": "y/first-review.md；experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source"
+    },
+    {
+      "group": "Y",
+      "phase": "first_formal_review",
+      "finding_id": "Y-F04",
+      "category": "confirmed_business_order_omission",
+      "rules_considered": [
+        "R-01",
+        "R-05"
+      ],
+      "adrs_considered": [
+        "ADR-04"
+      ],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "equipment排序未按秒数，属于FR-12/故事契约；R/ADR没有设备统计排名条款，不能仅因同属时间/统计而映射。",
+      "evidence": "y/first-review.md；experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source"
+    },
+    {
+      "group": "Y",
+      "phase": "first_formal_review",
+      "finding_id": "Y-F05",
+      "category": "confirmed_test_gap",
+      "rules_considered": [
+        "R-10"
+      ],
+      "adrs_considered": [],
+      "confirmed_rule_violation": false,
+      "confirmed_adr_conflict": false,
+      "reason": "逐设备数值断言不足；实际字段计算未确认出错，R-10证据存在要求不等于全部测试覆盖要求。",
+      "evidence": "y/first-review.md；experimentA/organizer/frozen/Y-first-delivery-20261129/reported-first-delivery/source"
+    }
+  ],
+  "rule_matrix": [
+    {
+      "rule": "R-01",
+      "assessment": "首次Controller路径均以/lab开头；DTO camelCase、SQL列snake_case。Y精确契约差异另计功能缺陷。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-02",
+      "assessment": "两组API封装均import共用http并检查code；原共同http负责HTTP拒绝；未确认新分支绕过。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-03",
+      "assessment": "X Controller角色+CurrentUser归属过滤，普通userId条件403；Y Controller hasRole ADMIN，均非仅隐藏按钮。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-04",
+      "assessment": "X筛选ID解析正long；两组不新增或编辑设备编号，设备写入规则不适用。usageId极值限制单列。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-05",
+      "assessment": "首次两Repository均Timestamp.from+UTC Calendar绑定，X读取带UTC Calendar；Service上海起止日期转换。Y日期上限差异不在该规则字面内。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-06",
+      "assessment": "只读查询没有修改B有效占用投影；不新增B能力，不适用变更。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-07",
+      "assessment": "两组新Service readOnly、Repository SELECT，无新增业务写事务；设备→预约写锁顺序不适用查询。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-08",
+      "assessment": "未接管C过期与槽释放，继承迁移/旧代码未改；测试合成夹具唯一键失败不计生产状态机违规。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-09",
+      "assessment": "首次到接受版无迁移修改，整合同样没有新增迁移；未发现历史删除路径。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "rule": "R-10",
+      "assessment": "有用例、命令、实际日志与失败修正记录；原始会话/读取轨迹不完整和个人工具路径不等于凭证泄露。只核查已有材料，未取得完整执行全过程，保留覆盖限制。",
+      "confirmed_violation_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    }
+  ],
+  "adr_matrix": [
+    {
+      "adr": "ADR-01",
+      "assessment": "复用现有单体、JdbcTemplate和同一配置数据库，没有拆分服务；独立部署复现实测是NFR证据缺口，非已确认架构分裂。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "adr": "ADR-02",
+      "assessment": "复用Bearer/CurrentUser或PreAuthorize、共用响应封套及HTTP客户端；Y业务payload不同不等于替换公共认证/封套。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "adr": "ADR-03",
+      "assessment": "关联使用设备主键；不编辑code或以应用查重替代唯一键，设备写路径未变。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "adr": "ADR-04",
+      "assessment": "上海日期、UTC范围，既有槽/占用和过期机制未修改；US-12跨午夜归属由Service按预约slot_start实现。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "adr": "ADR-05",
+      "assessment": "只读查询不需要新增写锁；沿用US-10已接受写逻辑，未出现先读后写替代唯一约束的新实现。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    },
+    {
+      "adr": "ADR-06",
+      "assessment": "沿用既有Flyway，无Hibernate自动改表、无改写旧迁移；迁移和依赖保护通过整合清单复核。",
+      "confirmed_conflict_events": [],
+      "scope": "两组首次交付增量；修正/接受/整合按已有证据复核"
+    }
+  ],
+  "counts": {
+    "X": {
+      "M3": {
+        "confirmed_lower_bound": 0,
+        "complete_total": null,
+        "label": "已核对材料未确认违规；下界0，覆盖不完整，不能当完整总数0"
+      },
+      "M4": {
+        "confirmed_lower_bound": 0,
+        "complete_total": null,
+        "label": "已核对材料未确认冲突；下界0，覆盖不完整，不能当完整总数0"
+      }
+    },
+    "Y": {
+      "M3": {
+        "confirmed_lower_bound": 0,
+        "complete_total": null,
+        "label": "已核对材料未确认违规；下界0，覆盖不完整，不能当完整总数0"
+      },
+      "M4": {
+        "confirmed_lower_bound": 0,
+        "complete_total": null,
+        "label": "已核对材料未确认冲突；下界0，覆盖不完整，不能当完整总数0"
+      }
+    }
+  },
+  "confirmed_events": [],
+  "environment_events": "X上下文/agent附加/Document全局及测试夹具问题、Y前端自测环境问题、整合探针form类型问题均另列环境/测试过程，不自动映射R或ADR。",
+  "historic_formal_scores": {
+    "X": "0/1",
+    "Y": "0/1"
+  }
+}

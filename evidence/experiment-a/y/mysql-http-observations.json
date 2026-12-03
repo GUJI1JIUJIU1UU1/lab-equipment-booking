@@ -1,0 +1,266 @@
+[
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ´ä½ä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "reservationCount":  8,
+                                  "approvedCount":  4,
+                                  "completedUsageCount":  3,
+                                  "totalUsageSeconds":  36600
+                              }
+                 },
+        "path":  "/lab/usage/statistics",
+        "httpStatus":  200
+    },
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "dateFrom":  "2026-11-28",
+                                  "dateTo":  "2026-11-28",
+                                  "timeZone":  "Asia/Shanghai",
+                                  "totals":  {
+                                                 "reservationCount":  6,
+                                                 "approvedCount":  3,
+                                                 "completedUsageCount":  2,
+                                                 "totalUsageSeconds":  36000
+                                             },
+                                  "equipment":  [
+                                                    {
+                                                        "equipmentId":  1,
+                                                        "equipmentName":  "è·¨åå¤æ¾å¾®éA",
+                                                        "reservationCount":  3,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  1,
+                                                        "totalUsageSeconds":  18000
+                                                    },
+                                                    {
+                                                        "equipmentId":  2,
+                                                        "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                        "reservationCount":  2,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  1,
+                                                        "totalUsageSeconds":  18000
+                                                    },
+                                                    {
+                                                        "equipmentId":  3,
+                                                        "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                        "reservationCount":  1,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  0,
+                                                        "totalUsageSeconds":  0
+                                                    }
+                                                ],
+                                  "ranking":  [
+                                                  {
+                                                      "equipmentId":  1,
+                                                      "equipmentName":  "è·¨åå¤æ¾å¾®éA",
+                                                      "reservationCount":  3,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  1,
+                                                      "totalUsageSeconds":  18000
+                                                  },
+                                                  {
+                                                      "equipmentId":  2,
+                                                      "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                      "reservationCount":  2,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  1,
+                                                      "totalUsageSeconds":  18000
+                                                  },
+                                                  {
+                                                      "equipmentId":  3,
+                                                      "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                      "reservationCount":  1,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  0,
+                                                      "totalUsageSeconds":  0
+                                                  }
+                                              ]
+                              }
+                 },
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-11-28\u0026dateTo=2026-11-28",
+        "httpStatus":  200
+    },
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "dateFrom":  "2026-11-29",
+                                  "dateTo":  "2026-11-29",
+                                  "timeZone":  "Asia/Shanghai",
+                                  "totals":  {
+                                                 "reservationCount":  1,
+                                                 "approvedCount":  1,
+                                                 "completedUsageCount":  1,
+                                                 "totalUsageSeconds":  600
+                                             },
+                                  "equipment":  [
+                                                    {
+                                                        "equipmentId":  2,
+                                                        "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                        "reservationCount":  1,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  1,
+                                                        "totalUsageSeconds":  600
+                                                    }
+                                                ],
+                                  "ranking":  [
+                                                  {
+                                                      "equipmentId":  2,
+                                                      "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                      "reservationCount":  1,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  1,
+                                                      "totalUsageSeconds":  600
+                                                  }
+                                              ]
+                              }
+                 },
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-11-29\u0026dateTo=2026-11-29",
+        "httpStatus":  200
+    },
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "dateFrom":  "2026-11-27",
+                                  "dateTo":  "2026-11-27",
+                                  "timeZone":  "Asia/Shanghai",
+                                  "totals":  {
+                                                 "reservationCount":  0,
+                                                 "approvedCount":  0,
+                                                 "completedUsageCount":  0,
+                                                 "totalUsageSeconds":  0
+                                             },
+                                  "equipment":  [
+
+                                                ],
+                                  "ranking":  [
+
+                                              ]
+                              }
+                 },
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-11-27\u0026dateTo=2026-11-27",
+        "httpStatus":  200
+    },
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "dateFrom":  "2026-12-15",
+                                  "dateTo":  "2026-12-15",
+                                  "timeZone":  "Asia/Shanghai",
+                                  "totals":  {
+                                                 "reservationCount":  1,
+                                                 "approvedCount":  0,
+                                                 "completedUsageCount":  0,
+                                                 "totalUsageSeconds":  0
+                                             },
+                                  "equipment":  [
+                                                    {
+                                                        "equipmentId":  3,
+                                                        "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                        "reservationCount":  1,
+                                                        "approvedCount":  0,
+                                                        "completedUsageCount":  0,
+                                                        "totalUsageSeconds":  0
+                                                    }
+                                                ],
+                                  "ranking":  [
+                                                  {
+                                                      "equipmentId":  3,
+                                                      "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                      "reservationCount":  1,
+                                                      "approvedCount":  0,
+                                                      "completedUsageCount":  0,
+                                                      "totalUsageSeconds":  0
+                                                  }
+                                              ]
+                              }
+                 },
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-12-15\u0026dateTo=2026-12-15",
+        "httpStatus":  200
+    },
+    {
+        "body":  {
+                     "code":  200,
+                     "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                     "data":  {
+                                  "dateFrom":  "2026-11-01",
+                                  "dateTo":  "2026-11-30",
+                                  "timeZone":  "Asia/Shanghai",
+                                  "totals":  {
+                                                 "reservationCount":  7,
+                                                 "approvedCount":  4,
+                                                 "completedUsageCount":  3,
+                                                 "totalUsageSeconds":  36600
+                                             },
+                                  "equipment":  [
+                                                    {
+                                                        "equipmentId":  2,
+                                                        "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                        "reservationCount":  3,
+                                                        "approvedCount":  2,
+                                                        "completedUsageCount":  2,
+                                                        "totalUsageSeconds":  18600
+                                                    },
+                                                    {
+                                                        "equipmentId":  1,
+                                                        "equipmentName":  "è·¨åå¤æ¾å¾®éA",
+                                                        "reservationCount":  3,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  1,
+                                                        "totalUsageSeconds":  18000
+                                                    },
+                                                    {
+                                                        "equipmentId":  3,
+                                                        "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                        "reservationCount":  1,
+                                                        "approvedCount":  1,
+                                                        "completedUsageCount":  0,
+                                                        "totalUsageSeconds":  0
+                                                    }
+                                                ],
+                                  "ranking":  [
+                                                  {
+                                                      "equipmentId":  2,
+                                                      "equipmentName":  "ç­æ¶ç¦»å¿æºB",
+                                                      "reservationCount":  3,
+                                                      "approvedCount":  2,
+                                                      "completedUsageCount":  2,
+                                                      "totalUsageSeconds":  18600
+                                                  },
+                                                  {
+                                                      "equipmentId":  1,
+                                                      "equipmentName":  "è·¨åå¤æ¾å¾®éA",
+                                                      "reservationCount":  3,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  1,
+                                                      "totalUsageSeconds":  18000
+                                                  },
+                                                  {
+                                                      "equipmentId":  3,
+                                                      "equipmentName":  "ä»\u0085é¢çº¦å¹å\u0085»ç®±C",
+                                                      "reservationCount":  1,
+                                                      "approvedCount":  1,
+                                                      "completedUsageCount":  0,
+                                                      "totalUsageSeconds":  0
+                                                  }
+                                              ]
+                              }
+                 },
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-11-01\u0026dateTo=2026-11-30",
+        "httpStatus":  200
+    },
+    {
+        "body":  null,
+        "path":  "/lab/usage/statistics/range?dateFrom=2026-11-01\u0026dateTo=2026-12-02",
+        "httpStatus":  400
+    }
+]

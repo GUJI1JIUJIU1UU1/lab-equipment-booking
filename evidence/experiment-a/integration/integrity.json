@@ -1,0 +1,137 @@
+{
+  "checked_at": "2026-11-30T18:00:26.445704+08:00",
+  "backup_files": 476,
+  "backup_manifest_sha256": "2b2f4996c00bb231658fe38cd57dfd39104b2593ee57652fddbbb86eaf748c21",
+  "backup_location": "experimentA/organizer/integration-20261130-173246",
+  "protected_common_engineering_files_unchanged": 86,
+  "protected_mismatches": [],
+  "accepted_imports": [
+    {
+      "group": "X",
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryController.java",
+      "sha256": "2b366d303bfd5547e40dc36e40563ff4cf122ae430389d7d2a20fb2b465ff12b"
+    },
+    {
+      "group": "X",
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryDtos.java",
+      "sha256": "0411d8409974bee51d8c8a147b1b6c1cf3c91975236dbe3f0c2809c66bd198c9"
+    },
+    {
+      "group": "X",
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryRepository.java",
+      "sha256": "d14a3ae79518580b3f7185e1943f35fe8d03aeb2878294f6d2904aa21493e594"
+    },
+    {
+      "group": "X",
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryService.java",
+      "sha256": "4e9278081d4d5ddc091e5cf00cd4356beca8ff51010db2734608ee91c8552136"
+    },
+    {
+      "group": "X",
+      "path": "backend/src/test/java/com/lab/share/auth/usage/UsageQueryIntegrationTest.java",
+      "sha256": "a66f93d5c274af4d74d6d259b776af5cbbd53db64fc04a4510469f03b31e38f7"
+    },
+    {
+      "group": "X",
+      "path": "frontend/tests/usage-query-ui.test.mjs",
+      "sha256": "16f2b9344b95ff158d245f2f7d1f5cb3639588bf75082759064a12428be3931e"
+    },
+    {
+      "group": "X",
+      "path": "frontend/src/api/usageQuery.ts",
+      "sha256": "8e68d9e089fc974de5912efaa9ba2218001be86becefd4953489d57da548689d"
+    },
+    {
+      "group": "X",
+      "path": "frontend/src/views/UsageRecordsView.vue",
+      "sha256": "cd306fe322be6b5b4f3687514613aa32f472c37eb746f5def3ce05fa5e7603a8"
+    },
+    {
+      "group": "Y",
+      "path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsController.java",
+      "sha256": "f32310778110c7bd8dc6c65c7bcb67a0145c4f0249620c52a437122aa821990e"
+    },
+    {
+      "group": "Y",
+      "path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsDtos.java",
+      "sha256": "c48a7ff5cbee19c774adb5db79386999de0236b7ee012ffa38deaf27ad49261b"
+    },
+    {
+      "group": "Y",
+      "path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsRepository.java",
+      "sha256": "455e096ce0807f856cd06614b1a8ff0a8175daaaff1ca7fb4a8c3018fde2a212"
+    },
+    {
+      "group": "Y",
+      "path": "backend/src/main/java/com/lab/share/auth/statistics/StatisticsService.java",
+      "sha256": "ef9f8fcbf2ba6e845cb649c0bb9a694a39054561d1194701a591cad536af44b6"
+    },
+    {
+      "group": "Y",
+      "path": "backend/src/test/java/com/lab/share/auth/statistics/StatisticsIntegrationTest.java",
+      "sha256": "f95ff2abf671287991d9bab04559df79e4311cd34524a4f9296a89862727aab2"
+    },
+    {
+      "group": "Y",
+      "path": "frontend/src/api/statistics.ts",
+      "sha256": "a164dff04f5c60baa546b79e5d2e0779f641aa3c7b305df378989ee6d93652a9"
+    },
+    {
+      "group": "Y",
+      "path": "frontend/src/views/UsageStatisticsView.vue",
+      "sha256": "16bab6ad2780b9952b6515fc3bfd1d43a0c66fcf9860375ab0bf9e3628ee600b"
+    },
+    {
+      "group": "Y",
+      "path": "frontend/tests/statistics-ui.test.mjs",
+      "sha256": "5f45434215134db27ab5f48686b4b7501b3e8323f0e16fed1018cd5b96f64adb"
+    }
+  ],
+  "shared_files_merged": [
+    "frontend/src/App.vue",
+    "frontend/src/router/index.ts",
+    "frontend/package.json"
+  ],
+  "new_joint_test": "frontend/tests/usage-integration-routing.test.mjs",
+  "excluded_generated_files": [
+    {
+      "group": "X",
+      "path": "frontend/tsconfig.app.tsbuildinfo"
+    },
+    {
+      "group": "X",
+      "path": "frontend/tsconfig.node.tsbuildinfo"
+    }
+  ],
+  "accepted_frozen_snapshots": {
+    "X": {
+      "files": 99,
+      "mismatches": []
+    },
+    "Y": {
+      "files": 97,
+      "mismatches": []
+    }
+  },
+  "isolated_test_source_matches_root_files": 106,
+  "dependencies_versions_unchanged": true,
+  "old_tests_migrations_unchanged": true,
+  "decision_log_unchanged": true,
+  "changed_existing_files": [
+    "_bmad-output/implementation-artifacts/sprint-status.yaml",
+    "_bmad-output/planning-artifacts/PRD.md",
+    "_bmad-output/planning-artifacts/stories/4-2-us-11-usage-query.md",
+    "_bmad-output/planning-artifacts/stories/4-3-us-12-usage-statistics.md",
+    "docs/D-module-handoff.md",
+    "docs/experiment-a-plan.md",
+    "evidence/experiment-a/README.md",
+    "evidence/experiment-a/ledger.json",
+    "evidence/experiment-a/manifest.json",
+    "evidence/experiment-a/provenance.json",
+    "frontend/package.json",
+    "frontend/src/App.vue",
+    "frontend/src/router/index.ts",
+    "retrospective.md"
+  ],
+  "note": "Existing user modifications were backed up before integration; compares pre-integration files, not clean HEAD."
+}

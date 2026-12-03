@@ -1,0 +1,92 @@
+{
+  "field_order": [
+    "reservationCount",
+    "approvedCount",
+    "completedUsageCount",
+    "totalUsageSeconds"
+  ],
+  "timezone": "Asia/Shanghai",
+  "all_history": [
+    8,
+    4,
+    3,
+    36600
+  ],
+  "dates": {
+    "2026-11-28": {
+      "totals": [
+        6,
+        3,
+        2,
+        36000
+      ],
+      "equipment": [
+        {
+          "id": 1,
+          "name": "跨午夜显微镜A",
+          "values": [
+            3,
+            1,
+            1,
+            18000
+          ]
+        },
+        {
+          "id": 2,
+          "name": "等时离心机B",
+          "values": [
+            2,
+            1,
+            1,
+            18000
+          ]
+        },
+        {
+          "id": 3,
+          "name": "仅预约培养箱C",
+          "values": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "2026-11-29": {
+      "totals": [
+        1,
+        1,
+        1,
+        600
+      ],
+      "equipmentIds": [
+        2
+      ]
+    },
+    "2026-11-27": {
+      "totals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "equipmentIds": []
+    },
+    "2026-12-15": {
+      "totals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "equipmentIds": [
+        3
+      ]
+    }
+  },
+  "cross_midnight": "设备1预约11月28日19:30，实际结束11月29日00:30，18000秒完整归11月28日；结束日期11月29日不重复计入。",
+  "no_booking_device": "设备4无预约，不补零展示",
+  "pending_fixture_limit": "PENDING预约设为2026-12-15 08:00，避免当前自动过期；到该时刻后批准/完成口径不变，但预约状态可能按既有调度变为EXPIRED。",
+  "synthetic_preconditions_not_human_acceptance": true
+}

@@ -32,6 +32,18 @@
 **When** 登录\
 **Then** 登录成功并取得Bearer令牌。
 
-**Given** 已登录账号提交错误密码或退出后使用旧令牌\
-**When** 请求受保护接口\
-**Then** 请求被拒绝。
+**Given** 已注册且启用的账号提交错误密码\
+**When** 请求POST `/login`\
+**Then** 返回HTTP 401，响应不签发有效token。
+
+**Given** 已登录账号成功退出\
+**When** 使用刚撤销的令牌请求GET `/getInfo`\
+**Then** 返回HTTP 401及code=401。
+
+**Given** 已存在同名账号，或注册请求夹带role字段\
+**When** 请求POST `/register`\
+**Then** 同名请求返回409，夹带角色返回400；均不新增账号。
+
+**Given** 合法注册成功\
+**When** 检查数据库密码字段\
+**Then** 保存值不等于明文，且BCrypt校验能够匹配原密码。

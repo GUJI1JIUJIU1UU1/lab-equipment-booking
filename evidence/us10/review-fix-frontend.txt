@@ -1,0 +1,53 @@
+(node:32700) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32700) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:32700) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+(node:32700) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ past approved reservations remain accessible, pending excluded (83.0048ms)
+✔ refresh restores server in-use record (74.3282ms)
+✔ completed record restores original notes and no write control (80.3264ms)
+✔ failed query never appears unstarted and retry recovers (151.3457ms)
+✔ lost start response recovers in-use from server (155.7429ms)
+✔ lost finish response recovers completed and first notes (317.9977ms)
+✔ failed write followed by failed recovery leaves unknown state (196.3318ms)
+✔ duplicate clicks submit once and disable selector (247.6932ms)
+✔ 1000 supplementary codepoints allowed, 1001 blocked (341.6674ms)
+✔ empty notes are submitted as empty string (154.6117ms)
+✔ selection is written to URL and reads status (151.2178ms)
+✔ API preserves explicit null but rejects missing data or business failure (1.5062ms)
+✔ route navigation during write cannot apply previous reservation response (279.1991ms)
+✔ lookup and start use reservation ID while finish uses usage ID (216.6218ms)
+✖ delayed router replacement immediately hides previous actionable usage (172.3144ms)
+✔ late A GET success cannot overwrite B (252.6746ms)
+✔ late A GET failure cannot overwrite B (331.4043ms)
+✔ A-B-A write recovery invalidates older GET success (509.8718ms)
+✔ A-B-A write recovery invalidates older GET failure (509.1026ms)
+✔ empty approved list and server start rules are explained (77.2439ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5674.824
+
+✖ failing tests:
+
+test at tests\usage-ui.test.mjs:73:1
+✖ delayed router replacement immediately hides previous actionable usage (172.3144ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /实际开始/. Input:
+  
+  '使用登记选择本人已批准预约，登记实际开始和结束。时间按上海时区显示。首次开始须在预约时间内且设备非维护，最终由服务器判断。选择预约请选择预约 #1 过去设备 · 2020/1/1 08:00:00 — 2020/1/1 09:00:00刷新使用状态'
+  
+      at TestContext.<anonymous> (file:///D:/BMAD-Team-Project/frontend/tests/usage-ui.test.mjs:77:49)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '使用登记选择本人已批准预约，登记实际开始和结束。时间按上海时区显示。首次开始须在预约时间内且设备非维护，最终由服务器判断。选择预约请选择预约 #1 过去设备 · 2020/1/1 08:00:00 — 2020/1/1 09:00:00刷新使用状态',
+    expected: /实际开始/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
