@@ -19,9 +19,9 @@
 
 | 顺序 | 姓名 | 负责模块 | 主要工作 |
 | --- | --- | --- | --- |
-| 1 |  | 史诗E1（US-01～03） | 注册登录、个人资料与用户权限管理 |
-| 2 |  | 史诗E2（US-04～06） | 设备维护、检索与可用时段查询 |
-| 3 |  | 史诗E3（US-07～09） | 预约提交、取消、冲突控制与审批 |
+| 1 |  | 史诗E1（US-01～03） |  |
+| 2 |  | 史诗E2（US-04～06） |  |
+| 3 |  | 史诗E3（US-07～09） |  |
 | 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A |
 
 详细验收条件见[故事清单](_bmad-output/planning-artifacts/stories/README.md)，模块边界见[共同开发约定](docs/contracts/01-四模块范围与共同开发约定.md)，完整接口见[接口与数据字典](docs/contracts/02-接口与数据字典.md)及[OpenAPI](docs/contracts/openapi.json)。
@@ -192,12 +192,12 @@ BMAD-Team-Project/
 
 AI参与需求分析、方案讨论、代码与测试编写、评审修正及文档整理；成员负责确认方案和验收结果。实际工具与模型按已留存信息声明：
 
-| 成员 | 工具与版本 | 模型及记录 |
+| 成员 | 使用工具 | 模型及记录 |
 | --- | --- | --- |
-| A | Codex；历史版本未留存 | 整理和实验使用Codex，初始开发工具与历史模型待本人补充，见[A材料](docs/member-a/README.md) |
-| B | Codex CLI 0.169.0 | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
-| C | GitHub Copilot、TRAE；历史版本未留存 | 模型版本与关键会话入口待本人补充 |
-| 徐思颖 | VS Code中的Codex扩展；历史扩展版本未留存 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
+| A | Codex | 整理和实验使用Codex，初始开发工具与历史模型待本人补充，见[A材料](docs/member-a/README.md) |
+| B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
+| C | GitHub Copilot、TRAE | 模型与关键会话入口待本人补充 |
+| 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
 
 关键提示词、澄清和回复的留存入口见[evidence/README.md](evidence/README.md)；原文节选、摘要和补记分别注明，不将摘要视为平台完整导出。
 
