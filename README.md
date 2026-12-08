@@ -19,7 +19,7 @@
 
 | 顺序 | 姓名 | 负责模块 | 主要工作 |
 | --- | --- | --- | --- |
-| 1 |  | 史诗E1（US-01～03） |  |
+| 1 | 王叶婷 | 史诗E1（US-01～03） | 完成史诗E1、实验A |
 | 2 |  | 史诗E2（US-04～06） |  |
 | 3 |  | 史诗E3（US-07～09） |  |
 | 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A |
@@ -194,7 +194,7 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 
 | 成员 | 使用工具 | 模型及记录 |
 | --- | --- | --- |
-| A | Codex | 整理和实验使用Codex，初始开发工具与历史模型待本人补充，见[A材料](docs/member-a/README.md) |
+| 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol。相关过程见 decision-log.md、会话摘要、实验A报告及测试日志。|
 | B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
 | C | GitHub Copilot、TRAE | 模型与关键会话入口待本人补充 |
 | 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
