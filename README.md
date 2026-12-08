@@ -116,7 +116,7 @@ npm --prefix frontend run build
 
 | 模块 | 交接与验证入口 |
 | --- | --- |
-| A：账号与权限 | [A模块交接](docs/A-module-handoff.md)、[验证记录](docs/verification.md)、[补充材料](docs/member-a/README.md) |
+| A：账号与权限 | [A模块交接](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/A-module-handoff.md)、[验证记录](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/verification.md)、[补充材料](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/A-delivery-checklist.md)|
 | B：设备管理 | [B模块交接](docs/B-module-handoff.md) |
 | C：预约与审批 | [US-07验收](_bmad-output/implementation-artifacts/acceptance/us07/final-acceptance.md)、[US-08验收](_bmad-output/implementation-artifacts/acceptance/us08/final-acceptance.md)、[US-09验收](_bmad-output/implementation-artifacts/acceptance/us09/final-acceptance.md) |
 | D：使用与统计 | [D模块交接](docs/D-module-handoff.md) |
@@ -194,7 +194,7 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 
 | 成员 | 使用工具 | 模型及记录 |
 | --- | --- | --- |
-| 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol,见[会话摘要](docs/evidence/session-record.md)及[实现与评审会话记录](experiments/artifacts/session-records/README.md)。|
+| 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol,见[会话摘要](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/evidence/session-record.md)及[实现与评审会话记录](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/experiments/artifacts/session-records/README.md)。|
 | B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
 | C | GitHub Copilot、TRAE | 模型与关键会话入口待本人补充 |
 | 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
