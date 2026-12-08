@@ -194,7 +194,7 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 
 | 成员 | 使用工具 | 模型及记录 |
 | --- | --- | --- |
-| 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol。相关过程见 decision-log.md、会话摘要、实验A报告及测试日志。|
+| 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol,见[会话摘要](docs/evidence/session-record.md)及[实现与评审会话记录](experiments/artifacts/session-records/README.md)。|
 | B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
 | C | GitHub Copilot、TRAE | 模型与关键会话入口待本人补充 |
 | 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
