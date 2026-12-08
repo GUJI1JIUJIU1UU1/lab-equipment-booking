@@ -1,0 +1,293 @@
+{
+  "recorded_at": "2026-11-30T22:54:23.646317+08:00",
+  "type": "post_acceptance_evidence_collection_not_development",
+  "source_records": [
+    "evidence/experiment-a/x/conversation-record.md",
+    "evidence/experiment-a/y/conversation-record.md"
+  ],
+  "not_platform_export": true,
+  "fixed_metric_definition_preserved": true,
+  "identity_method_note": "按独立聊天去重，开发、正式评审、接受前修正及核验均纳入；消息轮次不是会话数。平台ID未留存，使用连续记录、评审证据及2026-12-03明确确认核对：每组开发聊天1个，共享的评审聊天1个，每组2个，并集3个。内部代理、工具调用和人工处理不另计；接受后补证与整合不倒加。",
+  "operator_confirmation": {
+    "status": "已于2026-12-03明确确认；依本次确认与连续记录去重",
+    "source": "supplement_20261203"
+  },
+  "groups": {
+    "X": {
+      "identified_development_chains": 1,
+      "identity_basis": "初始提示、用户续作/批准、修正要求与交付记录连续，并由同一组记录自报本会话历史；本地证据标签不是平台ID",
+      "platform_id": null,
+      "additional_development_sessions_excluded": true,
+      "formal_review_events": 2,
+      "formal_review_distinct_platform_sessions": 2,
+      "formal_review_detail": "内置首次正式评审1次；组织者外部复审1次；修正复验不另记首轮",
+      "organizer_session_count": 1,
+      "organizer_note": "同一评审聊天重复核验不重复计数；详见去重集合。",
+      "human_acceptance": {
+        "source": "evidence/experiment-a/x/acceptance.json",
+        "not_added_to_developer_message_rounds": true
+      },
+      "post_acceptance_evidence_rounds": 1,
+      "complete_independent_session_metric": 2,
+      "complete_independent_session_metric_reason": "本组开发聊天（含修正）与共同评审聊天各1个；本次明确确认与原评审/修正记录核对，平台ID未留存不阻止去重。",
+      "visible_pre_acceptance_rounds": 4,
+      "development_and_correction_rounds": 3,
+      "pre_acceptance_handoff_rounds": 1,
+      "first_delivery_rounds": 2,
+      "total_visible_substantive_user_requests": 5,
+      "completed_rounds_in_file_at_supplement_write": 4,
+      "supplement_completion": "来源写入时R5尚在处理，文件没有其平台final发送证据；本次用户转述X报告含补证共5轮，保留为开发方报告经操作者转述，不冒充平台完成事件",
+      "round_map": {
+        "R1": "初始任务→规格检查点",
+        "R2": "批准规格→首次/内置评审修正交付",
+        "R3": "交接询问→组织者复审建议",
+        "R4": "外部反馈→定向修正交付",
+        "R5": "接受后只补证据"
+      },
+      "internal_agents": {
+        "observed_roles": [
+          "Epic上下文",
+          "实施（后续复用）",
+          "首次blind评审",
+          "首次edge评审",
+          "首次verification/gaps评审"
+        ],
+        "observed_role_count": 5,
+        "basis": "X记录S03、S06～08和S13技能说明；是可观察角色，不声明平台代理ID总数",
+        "exclude_from_human_message_rounds": true,
+        "external_review_agents": "另属组织者复审，不混入开发主会话计数"
+      },
+      "session_set": [
+        "X-DEV",
+        "REVIEW-SHARED"
+      ],
+      "local_labels_not_platform_ids": true
+    },
+    "Y": {
+      "identified_development_chains": 1,
+      "identity_basis": "初始提示、用户续作/批准、修正要求与交付记录连续，并由同一组记录自报本会话历史；本地证据标签不是平台ID",
+      "platform_id": null,
+      "additional_development_sessions_excluded": true,
+      "formal_review_events": 1,
+      "formal_review_distinct_platform_sessions": 1,
+      "formal_review_detail": "组织者对冻结首次版本正式评审1次；修正核验不是新首轮",
+      "organizer_session_count": 1,
+      "organizer_note": "同一评审聊天重复核验不重复计数；详见去重集合。",
+      "human_acceptance": {
+        "source": "evidence/experiment-a/y/acceptance.json",
+        "not_added_to_developer_message_rounds": true
+      },
+      "post_acceptance_evidence_rounds": 1,
+      "complete_independent_session_metric": 2,
+      "complete_independent_session_metric_reason": "本组开发聊天（含修正）与共同评审聊天各1个；本次明确确认与原评审/修正记录核对，平台ID未留存不阻止去重。",
+      "visible_pre_acceptance_rounds": 3,
+      "development_and_correction_rounds": 3,
+      "pre_acceptance_handoff_rounds": 0,
+      "first_delivery_rounds": 2,
+      "total_visible_substantive_user_requests": 4,
+      "completed_rounds_in_file_at_supplement_write": 3,
+      "supplement_completion": "记录018保留拟作final的答复文本，且本次用户转述Y报告含补证共4轮；不伪称有平台发送事件",
+      "round_map": {
+        "R1": "013初始任务→001澄清",
+        "R2": "002口径确认/留存要求→008首次交付",
+        "R3": "009反馈采纳→012修正交付",
+        "R4": "014接受后补证→018补充结论"
+      },
+      "internal_agents": {
+        "observed_count": 0,
+        "scope": "Y记录015自报当前可见开发会话未调用；非全平台访问审计",
+        "exclude_from_human_message_rounds": true
+      },
+      "recovered_gap": "初始任务原文已由013补记，之前108节缺失声明保留为历史，现已不再作为当前完全缺失项",
+      "session_set": [
+        "Y-DEV",
+        "REVIEW-SHARED"
+      ],
+      "local_labels_not_platform_ids": true
+    }
+  },
+  "historical_states": [
+    {
+      "preserved_at": "2026-12-03T11:26:51.754841+08:00",
+      "previous_recorded_at": "2026-11-30T22:54:23.646317+08:00",
+      "operator_confirmation": {
+        "status": "已一次性询问是否每组一直沿用同一开发会话；截至本次整理未收到回答",
+        "answer": null
+      },
+      "groups": {
+        "X": {
+          "identified_development_chains": 1,
+          "identity_basis": "初始提示、用户续作/批准、修正要求与交付记录连续，并由同一组记录自报本会话历史；本地证据标签不是平台ID",
+          "platform_id": null,
+          "additional_development_sessions_excluded": false,
+          "formal_review_events": 2,
+          "formal_review_distinct_platform_sessions": null,
+          "formal_review_detail": "内置首次正式评审1次；组织者外部复审1次；修正复验不另记首轮",
+          "organizer_session_count": null,
+          "organizer_note": "组织者操作及人工反馈单列；现有评审报告证明阶段发生，但不足以去重全部平台会话及分支",
+          "human_acceptance": {
+            "source": "evidence/experiment-a/x/acceptance.json",
+            "not_added_to_developer_message_rounds": true
+          },
+          "post_acceptance_evidence_rounds": 1,
+          "complete_independent_session_metric": null,
+          "complete_independent_session_metric_reason": "已确认开发链与评审活动；其他/分支会话及组织者和内部代理身份映射的完整清单尚未核实，不能将活动数直接相加。缺ID本身不等于无证据。",
+          "visible_pre_acceptance_rounds": 4,
+          "development_and_correction_rounds": 3,
+          "pre_acceptance_handoff_rounds": 1,
+          "first_delivery_rounds": 2,
+          "total_visible_substantive_user_requests": 5,
+          "completed_rounds_in_file_at_supplement_write": 4,
+          "supplement_completion": "来源写入时R5尚在处理，文件没有其平台final发送证据；本次用户转述X报告含补证共5轮，保留为开发方报告经操作者转述，不冒充平台完成事件",
+          "round_map": {
+            "R1": "初始任务→规格检查点",
+            "R2": "批准规格→首次/内置评审修正交付",
+            "R3": "交接询问→组织者复审建议",
+            "R4": "外部反馈→定向修正交付",
+            "R5": "接受后只补证据"
+          },
+          "internal_agents": {
+            "observed_roles": [
+              "Epic上下文",
+              "实施（后续复用）",
+              "首次blind评审",
+              "首次edge评审",
+              "首次verification/gaps评审"
+            ],
+            "observed_role_count": 5,
+            "basis": "X记录S03、S06～08和S13技能说明；是可观察角色，不声明平台代理ID总数",
+            "exclude_from_human_message_rounds": true,
+            "external_review_agents": "另属组织者复审，不混入开发主会话计数"
+          }
+        },
+        "Y": {
+          "identified_development_chains": 1,
+          "identity_basis": "初始提示、用户续作/批准、修正要求与交付记录连续，并由同一组记录自报本会话历史；本地证据标签不是平台ID",
+          "platform_id": null,
+          "additional_development_sessions_excluded": false,
+          "formal_review_events": 1,
+          "formal_review_distinct_platform_sessions": null,
+          "formal_review_detail": "组织者对冻结首次版本正式评审1次；修正核验不是新首轮",
+          "organizer_session_count": null,
+          "organizer_note": "组织者操作及人工反馈单列；现有评审报告证明阶段发生，但不足以去重全部平台会话及分支",
+          "human_acceptance": {
+            "source": "evidence/experiment-a/y/acceptance.json",
+            "not_added_to_developer_message_rounds": true
+          },
+          "post_acceptance_evidence_rounds": 1,
+          "complete_independent_session_metric": null,
+          "complete_independent_session_metric_reason": "已确认开发链与评审活动；其他/分支会话及组织者和内部代理身份映射的完整清单尚未核实，不能将活动数直接相加。缺ID本身不等于无证据。",
+          "visible_pre_acceptance_rounds": 3,
+          "development_and_correction_rounds": 3,
+          "pre_acceptance_handoff_rounds": 0,
+          "first_delivery_rounds": 2,
+          "total_visible_substantive_user_requests": 4,
+          "completed_rounds_in_file_at_supplement_write": 3,
+          "supplement_completion": "记录018保留拟作final的答复文本，且本次用户转述Y报告含补证共4轮；不伪称有平台发送事件",
+          "round_map": {
+            "R1": "013初始任务→001澄清",
+            "R2": "002口径确认/留存要求→008首次交付",
+            "R3": "009反馈采纳→012修正交付",
+            "R4": "014接受后补证→018补充结论"
+          },
+          "internal_agents": {
+            "observed_count": 0,
+            "scope": "Y记录015自报当前可见开发会话未调用；非全平台访问审计",
+            "exclude_from_human_message_rounds": true
+          },
+          "recovered_gap": "初始任务原文已由013补记，之前108节缺失声明保留为历史，现已不再作为当前完全缺失项"
+        }
+      },
+      "previous_identity_method_note": "仍按独立会话去重，开发/正式评审/修正及重开分支依原口径登记；消息轮次不是会话数。平台ID不是唯一身份凭据：连续原文、可核对阶段与操作者确认可补证。本次可识别每组一条连续开发链，未据此断言没有其他会话。内部代理单列，不把工具session/cell或代理角色名当平台ID。"
+    }
+  ],
+  "supplement_20261203": {
+    "recorded_at": "2026-12-03T11:26:51.754841+08:00",
+    "confirmation_date": "2026-12-03",
+    "source_kind": "user_confirmation_in_current_conversation_not_historical_automatic_metadata",
+    "software": "VS Code中的Codex扩展",
+    "model": "GPT-6 Astra",
+    "model_switches": false,
+    "scope": [
+      "US-10",
+      "X",
+      "Y",
+      "评审",
+      "反馈核验",
+      "整合"
+    ],
+    "quote": "使用软件：VS Code中的Codex扩展。模型：相关开发及辅助会话均使用GPT-6 Astra，全程没有切换模型。X：从开发到实验交付接受始终只有1个聊天，包括后续修正。Y：从开发到实验交付接受始终只有1个聊天，包括后续修正。根据此前留存记录，X内置评审在X开发聊天中执行；X外部复审、Y首次正式评审及后续修正核验由当前这个聊天以及我人工处理。",
+    "quote_note": "本次消息相关句子的节选，非完整平台导出",
+    "extension_observation": {
+      "observed_at": "2026-12-03T11:26:51.754841+08:00",
+      "extension_id": "openai.chatgpt",
+      "current_registered_version": "26.1123.92249",
+      "registered_install_time": "2026-12-03T08:38:43.677+08:00",
+      "source": "VS Code extensions.json登记项与对应package.json，只读核对",
+      "older_package_present": "26.1123.91003",
+      "historical_version": null,
+      "limitation": "当前安装登记和旧目录均不能证明实验时实际启用版本；历史扩展版本未留存"
+    }
+  },
+  "deduplicated_sessions": {
+    "X-DEV": {
+      "groups": [
+        "X"
+      ],
+      "activities": [
+        "规格批准",
+        "开发",
+        "内置正式评审",
+        "接受前修正"
+      ]
+    },
+    "Y-DEV": {
+      "groups": [
+        "Y"
+      ],
+      "activities": [
+        "澄清",
+        "开发",
+        "接受前修正"
+      ]
+    },
+    "REVIEW-SHARED": {
+      "groups": [
+        "X",
+        "Y"
+      ],
+      "activities": [
+        "X外部复审",
+        "Y首次正式评审",
+        "两组接受前修正核验"
+      ],
+      "identity": "本次确认所指的当前聊天"
+    }
+  },
+  "count_summary": {
+    "X": 2,
+    "Y": 2,
+    "stories_per_group": 1,
+    "average_per_story": {
+      "X": 2,
+      "Y": 2
+    },
+    "distinct_union": 3,
+    "not_counted_as_new_chat": [
+      "同一聊天中的消息问答",
+      "人工处理",
+      "内置代理及工具调用",
+      "接受后的补证或整合活动"
+    ],
+    "evidence": [
+      "x/conversation-record.md",
+      "y/conversation-record.md",
+      "x/external-review.md",
+      "y/first-review.md",
+      "x/external-fix-verification.json",
+      "y/correction-verification.json"
+    ],
+    "historical_unknowns_preserved": true
+  },
+  "updated_at": "2026-12-03T11:26:51.754841+08:00"
+}

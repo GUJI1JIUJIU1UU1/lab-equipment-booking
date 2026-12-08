@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-30T12:53:18.415669+08:00",
+  "confirmation_date": "2026-11-30",
+  "operation_start": null,
+  "operation_end": null,
+  "user_quote": "我已经验收X了，没发现什么问题，可以接受US-11。",
+  "source": "本次用户消息要求原样记录的接受原话；不是平台消息时间戳或逐项验收表",
+  "scope": "X实验交付US-11 accepted/done; original project not integrated",
+  "manifest_sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+  "first_review": "0/1",
+  "pre_acceptance_corrections_are_rework": false
+}

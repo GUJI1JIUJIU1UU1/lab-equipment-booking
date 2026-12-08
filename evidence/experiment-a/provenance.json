@@ -1,0 +1,578 @@
+{
+  "exported_at": "2026-11-30T19:26:16.384973+08:00",
+  "not_raw_platform_export": true,
+  "notes": "保留原始文件；导出日志不保留秘密。原始快照未清理。*.txt输出可正常纳入Git，本轮未提交。",
+  "files": [
+    {
+      "source": "experimentA/organizer/frozen/X-accepted-20261130/acceptance.json",
+      "source_sha256": "3e374cd0453cf123f1d8cee80a4791d5a2e154b54a2286002e6e36a3c1e7006d",
+      "export": "x/acceptance.json",
+      "export_sha256": "390b12b94ec7c2020e756b73fad4b7c795a30205acb55c71bdfb5e9886d71d5c",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/frozen/X-accepted-20261130/source-manifest.json",
+      "source_sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+      "export": "x/accepted-source-manifest.json",
+      "export_sha256": "f55bca3cf36d399a17ae70991e03b24b983d0bc07fd2b65259395f20ef64ceed",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/X/.delivery/usage-query/review-round-1/findings-and-triage.md",
+      "source_sha256": "6d077842654b6661f3bb1097bdd4fb072756a40ce42f1d59cc30646a7776face",
+      "export": "x/first-review.md",
+      "export_sha256": "3a0d2d26625ff7ef1e24555f9514f3ab7cf7fc521868e58cb64642a3674e2f09",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/external-review-X-20261129/external-review-report.md",
+      "source_sha256": "68f3e137c3f781ae49c2883584084e96301a71b6d45f9dc99ac69e794c0d2c09",
+      "export": "x/external-review.md",
+      "export_sha256": "f907167cf8e2a8b011e9bfe61f6acba05692e39c6e85709c060a809be79e8df0",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/X-fix-verification-20261130/verification-results.json",
+      "source_sha256": "f03695b6e8f6c89d026477ef2c2620ab63542d7b6a46cea684d49fd78311ac4d",
+      "export": "x/external-fix-verification.json",
+      "export_sha256": "5abca27799f84a1740971feef06177267336d8430d1ecc2e277622aac2a70cf1",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-first-formal-review-20261130/findings-and-triage.md",
+      "source_sha256": "fd6055d7de77ac7954910b657efa849adcd7d88c014afcfe68fcbd3f8d51988d",
+      "export": "y/first-review.md",
+      "export_sha256": "6f214fbf99aed52b7d75ba746a587fd78e45e256cd9e2b2633b13ebc951cb709",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/frozen/Y-first-delivery-20261129/collection-report.json",
+      "source_sha256": "2248580d6ae485176103fdf378f89a63a6f3a8ae9fe622a34c138fefc3fa3168",
+      "export": "y/first-delivery-collection.json",
+      "export_sha256": "609cbab5a0bfe96afda48bc845fea46de4ce4079220a5cf853a605da9fc8c8ee",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/frozen/Y-first-delivery-20261129/collection-manifest.json",
+      "source_sha256": "b65280fdc47cd77c4f8759b75ac714daca90dd8360fe2c8d0aa472a1f2b6a0d0",
+      "export": "y/first-delivery-manifest.json",
+      "export_sha256": "7715ece59bfaaf77377f2e8b22b8fb73407a1333735f063846d756f16c37b194",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/collected-correction/source-manifest.json",
+      "source_sha256": "7109fb1070cb5d6fe62779e2db5da36d308bcb42b00888b8e1a08d5943a163fe",
+      "export": "y/correction-source-manifest.json",
+      "export_sha256": "bad7df04d7e3eedbf2d85539a7a21225426e3306647f0f1791916ec574e20820",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/collected-correction/snapshot-time.json",
+      "source_sha256": "005b9a17e94a32a8f33d7cd99183bca278364300df0acc33e4024de4fd3ffb8c",
+      "export": "y/correction-snapshot-time.json",
+      "export_sha256": "3d4450a414ed92f05aedce10846abb9ae64c5d346c9222b2971a899671bf3183",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/verification-results.json",
+      "source_sha256": "09ac02f9a8e8cefebbdbc785bafa0a8ddd7631ffa7d429435cb7767391c8fe82",
+      "export": "y/correction-verification.json",
+      "export_sha256": "09ac02f9a8e8cefebbdbc785bafa0a8ddd7631ffa7d429435cb7767391c8fe82",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-browser-acceptance-20261130/mysql-http-observations.json",
+      "source_sha256": "63cf0f81eed14272e079b53ea44f5b6f6b34b1a676f5840a59722f4550bdac59",
+      "export": "y/mysql-http-observations.json",
+      "export_sha256": "1c1f93b1e2714354a0eed878c5c45976eecedd9861ad5d23b823499c346e428f",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-browser-acceptance-20261130/expected-results.json",
+      "source_sha256": "6452848f2276dfa2f34cb549c9e027bfb653ed8c6431b3471d66cfe072c633d4",
+      "export": "y/acceptance-fixtures.json",
+      "export_sha256": "b8e06b62b64487a35f075a39db34ae9636845fa4128fbafaedf6c06ea033c093",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/experiment-ledger.json",
+      "source_sha256": "7e98d9240d89018f59136e6dd58d0a0bc03c06350a86eb8096d2259d986c5182",
+      "export": "ledger.json",
+      "export_sha256": "dec654a08a4467877ebdb135c3cae388aad77ea90dccf0f3a674b7fcece296af",
+      "processing": "组织者台账更新当前接受/指标分析，保留历史阶段",
+      "previous_source_sha256_before_conversation_supplement": "26ac06830a63ab7616b166fc59c389be1dfa5eadb3920ed19d8535007d9dc84d",
+      "refreshed_at": "2026-11-30T22:55:11.970252+08:00",
+      "document_revisions": [
+        {
+          "recorded_at": "2026-12-03T11:32:34.663308+08:00",
+          "previous_export_sha256": "7e98d9240d89018f59136e6dd58d0a0bc03c06350a86eb8096d2259d986c5182",
+          "reason": "2026-12-03依据当前人工确认及既有记录补齐软件/模型和独立聊天去重；摘录仅更新当前说明，原文、历史成绩及原件哈希不改。",
+          "source": "conversation-metrics.json: supplement_20261203"
+        }
+      ]
+    },
+    {
+      "source": "experimentA/organizer/baseline-manifest.json",
+      "source_sha256": "92ee02643fdded555f2a1e50db7b43216f113081687a3524e39bd7b42fdd1b8a",
+      "export": "baseline-manifest.json",
+      "export_sha256": "ab08d66b6542dd0623ecd9cd788284045b6a27aa44d6629e9679604db0336ed2",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/collected-correction/test-output/backend-test-20261130-123615.log",
+      "source_sha256": "7ce27e645f6a701caaaff6a312d45ee14f5974657192d624063d63da02a91d65",
+      "export": "y/tests/backend-tests.txt",
+      "export_sha256": "8b2bcec8001f818d414729441e138894568660d3a861db16bcb3695d308b3b75",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/X-fix-verification-20261130/collected-fix/evidence/backend-test-20261129-234256.log",
+      "source_sha256": "be114aa88054d5ef493f24f086fc7b1ef524737c04bee20a7c6369aa7fa7b9e8",
+      "export": "x/tests/backend-tests.txt",
+      "export_sha256": "90e2864a0c4afad02c6dcce5d2bc7757d26967e38141f181dbe279ebff78c7d9",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/collected-correction/test-output/frontend-test-20261130-123515.log",
+      "source_sha256": "4009d0ccabbc11eae75a42c4178c52d1304ae1eb5fccfb4d322ae55d545378e9",
+      "export": "y/tests/frontend-tests.txt",
+      "export_sha256": "45765e39b9f312224e99417ad1f881225b79520f64c46a9dc49653de175184a7",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/X-fix-verification-20261130/collected-fix/evidence/frontend-test-20261129-234331.log",
+      "source_sha256": "a7c6d52a986632f0fc4145ef69a3e84bb6aff2950915ca82e4d22a38664afed2",
+      "export": "x/tests/frontend-tests.txt",
+      "export_sha256": "10a8d4525471a4fc8652c055ed1c137a06a8ced8f63054fe8496f3b68d8ab639",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/Y-correction-verification-20261130/collected-correction/test-output/frontend-build-20261130-123515.log",
+      "source_sha256": "b9802ee397551d8dfea4a84f4d5e420d99121a7f9881fa54a1cdc4444e26c50b",
+      "export": "y/tests/frontend-build.txt",
+      "export_sha256": "3439fbbc918d97a8b2556ee202e560add251bf92d76e2033289793648a02e7ea",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/X-fix-verification-20261130/collected-fix/evidence/frontend-build-20261129-234416.log",
+      "source_sha256": "dac56e2e12ff6f467626301fba9a8efb216566de04bcdc873e00a2a057747c2e",
+      "export": "x/tests/frontend-build.txt",
+      "export_sha256": "07a246ffe41de6b34bd91b733217ab00521c1d134cc69a49802bca5ba84e6ee0",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    },
+    {
+      "source": "experimentA/organizer/frozen/Y-accepted-20261130/acceptance.json",
+      "source_sha256": "7348756556f4781ee7021837118f7a0782415e1ea9e699025e1572ea649214fd",
+      "export": "y/acceptance.json",
+      "export_sha256": "65376a18740183aeb121c0297f198b89c6958629c53b0b0b694baba5687d180c",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/frozen/Y-accepted-20261130/source-manifest.json",
+      "source_sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+      "export": "y/accepted-source-manifest.json",
+      "export_sha256": "ee0b2bb944391d36ee351d926eb461787107e475eed1a867f8b2972c47515413",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/verification-results.json",
+      "source_sha256": "bb867e0c70f95020bcd0b8a453eb61e5fe9e5bb346a94d8033e9ca2f2afa1c8a",
+      "export": "integration/verification-results.json",
+      "export_sha256": "bb867e0c70f95020bcd0b8a453eb61e5fe9e5bb346a94d8033e9ca2f2afa1c8a",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/mysql-integration-results.json",
+      "source_sha256": "b43fa5035ad6d66f8584f7977c35e474e85e3cb0f9d55b92c6bfef7a2fb70a56",
+      "export": "integration/mysql-chain-results.json",
+      "export_sha256": "6687640ef0ec254fe48905ce5dfae1ad9b78fef23c1dc5ba5325edbe0c996783",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/integrated-source-manifest.json",
+      "source_sha256": "b3ddeef6f6293453f5b6ae3d4d2452266658d4a19490e93afb13b341691c47d2",
+      "export": "integration/source-manifest.json",
+      "export_sha256": "a0059df3db664c7055285251a3726cc78b5aa077b512471ed2643e2c36cb479f",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/integrity.json",
+      "source_sha256": "694445d1d368ade4178ff37cbc57ad9331ecf7919cbdf05ba441a8aad9be80c7",
+      "export": "integration/integrity.json",
+      "export_sha256": "694445d1d368ade4178ff37cbc57ad9331ecf7919cbdf05ba441a8aad9be80c7",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/environment-incident.json",
+      "source_sha256": "a72a6e4b2371fd11ab1b42971b5a8783581efc8ce459d7f51bcf11f53faf4ac2",
+      "export": "integration/environment-incident.json",
+      "export_sha256": "a72a6e4b2371fd11ab1b42971b5a8783581efc8ce459d7f51bcf11f53faf4ac2",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/review-results.json",
+      "source_sha256": "1581670646a2ede662ea886b6f815b22e7ad7703203c0e09e47b61fcabb1111e",
+      "export": "integration/review-results.json",
+      "export_sha256": "1581670646a2ede662ea886b6f815b22e7ad7703203c0e09e47b61fcabb1111e",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/workspace/.environment/integration-backend-test.txt",
+      "source_sha256": "2e2736922ebcce466952707871fe4daffef5ce90d536126377902197fa2f6a56",
+      "export": "integration/backend-test.txt",
+      "export_sha256": "1b56295b50d2be715f23e7b97333ca053290e2e0ba3da248d0b8277129452010",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/workspace/.environment/integration-frontend-test.txt",
+      "source_sha256": "985feadebc233058009146b869b2293072e8aacc72be2faa2bf21264ccf39df7",
+      "export": "integration/frontend-test.txt",
+      "export_sha256": "f22bad5344cf2c5307b3c39f4456e36b6df83d9938137ca62dd177352f3747bd",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/workspace/.environment/integration-backend-build.txt",
+      "source_sha256": "25c612cb2f4649c0fa86b9b8c2e7553040a8e6b08be4ad647923be1355addf40",
+      "export": "integration/backend-build.txt",
+      "export_sha256": "f6467480ffa9290dc315fcc937feea4ad32fc820d2ec38920761c14a49a6b9f3",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/workspace/.environment/integration-frontend-build.txt",
+      "source_sha256": "8c219c3d5b977e3f7f716a2898c60418d2d3c9d154738e6f8849459474954e7e",
+      "export": "integration/frontend-build.txt",
+      "export_sha256": "412f09110705cb9f710169284c63ed33e0cec6057099a5e101eae2df1313d296",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/closeout-20261130/acceptance.json",
+      "source_sha256": "ed0b8ff6bb59a16ae5609f7f7717db5325b4c0752d9f9b7b3613d933afa01b32",
+      "export": "integration/acceptance.json",
+      "export_sha256": "ed0b8ff6bb59a16ae5609f7f7717db5325b4c0752d9f9b7b3613d933afa01b32",
+      "processing": "本轮新增真实接受记录/明确标注的事后分析；不是旧会话原始导出，未改首次评审"
+    },
+    {
+      "source": "experimentA/organizer/closeout-20261130/rule-adr-audit.json",
+      "source_sha256": "25bd1d4c64155b8f4926828c7373135a8792b3e3fd0011b53909dfcb3dfefe57",
+      "export": "rule-adr-audit.json",
+      "export_sha256": "25bd1d4c64155b8f4926828c7373135a8792b3e3fd0011b53909dfcb3dfefe57",
+      "processing": "本轮新增真实接受记录/明确标注的事后分析；不是旧会话原始导出，未改首次评审"
+    },
+    {
+      "source": "experimentA/X/.delivery/usage-query/conversation-record.md",
+      "source_sha256": "0e40794c372a98f5eda04e4e15cd02795a9a2dc9db0c8808e4b174a94aa6e66f",
+      "source_last_write_time_observed": "2026-11-30T21:47:00.795430+08:00",
+      "collected_at": "2026-11-30T22:49:50.292588+08:00",
+      "export": "x/conversation-record.md",
+      "export_sha256": "4a1cb22f10ba873015ee4179146d7d13e54d25582c3080b1ed50eb0d68e28052",
+      "processing": "2026-12-03基于此前归档选编关键会话；完整已留存首次提示词与关键决定原文保留；删去重复进度、工具流水和候选分析，加入有标识摘要及来源链接。原件、旧归档、新摘录不同版本，不声称逐字一致。旧锚点保留兼容；旧source_line/heading定位原版本。",
+      "sections": [
+        {
+          "anchor": "x-s01",
+          "source_line": 5,
+          "source_heading": "## 问答原文：用户首次提示词（补记）"
+        },
+        {
+          "anchor": "x-s02",
+          "source_line": 289,
+          "source_heading": "## AI 整理的摘要与工具轨迹（首次补记）"
+        },
+        {
+          "anchor": "x-s03",
+          "source_line": 300,
+          "source_heading": "## AI 整理的摘要与工具轨迹（2026-11-29 22:05 补记）"
+        },
+        {
+          "anchor": "x-s04",
+          "source_line": 317,
+          "source_heading": "## 2026-11-29 22:09 追加：检查点与当前结论"
+        },
+        {
+          "anchor": "x-s05",
+          "source_line": 337,
+          "source_heading": "## 用户问答原文：采纳并批准规格"
+        },
+        {
+          "anchor": "x-s06",
+          "source_line": 357,
+          "source_heading": "## AI 摘要"
+        },
+        {
+          "anchor": "x-s07",
+          "source_line": 363,
+          "source_heading": "## 2026-11-29 22:44 首次交付前核对"
+        },
+        {
+          "anchor": "x-s08",
+          "source_line": 375,
+          "source_heading": "## 首轮修正后复验"
+        },
+        {
+          "anchor": "x-s09",
+          "source_line": 386,
+          "source_heading": "## 交接问答"
+        },
+        {
+          "anchor": "x-s10",
+          "source_line": 394,
+          "source_heading": "## 用户原文：外部复审修正"
+        },
+        {
+          "anchor": "x-s11",
+          "source_line": 441,
+          "source_heading": "## AI整理：外部复审修正执行计划"
+        },
+        {
+          "anchor": "x-s12",
+          "source_line": 450,
+          "source_heading": "## 外部复审修正结论（AI摘要）"
+        },
+        {
+          "anchor": "x-s13",
+          "source_line": 460,
+          "source_heading": "## 课程过程证据补充（仅追加，不开发、不重测）"
+        }
+      ],
+      "previous_export_sha256": "65b544da70b904cd2a17ab98d19ef9c1889839ad41b394fa8cf6fd6b7753ac73",
+      "previous_export_backup": "experimentA/organizer/submission-material-backup-20261203-085215-310422/evidence/experiment-a/x/conversation-record.md",
+      "excerpted_at": "2026-12-03T08:55:05.825596+08:00",
+      "excerpt_anchors": [
+        "x-s01",
+        "x-s05",
+        "x-s07",
+        "x-s08",
+        "x-s10",
+        "x-s12",
+        "x-s13",
+        "x-s02",
+        "x-s03",
+        "x-s04",
+        "x-s06",
+        "x-s09",
+        "x-s11"
+      ],
+      "document_revisions": [
+        {
+          "recorded_at": "2026-12-03T11:32:34.663308+08:00",
+          "previous_export_sha256": "c96752d6b5b2b6367f8bb9cf82fb33ca62afa36267c5da1ae73f892995b81b5b",
+          "reason": "2026-12-03依据当前人工确认及既有记录补齐软件/模型和独立聊天去重；摘录仅更新当前说明，原文、历史成绩及原件哈希不改。",
+          "source": "conversation-metrics.json: supplement_20261203"
+        }
+      ]
+    },
+    {
+      "source": "experimentA/Y/.delivery/statistics/conversation-record.md",
+      "source_sha256": "65300961b1c841c684bc5d7a979234260327d7b09526c7d6229be3635cca7551",
+      "source_last_write_time_observed": "2026-11-30T21:47:17.355595+08:00",
+      "collected_at": "2026-11-30T22:49:50.292588+08:00",
+      "export": "y/conversation-record.md",
+      "export_sha256": "9bb6e726dbf67c8bde279c2707d51c22a50f306fd9554dd0eec04732bdb847f0",
+      "processing": "2026-12-03基于此前归档选编关键会话；完整已留存首次提示词与关键决定原文保留；删去重复进度、工具流水和候选分析，加入有标识摘要及来源链接。原件、旧归档、新摘录不同版本，不声称逐字一致。旧锚点保留兼容；旧source_line/heading定位原版本。",
+      "sections": [
+        {
+          "anchor": "y-s01",
+          "source_line": 5,
+          "source_heading": "## 001 日期归属与时区提问（事后补记）"
+        },
+        {
+          "anchor": "y-s02",
+          "source_line": 33,
+          "source_heading": "## 002 用户选择及持续记录要求"
+        },
+        {
+          "anchor": "y-s03",
+          "source_line": 61,
+          "source_heading": "## 003 助手确认与开发开始"
+        },
+        {
+          "anchor": "y-s04",
+          "source_line": 72,
+          "source_heading": "## 004 助手实现进展"
+        },
+        {
+          "anchor": "y-s05",
+          "source_line": 81,
+          "source_heading": "## 005 助手验证开始"
+        },
+        {
+          "anchor": "y-s06",
+          "source_line": 90,
+          "source_heading": "## 006 首轮验证问题和修正"
+        },
+        {
+          "anchor": "y-s07",
+          "source_line": 99,
+          "source_heading": "## 007 自测完成与冻结通知"
+        },
+        {
+          "anchor": "y-s08",
+          "source_line": 108,
+          "source_heading": "## 留存覆盖及缺失声明"
+        },
+        {
+          "anchor": "y-s09",
+          "source_line": 112,
+          "source_heading": "## 008 首次交付结论"
+        },
+        {
+          "anchor": "y-s10",
+          "source_line": 132,
+          "source_heading": "## 009 首次正式评审后的反馈修正：用户采纳反馈"
+        },
+        {
+          "anchor": "y-s11",
+          "source_line": 184,
+          "source_heading": "## 010 修正实现及验证安排"
+        },
+        {
+          "anchor": "y-s12",
+          "source_line": 193,
+          "source_heading": "## 011 本轮验证完成"
+        },
+        {
+          "anchor": "y-s13",
+          "source_line": 202,
+          "source_heading": "## 012 本轮交付结论"
+        },
+        {
+          "anchor": "y-s14",
+          "source_line": 223,
+          "source_heading": "## 组织者记录：人工接受（2026-11-30）"
+        },
+        {
+          "anchor": "y-s15",
+          "source_line": 227,
+          "source_heading": "## 013 最初用户任务提示词（事后补记）"
+        },
+        {
+          "anchor": "y-s16",
+          "source_line": 384,
+          "source_heading": "## 014 本轮接受声明与课程过程证据请求"
+        },
+        {
+          "anchor": "y-s17",
+          "source_line": 428,
+          "source_heading": "## 015 实际 BMAD 技能执行核对（AI整理）"
+        },
+        {
+          "anchor": "y-s18",
+          "source_line": 434,
+          "source_heading": "## 016 供组织者筛选的真实决策候选（AI整理，非新增用户意见）"
+        },
+        {
+          "anchor": "y-s19",
+          "source_line": 483,
+          "source_heading": "## 017 会话标识、消息覆盖和轮数（AI整理）"
+        },
+        {
+          "anchor": "y-s20",
+          "source_line": 502,
+          "source_heading": "## 018 本轮课程证据补充结论"
+        }
+      ],
+      "previous_export_sha256": "98ae5be4f8279ea54c0f613b9de79c99ba6b49d7dbdb1f03ab5b5c9cf47adc4e",
+      "previous_export_backup": "experimentA/organizer/submission-material-backup-20261203-085215-310422/evidence/experiment-a/y/conversation-record.md",
+      "excerpted_at": "2026-12-03T08:55:05.825596+08:00",
+      "excerpt_anchors": [
+        "y-s15",
+        "y-s01",
+        "y-s02",
+        "y-s06",
+        "y-s09",
+        "y-s10",
+        "y-s13",
+        "y-s17",
+        "y-s19",
+        "y-s03",
+        "y-s04",
+        "y-s05",
+        "y-s07",
+        "y-s08",
+        "y-s11",
+        "y-s12",
+        "y-s14",
+        "y-s16",
+        "y-s18",
+        "y-s20"
+      ],
+      "document_revisions": [
+        {
+          "recorded_at": "2026-12-03T11:32:34.663308+08:00",
+          "previous_export_sha256": "5c50a5029e77dac8425e75b7f7276c3cd42dba24c9f9419f56ffa5ba4ee3cdf3",
+          "reason": "2026-12-03依据当前人工确认及既有记录补齐软件/模型和独立聊天去重；摘录仅更新当前说明，原文、历史成绩及原件哈希不改。",
+          "source": "conversation-metrics.json: supplement_20261203"
+        }
+      ]
+    },
+    {
+      "source_kind": "visible_user_history_excerpt",
+      "source": "组织者本会话实际可见历史消息，P-01/P-02/P-03各自注明来源主题",
+      "source_sha256": null,
+      "original_message_time": null,
+      "collected_at": "2026-11-30T22:55:11.970252+08:00",
+      "export": "preparation-user-excerpts.md",
+      "export_sha256": "c75a19d1d4c62880d2ad68d1fd5877ad9a32b01758c233d99c812895c0c20e51",
+      "processing": "逐字节选内容，规范化Markdown转义/换行；摘要与引文分开；非完整平台导出，未伪造原件哈希"
+    },
+    {
+      "source_kind": "post_hoc_analysis",
+      "source": "X/Y更新会话、现有评审及接受记录；本次用户对开发方报告的转述",
+      "collected_at": "2026-11-30T22:55:11.970252+08:00",
+      "export": "conversation-metrics.json",
+      "export_sha256": "7606573932fd237b81f595cb924db7be6838da010a380e1afd8df4606595cf98",
+      "processing": "独立会话、问答轮次、评审活动、内部代理及接受后补证分别统计；不重算首次结果",
+      "document_revisions": [
+        {
+          "recorded_at": "2026-12-03T11:32:34.663308+08:00",
+          "previous_export_sha256": "5f45d7bc78effd6a928fe2890c34c2a826d70e4f2383454cfd38a1ed46492425",
+          "reason": "2026-12-03依据当前人工确认及既有记录补齐软件/模型和独立聊天去重；摘录仅更新当前说明，原文、历史成绩及原件哈希不改。",
+          "source": "conversation-metrics.json: supplement_20261203"
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-12-03T12:06:54.433969+08:00",
+  "local_materials_removed_from_submission": [
+    {
+      "former_path": "docs/decision-log-candidates.md",
+      "sha256": "ba044334491af4cd1fe649e7c2047faf24f13e3ef8911139116cede9acadbd9b",
+      "backup": "experimentA/organizer/submission-material-backup-20261203-085215-310422/docs/decision-log-candidates.md",
+      "public_evidence": "README.md（正式决定、前期确认、X/Y关键摘录、首评/修正/接受的对应入口）"
+    },
+    {
+      "former_path": "evidence/experiment-a/decision-candidates.json",
+      "sha256": "b5ebc4836dd4b2bd5a76c2a9e3ce64b830adf69f9d54fcb7480c1298bb5411e2",
+      "backup": "experimentA/organizer/submission-material-backup-20261203-085215-310422/evidence/experiment-a/decision-candidates.json",
+      "public_evidence": "README.md（正式决定、前期确认、X/Y关键摘录、首评/修正/接受的对应入口）"
+    },
+    {
+      "former_path": "evidence/experiment-a/integration/human-start-windows.json",
+      "sha256": "787279835ee08eea6e977e42e63d0be997875487d33f2352cfcd49ceda73f85d",
+      "backup": "experimentA/organizer/submission-material-backup-20261203-085215-310422/evidence/experiment-a/integration/human-start-windows.json",
+      "public_evidence": "README.md（正式决定、前期确认、X/Y关键摘录、首评/修正/接受的对应入口）"
+    },
+    {
+      "former_path": "evidence/experiment-a/y/tests/organizer-backend-package.txt",
+      "sha256": "8e6f20c5969a6143ded38c3054c9f1c09ad4772b2270a55c75a54a451d6ac7bf",
+      "backup": ".idea/submission-trim-20261203-120313/originals/evidence/experiment-a/y/tests/organizer-backend-package.txt",
+      "public_evidence": "../historical-runs.md#experiment-a-y-tests-organizer-backend-package",
+      "reason": "Repeated acceptance-environment package output; exact output and original time retained in published excerpts. No experiment result removed."
+    }
+  ],
+  "historical_removed_provenance": [
+    {
+      "source": "experimentA/organizer/integration-20261130-173246/human-start-windows.json",
+      "source_sha256": "49edf63eb59fe5fb1d10863eadbf842533abae9fd9ca9d06b8a34d28d510b6e7",
+      "export": "integration/human-start-windows.json",
+      "export_sha256": "787279835ee08eea6e977e42e63d0be997875487d33f2352cfcd49ceda73f85d",
+      "processing": "原件保留；公开副本UTF-8规范化，运行输出个人工具路径/凭证行脱敏（如匹配）；非完整平台会话导出"
+    },
+    {
+      "source": "experimentA/organizer/Y-browser-acceptance-20261130/workspace/.environment/acceptance-package-output.txt",
+      "source_sha256": "a789b582d77f53f7c03360131d6da73e386f90d4bfcb7d266db0afec07ef6565",
+      "export": "y/tests/organizer-backend-package.txt",
+      "export_sha256": "8e6f20c5969a6143ded38c3054c9f1c09ad4772b2270a55c75a54a451d6ac7bf",
+      "processing": "UTF8 normalization; credential-related line and personal path redaction where matched; original retained in ignored workspace"
+    }
+  ]
+}

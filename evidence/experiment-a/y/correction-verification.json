@@ -1,0 +1,83 @@
+{
+  "verified_at": "2026-11-30T13:01:46.611129+08:00",
+  "mode": "targeted_correction_verification_not_new_full_review",
+  "source_snapshot": {
+    "Utc": "2026-11-30T04:38:03.1656325+00:00",
+    "AsiaShanghai": "2026-11-30T12:38:03.1656325+08:00",
+    "State": "待人工接受；未done；首次正式评审通过率0/1"
+  },
+  "collection": "collected-correction",
+  "hash_check": "11 delta files match source manifest and current Y; frozen first delivery 133 files unchanged",
+  "changed_engineering_files": [
+    "backend/src/main/java/com/lab/share/auth/statistics/StatisticsController.java",
+    "backend/src/main/java/com/lab/share/auth/statistics/StatisticsDtos.java",
+    "backend/src/main/java/com/lab/share/auth/statistics/StatisticsService.java",
+    "backend/src/test/java/com/lab/share/auth/statistics/StatisticsIntegrationTest.java",
+    "frontend/src/api/statistics.ts",
+    "frontend/src/views/UsageStatisticsView.vue",
+    "frontend/tests/statistics-ui.test.mjs"
+  ],
+  "items": [
+    {
+      "id": "Y-F01",
+      "result": "fixed_verified",
+      "evidence": "Controller and frontend use /lab/usage/statistics and /range with dateFrom/dateTo; real MySQL-backed HTTP calls return 200"
+    },
+    {
+      "id": "Y-F02",
+      "result": "fixed_verified",
+      "evidence": "DTO/API/view and HTTP response use completedUsageCount,totalUsageSeconds,dateFrom,dateTo,totals; seeded counts checked"
+    },
+    {
+      "id": "Y-F03",
+      "result": "fixed_verified",
+      "evidence": "Service ChronoUnit>=31 rejects, UI inclusive boundary guard; developer tests 31/32 days same-month/cross-year/leap-year; organizer MySQL HTTP 31 days 200 / 32 days 400"
+    },
+    {
+      "id": "Y-F04",
+      "result": "fixed_verified",
+      "evidence": "Sorted list assigned to equipment and ranking; MySQL synthetic 18000-second tie yields device IDs 1,2 then zero-duration 3"
+    },
+    {
+      "id": "Y-F05",
+      "result": "fixed_verified",
+      "evidence": "UI test explicitly checks all device-row cells and ranking order/time, plus conversion of visible durations to 3661/61/0 seconds; no claim of former calculation bug"
+    }
+  ],
+  "developer_logs_independently_checked": {
+    "backend": {
+      "total": 159,
+      "passed": 152,
+      "skipped": 7,
+      "failed": 0,
+      "statistics_tests": 19
+    },
+    "frontend": {
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0,
+      "statistics_tests": 13
+    },
+    "frontend_build": "success",
+    "backend_completion": "2026-11-30T12:36:52+08:00"
+  },
+  "organizer_executed": {
+    "backend_package": "success; -DskipTests; not counted as test pass",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task backend-build",
+    "cwd": "Y-browser-acceptance-20261130/workspace",
+    "full_tests_rerun": false,
+    "real_mysql": "fresh MySQL 8.4.13 instance; V1/V2/V3 on empty isolated DB; 7 statistics HTTP observations, exact totals and same-range equipment sums verified; admin200/user403; no performance matrix",
+    "anonymous_statistics_http": 401,
+    "permission_check_at": "2026-11-30T13:04:01.251863+08:00"
+  },
+  "unverified": [
+    "Y human browser acceptance",
+    "production-scale performance",
+    "complete cross-session access audit",
+    "original project integration"
+  ],
+  "status": "feedback_implemented_awaiting_human_acceptance",
+  "done": false,
+  "first_review": "0/1",
+  "post_done_rework": false
+}

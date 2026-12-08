@@ -1,0 +1,13 @@
+type,id,user_id,equipment_id,status,purpose,source,notes
+reservation,900001,900001,900001,PENDING,DB1/DB2 active_slot,06,fixed
+reservation,900030,900001,900005,PENDING,DB4 deadlock,06,fixed
+reservation,900060,900001,900010,PENDING,DB3 UTC,06,fixed
+reservation,<M2_API_ID>,900001,900001,PENDING,DB2 rebook,API M2,dynamic; fill from response
+reservation,<BROWSER_B2_ID>,<BROWSER_USER_ID>,<BROWSER_EQUIPMENT_ID>,<STATUS>,Browser B2,Browser,dynamic; fill from page/API
+reservation,<BROWSER_B6_ID>,<BROWSER_USER_ID>,<BROWSER_EQUIPMENT_ID>,<STATUS>,Browser B6,Browser,dynamic; fill from page/API
+user,900001,,,ACTIVE,User A,03,fixed
+user,900002,,,ACTIVE,User B,03,fixed
+user,900003,,,ACTIVE,Admin,03,fixed
+equipment,900001,,,AVAILABLE,ACC-EQ-01,04,fixed
+equipment,900005,,,AVAILABLE,ACC-EQ-05,04,fixed
+equipment,900010,,,AVAILABLE,ACC-EQ-10,04,fixed

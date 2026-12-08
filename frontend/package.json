@@ -1,0 +1,30 @@
+{
+  "name": "lab-share-auth-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native --host 127.0.0.1",
+    "build": "vue-tsc -b && vite build --configLoader native",
+    "preview": "vite preview --configLoader native --host 127.0.0.1",
+    "test": "node --test tests/time.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/equipment-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/reservation-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservations-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservation-manage-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/usage-ui.test.mjs tests/usage-routing.test.mjs tests/usage-query-ui.test.mjs tests/statistics-ui.test.mjs tests/usage-integration-routing.test.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.12",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "jsdom": "^31.0.1",
+    "typescript": "~5.6.3",
+    "vite": "^6.1.0",
+    "vue-tsc": "^2.1.10"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

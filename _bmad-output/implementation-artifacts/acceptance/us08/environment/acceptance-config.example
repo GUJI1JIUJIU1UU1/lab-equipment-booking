@@ -1,0 +1,44 @@
+# 复制本文件为本地 acceptance.yml（不要提交真实凭据）
+# 启动命令：
+#   java -jar <app>.jar \
+#     --spring.profiles.active=acceptance \
+#     --spring.config.additional-location=file:./acceptance.yml
+#
+# 环境变量（在启动会话中设置，不写入仓库）：
+#   ACCEPTANCE_DB_URL
+#   ACCEPTANCE_DB_USERNAME=lab_acc
+#   ACCEPTANCE_DB_PASSWORD
+
+server:
+  port: 18080
+
+spring:
+  config:
+    activate:
+      on-profile: acceptance
+  datasource:
+    # 必须指向验收库；host/port 由成员按个人环境配置，不写死为团队统一要求
+    # 验收账号 Host 必须与连接 Host 一致；本包示例为 lab_acc@127.0.0.1
+    # 示例（请替换 MYSQL_HOST / MYSQL_PORT）：
+    # jdbc:mysql://<MYSQL_HOST>:<MYSQL_PORT>/lab_share_acceptance?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&preserveInstants=true&useSSL=false
+    # Connector/J 需 >= 8.0.23 才支持 connectionTimeZone/forceConnectionTimeZoneToSession；
+    # 若使用更早版本，请改用 serverTimezone=UTC 并重新验证时间行为。
+    url: ${ACCEPTANCE_DB_URL}
+    username: ${ACCEPTANCE_DB_USERNAME}
+    password: ${ACCEPTANCE_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    # 明确关闭 Flyway，避免验收启动时执行迁移
+    enabled: false
+  jpa:
+    hibernate:
+      # 不建表、不改表；结构由 V1/V2 快照人工准备
+      ddl-auto: none
+  task:
+    scheduling:
+      pool:
+        size: 1
+
+logging:
+  level:
+    org.flywaydb: INFO

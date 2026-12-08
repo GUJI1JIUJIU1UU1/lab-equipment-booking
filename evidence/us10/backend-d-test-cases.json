@@ -1,0 +1,174 @@
+{
+  "suite": "com.lab.share.auth.usage.UsageIntegrationTest",
+  "tests": "33",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "cases": [
+    {
+      "name": "permissionsAllOperations",
+      "seconds": "0.124",
+      "result": "PASS"
+    },
+    {
+      "name": "fullLifecycleAndPersistence",
+      "seconds": "0.033",
+      "result": "PASS"
+    },
+    {
+      "name": "checksLatestStateAfterEquipmentLock(boolean)[1]",
+      "seconds": "0.245",
+      "result": "PASS"
+    },
+    {
+      "name": "checksLatestStateAfterEquipmentLock(boolean)[2]",
+      "seconds": "0.165",
+      "result": "PASS"
+    },
+    {
+      "name": "unicodeCodepoints",
+      "seconds": "0.078",
+      "result": "PASS"
+    },
+    {
+      "name": "otherAndMissingHaveSameMessage",
+      "seconds": "0.02",
+      "result": "PASS"
+    },
+    {
+      "name": "nextBookingCanStartWhilePreviousInUse",
+      "seconds": "0.012",
+      "result": "PASS"
+    },
+    {
+      "name": "emptyNotes(String)[1]",
+      "seconds": "0.023",
+      "result": "PASS"
+    },
+    {
+      "name": "emptyNotes(String)[2]",
+      "seconds": "0.038",
+      "result": "PASS"
+    },
+    {
+      "name": "inUseContainsNullEndFields",
+      "seconds": "0.022",
+      "result": "PASS"
+    },
+    {
+      "name": "nonApproved(String)[1]",
+      "seconds": "0.02",
+      "result": "PASS"
+    },
+    {
+      "name": "nonApproved(String)[2]",
+      "seconds": "0.032",
+      "result": "PASS"
+    },
+    {
+      "name": "nonApproved(String)[3]",
+      "seconds": "0.032",
+      "result": "PASS"
+    },
+    {
+      "name": "nonApproved(String)[4]",
+      "seconds": "0.019",
+      "result": "PASS"
+    },
+    {
+      "name": "missingResources",
+      "seconds": "0.027",
+      "result": "PASS"
+    },
+    {
+      "name": "databaseConstraints",
+      "seconds": "0.017",
+      "result": "PASS"
+    },
+    {
+      "name": "startRejectsClientFields",
+      "seconds": "0.025",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[1]",
+      "seconds": "0.016",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[2]",
+      "seconds": "0.018",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[3]",
+      "seconds": "0.018",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[4]",
+      "seconds": "0.016",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[5]",
+      "seconds": "0.023",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[6]",
+      "seconds": "0.024",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[7]",
+      "seconds": "0.023",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[8]",
+      "seconds": "0.02",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[9]",
+      "seconds": "0.018",
+      "result": "PASS"
+    },
+    {
+      "name": "invalidInput(String)[10]",
+      "seconds": "0.016",
+      "result": "PASS"
+    },
+    {
+      "name": "halfOpenBoundary",
+      "seconds": "0.02",
+      "result": "PASS"
+    },
+    {
+      "name": "maintenanceFirstStartDenied",
+      "seconds": "0.011",
+      "result": "PASS"
+    },
+    {
+      "name": "concurrentStartAndFinishKeepFirstResult",
+      "seconds": "0.02",
+      "result": "PASS"
+    },
+    {
+      "name": "queryNullExplicitAndReadOnly",
+      "seconds": "0.008",
+      "result": "PASS"
+    },
+    {
+      "name": "clockRegressionDoesNotCorrupt",
+      "seconds": "0.012",
+      "result": "PASS"
+    },
+    {
+      "name": "repeatsAndOvertimeMaintenanceFinish",
+      "seconds": "0.033",
+      "result": "PASS"
+    }
+  ]
+}

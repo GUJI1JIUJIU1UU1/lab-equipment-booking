@@ -1,0 +1,44 @@
+{
+  "suite": "com.lab.share.auth.usage.UsageMySqlTest",
+  "tests": "7",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "cases": [
+    {
+      "name": "uniqueForeignKeyAndChecksAreEnforced",
+      "seconds": "0.077",
+      "result": "PASS"
+    },
+    {
+      "name": "thousandSupplementaryCharactersFitProductionVarchar",
+      "seconds": "0.04",
+      "result": "PASS"
+    },
+    {
+      "name": "lockWaitRechecksCommittedMaintenance",
+      "seconds": "0.26",
+      "result": "PASS"
+    },
+    {
+      "name": "connectorUtcMicrosecondsAndDurationRoundTrip",
+      "seconds": "0.051",
+      "result": "PASS"
+    },
+    {
+      "name": "concurrentStartAndFinishKeepSingleFirstResult",
+      "seconds": "0.141",
+      "result": "PASS"
+    },
+    {
+      "name": "upgradePreservesV1V2SyntheticData",
+      "seconds": "0.044",
+      "result": "PASS"
+    },
+    {
+      "name": "lockWaitRechecksEndBoundary",
+      "seconds": "0.224",
+      "result": "PASS"
+    }
+  ]
+}

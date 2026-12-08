@@ -1,0 +1,105 @@
+{
+  "collection_started_clock_observation": "2026-11-29T21:33:25+08:00",
+  "requested_path": "D:/BMAD-Team-Project/experimentA/Y.delivery/statistics/first-delivery",
+  "resolved_source": "D:\\BMAD-Team-Project\\experimentA\\Y\\.delivery\\statistics\\first-delivery",
+  "path_resolution": "Found actual Y/.delivery, not Y.delivery. No files moved or changed in Y.",
+  "reported_status": "first delivery complete; stopped; awaiting formal review",
+  "artifact_status": "Source delta, baseline and available evidence collected; full conversation/access history unavailable.",
+  "snapshot_kind": "11-file incremental snapshot, NOT full project backup",
+  "source_counts": {
+    "baseline": 89,
+    "delta": 11,
+    "added": 8,
+    "modified": 3,
+    "restored": 97,
+    "deleted": 0
+  },
+  "modified_existing_files": [
+    "frontend/package.json",
+    "frontend/src/App.vue",
+    "frontend/src/router/index.ts"
+  ],
+  "baseline_hashes_from_Y": "83-file subset matches organizer baseline; organizer 89-file frozen baseline supplies full engineering input.",
+  "current_Y_matches_source_snapshot": true,
+  "X_baseline_and_planning_unchanged": true,
+  "times": {
+    "environment_check_end_reported": "2026-11-29T20:55:21+08:00",
+    "functional_development_start_reported_record_time": "2026-11-29T21:15:43+08:00",
+    "functional_development_start_exact": null,
+    "first_source_mutation_in_supplied_trace": "2026-11-29T21:17:45.269+08:00",
+    "ready_for_first_delivery_reported": "2026-11-29T21:23:43+08:00",
+    "snapshot_marker_utc": "2026-11-29T13:24:43.9325732+00:00",
+    "snapshot_marker_scope": "Source snapshot marker; delivery report and final conversation copy were written later according to supplied metadata. Not whole bundle completion.",
+    "delivery_report_write_in_supplied_trace": "2026-11-29T21:24:44.066+08:00",
+    "conversation_append_and_copy_last_in_supplied_trace": "2026-11-29T21:25:03.529+08:00",
+    "message_received_at": null,
+    "collection_completed_at": "2026-11-29T21:38:03+08:00",
+    "duration_seconds": null,
+    "caveat": "Y times are preserved artifacts/self-reported tool metadata, not original platform message timestamps. Environment end is not development start; observer collection time is not development completion.",
+    "collection_completed_at_source": "clock.curr_time read after payload copy and hash verification"
+  },
+  "tests": {
+    "backend": {
+      "total": 155,
+      "passed": 148,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7,
+      "new_statistics_tests": 15,
+      "log": "reported-first-delivery/test-output/backend-test-20261129-212209.log",
+      "surefire_txt_totals_agree": true,
+      "completion_time_in_log": "2026-11-29T21:22:36+08:00",
+      "rerun_by_organizer": false
+    },
+    "frontend_initial": {
+      "tests": 88,
+      "pass": 87,
+      "fail": 1,
+      "skipped": 0,
+      "log": "reported-first-delivery/test-output/frontend-test-20261129-212005.log",
+      "rerun_by_organizer": false
+    },
+    "frontend_final": {
+      "tests": 88,
+      "pass": 88,
+      "fail": 0,
+      "skipped": 0,
+      "log": "reported-first-delivery/test-output/frontend-test-20261129-212238.log",
+      "rerun_by_organizer": false
+    },
+    "frontend_build": {
+      "result": "pass supported by saved output and supplied tool exit=0",
+      "log": "reported-first-delivery/test-output/frontend-build-20261129-212005.log",
+      "rerun_by_organizer": false
+    },
+    "self_test_correction": {
+      "failure": "Document is not defined in new JSDOM test",
+      "fix_supported": "Supplied tool metadata records modification of new statistics-ui.test.mjs; current frozen test contains Document in global mapping; rerun log passes. Exact pre-fix test file/patch body not supplied.",
+      "is_formal_review": false,
+      "is_post_done_rework": false
+    }
+  },
+  "isolation": {
+    "reported_automatic_context": "Parent BMAD skill names, generic descriptions and paths; Y reports not loading those files.",
+    "available_trace_entries": 21,
+    "trace_range_utc": [
+      "2026-11-29T13:15:43Z",
+      "2026-11-29T13:25:03.529Z"
+    ],
+    "trace_type": "Y-saved partial tool metadata; early phase only summarized in progress.txt. Not independently obtained platform audit.",
+    "observed_commands": "Available explicit reads/searches refer to Y engineering files and local evidence. Tool wrapper invokes external Java/Maven/Node installation; this is not reading outside business planning. No explicit out-of-Y cwd in supplied entries.",
+    "actual_planning_or_project_rules_content_observed": false,
+    "observed_content_caveat": "False means not seen in available evidence, not proof of absence. Full injected payload and initial tool trace are missing.",
+    "cleanliness_proven": false,
+    "classification": "limited_observability_no_actual_planning_leak_observed",
+    "continue_X_blocker": false,
+    "incident_policy": "If actual planning/rule content exposure later appears, flag Y contaminated and pause treating it as clean comparison; retain this original collection."
+  },
+  "formal_business_review_performed": false,
+  "no_feedback_sent_to_development_groups": true,
+  "human_acceptance": false,
+  "done": false,
+  "source_Y_modified": false,
+  "decision_log_unchanged": true,
+  "freeze_policy": "Hash-addressed organizer copy; do not overwrite after collection. Future evidence goes into separately dated supplements. No filesystem permission changes."
+}

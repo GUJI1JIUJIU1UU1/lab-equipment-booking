@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-11-30T17:50:48.582625+08:00",
+  "phase": "integration_after_both_experiment_deliveries_accepted",
+  "backend": {
+    "total": 167,
+    "passed": 160,
+    "failed": 0,
+    "skipped": 7,
+    "skipped_reason": "US-10 optional MySQL tests not enabled in H2 regression"
+  },
+  "frontend": {
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "new_combined_routing_tests": 7
+  },
+  "backend_build": "success",
+  "frontend_build": "success",
+  "mysql": {
+    "server": "fresh isolated MySQL8.4.13",
+    "database": "lab_d_integration_20261130",
+    "chain": "start→IN_USE query→finish→COMPLETED query→statistics; repeat finish stable",
+    "utc_database_roundtrip": "exact start/end match checked against persisted UTC row",
+    "same_range_totals": "device sums match date totals",
+    "permissions": {
+      "adminStart": 403,
+      "userStatistics": 403,
+      "otherReservation": 404,
+      "anonymousStatistics": 401,
+      "anonymousRecords": 401,
+      "userUserFilter": 403
+    },
+    "human_reservations_unstarted": true,
+    "full_concurrency_performance_matrix": false
+  },
+  "joint_human_acceptance": false,
+  "commands": [
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task backend-test",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task frontend-test",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task backend-build",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .environment/toolchain.ps1 -Task frontend-build"
+  ],
+  "execution_source": "isolated workspace whose 106 source files match integrated root; runtime/cache excluded",
+  "experiment_scores_not_replaced": true
+}

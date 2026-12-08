@@ -1,0 +1,1208 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T11:32:34.663308+08:00",
+  "time_zone": "Asia/Shanghai",
+  "clock_source": {
+    "tool": "clock.curr_time",
+    "observed_utc": "2026-11-29 13:38:03 UTC"
+  },
+  "experiment_started": true,
+  "order": [
+    "Y",
+    "X"
+  ],
+  "preparation": {
+    "confirmed_ready_at": "2026-11-29T20:05:06+08:00",
+    "confirmed_ready_at_meaning": "本次组织者核验完成的可观察时刻；不是此前首次准备完成或开发完成时刻。",
+    "historical_environment_prepared_date": "2026-11-29",
+    "historical_exact_completion": {
+      "value": null,
+      "status": "不可观测；先前只有日期及各命令日志，不倒填整阶段结束时间",
+      "source": null
+    },
+    "actual_tool_versions": {
+      "java": "Corretto 17.0.21",
+      "maven": "3.9.11",
+      "node": "24.18.0",
+      "npm": "11.16.0"
+    },
+    "current_version_probe_logs": {
+      "X": "X/.environment/logs/versions-20261129-200356.log",
+      "Y": "Y/.environment/logs/versions-20261129-200357.log"
+    },
+    "source_baseline": "baseline-manifest.json",
+    "baseline_manifest_sha256": "92ee02643fdded555f2a1e50db7b43216f113081687a3524e39bd7b42fdd1b8a",
+    "common_engineering_files": 89,
+    "identical_environment_helpers": 6,
+    "previous_test_results": "environment-verification.json；此前基线验证，非本轮重跑或实验成绩",
+    "directory_checks": "directory-copy-verification.json",
+    "isolation_checks": "isolation-verification.json",
+    "environment_blockers": []
+  },
+  "groups": {
+    "Y": {
+      "story": "US-12",
+      "condition": "口述需求组",
+      "directory": "D:\\BMAD-Team-Project\\experimentA\\Y",
+      "status": "experiment_delivery_and_original_integration_accepted_done",
+      "actual_execution_date": "2026-11-29",
+      "host_application": {
+        "value": "VS Code中的Codex扩展",
+        "status": "2026-12-03人工确认；历史扩展版本未留存",
+        "source": "conversation-metrics.json#supplement_20261203"
+      },
+      "model": {
+        "value": "GPT-6 Astra",
+        "status": "2026-12-03人工确认，全程未切换；未补造内部模型构建号",
+        "source": "conversation-metrics.json#supplement_20261203"
+      },
+      "reasoning_setting": {
+        "value": null,
+        "status": "未留存；作为补充信息，不阻塞当前会话统计",
+        "source": "frozen/Y-first-delivery-20261129/collection-report.json"
+      },
+      "permissions_network": {
+        "value": null,
+        "status": "未留存；作为补充信息，不阻塞当前会话统计",
+        "source": "frozen/Y-first-delivery-20261129/collection-report.json"
+      },
+      "session_id": {
+        "value": null,
+        "status": "平台ID未留存；已凭2026-12-03明确确认及连续记录完成去重",
+        "source": "frozen/Y-first-delivery-20261129/supplemental/tool-executions.json"
+      },
+      "session_history_coverage": "已留存关键提示、决定、交付及修正，2026-12-03确认开发与评审聊天归属并完成去重；不是完整平台导出，完整消息及访问轨迹未取得。",
+      "contamination_status": "limited_observability_no_actual_planning_leak_observed",
+      "phase_status": {
+        "preparation": "reported_complete",
+        "development": "first_delivery_complete",
+        "formal_review": "first_formal_review_completed_changes_requested",
+        "correction": "first_formal_review_feedback_implemented_and_verified",
+        "human_acceptance": "accepted",
+        "post_acceptance_rework": "observation_closed_at_joint_acceptance_no_rework_observed",
+        "integration": "done_joint_human_accepted"
+      },
+      "first_delivery": {
+        "reported_ready_at": "2026-11-29T21:23:43+08:00",
+        "reported_ready_time_status": "Y记录时间，原消息时间不可取得",
+        "snapshot_marker_at": "2026-11-29T13:24:43.9325732+00:00",
+        "snapshot_marker_scope": "源码快照标记；报告及最终交流文件随后写入",
+        "collected_and_frozen_at": "2026-11-29T21:38:03+08:00",
+        "collection_manifest": "frozen/Y-first-delivery-20261129/collection-manifest.json",
+        "collection_manifest_sha256": "b65280fdc47cd77c4f8759b75ac714daca90dd8360fe2c8d0aa472a1f2b6a0d0",
+        "collection_report": "frozen/Y-first-delivery-20261129/collection-report.json",
+        "engineering_restore": "89 baseline files + 11 delta files = 97 files, hash-verified against current Y",
+        "full_transcript_available": false,
+        "formal_review_passed": false,
+        "human_accepted": false,
+        "done": false
+      },
+      "experiment_freeze": {
+        "directory": "frozen/Y-accepted-20261130",
+        "source_manifest_sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+        "scope": "accepted experiment delivery, excludes later integration changes"
+      },
+      "human_acceptance": {
+        "recorded_at": "2026-11-30T17:32:46.721576+08:00",
+        "confirmation_date": "2026-11-30",
+        "user_quote": "我已经实际验收了 Y 的界面，检查结果与上次给出的预期一致，没有发现问题，确认接受 US-12。",
+        "operation_start": null,
+        "operation_end": null,
+        "scope": "Y实验交付US-12 accepted/done；原项目尚未整合",
+        "source": "本次用户消息原文；记录时间不是原始消息或浏览器操作时间",
+        "manifest_sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+        "first_review": "0/1",
+        "pre_acceptance_corrections_are_rework": false,
+        "scope_time_note": "scope和accepted_delivery中的原项目状态描述接受记录当时；当前整合状态见original_project_integrated及integration"
+      },
+      "metrics": {
+        "M1": {
+          "value": 2,
+          "status": "2026-12-03人工补证与留存记录核对：开发聊天及共同评审聊天去重后2次，每组1故事，均值2。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": 2
+          },
+          "identified_development_chains": 1,
+          "confirmed_lower_bound": 2,
+          "complete_total": 2,
+          "evidence": "evidence/experiment-a/conversation-metrics.json",
+          "previous_state": {
+            "value": null,
+            "status": "部分补齐：材料可确认1条连续开发链；问答及评审活动已分层列出。完整独立会话总数仍待去重补证，不单因无平台ID判未知。",
+            "by_milestone": {
+              "first_delivery": null,
+              "experiment_freeze": null,
+              "final_done": null
+            },
+            "identified_development_chains": 1,
+            "confirmed_lower_bound": 1,
+            "complete_total": null,
+            "evidence": "evidence/experiment-a/conversation-metrics.json"
+          },
+          "session_set": [
+            "Y-DEV",
+            "REVIEW-SHARED"
+          ]
+        },
+        "M2": {
+          "value": 0,
+          "status": "冻结首次交付首次正式评审有5项有效修正请求；自测失败未计作首轮。",
+          "by_milestone": {
+            "first_delivery": 0,
+            "experiment_freeze": null,
+            "final_done": 0
+          },
+          "numerator": 0,
+          "denominator": 1
+        },
+        "M3": {
+          "value": null,
+          "status": "事后已完成16项发现与10条R/6条ADR对应分析；当前可核对材料未确认违规/冲突。已确认下界0，覆盖不完整，完整总数未知，不是未整理。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": null
+          },
+          "previous_recorded_observation": 0,
+          "confirmed_mapped_events_in_available_findings": 0,
+          "confirmed_lower_bound": 0,
+          "evidence": "evidence/experiment-a/rule-adr-audit.json",
+          "analyzed_at": "2026-11-30T19:21:48.099265+08:00"
+        },
+        "M4": {
+          "value": null,
+          "status": "事后已完成16项发现与10条R/6条ADR对应分析；当前可核对材料未确认违规/冲突。已确认下界0，覆盖不完整，完整总数未知，不是未整理。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": null
+          },
+          "previous_recorded_observation": 0,
+          "confirmed_mapped_events_in_available_findings": 0,
+          "confirmed_lower_bound": 0,
+          "evidence": "evidence/experiment-a/rule-adr-audit.json",
+          "analyzed_at": "2026-11-30T19:21:48.099265+08:00"
+        },
+        "M5": {
+          "value": 0,
+          "status": "截至本次联合人工接受记录及源码核对，已接受故事无业务缺陷修正；正常共享入口整合及新增测试不计返工。后续若发生再更新。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": 0
+          },
+          "observed_until": "2026-11-30T19:23:16.057403+08:00"
+        }
+      },
+      "execution_date_source": "Y delivery and saved test logs dated 2026-11-29, collected and checked; exact phase timestamps have separate confidence labels.",
+      "self_test_corrections": [
+        {
+          "description": "Initial frontend self-test failed (87 pass/1 fail); new test environment adjusted, rerun 88 pass.",
+          "evidence": "frozen/Y-first-delivery-20261129/collection-report.json",
+          "counts_as_formal_review_failure": false,
+          "counts_as_post_done_rework": false
+        }
+      ],
+      "functional_development_started_at": null,
+      "reported_development_start_record_time": "2026-11-29T21:15:43+08:00",
+      "environment_check_end_reported": "2026-11-29T20:55:21+08:00",
+      "development_duration_seconds": null,
+      "isolation_evidence": "frozen/Y-first-delivery-20261129/collection-report.json",
+      "formal_review": {
+        "id": "Y-REVIEW-FIRST-001",
+        "completed_at": "2026-11-30T00:22:18.212434+08:00",
+        "source_snapshot_date": "2026-11-29",
+        "verdict": "changes_requested",
+        "evidence": "Y-first-formal-review-20261130/findings-and-triage.md",
+        "verification": "Y-first-formal-review-20261130/verification-results.json"
+      },
+      "correction_delivery": {
+        "snapshot_at": "2026-11-30T12:38:03.1656325+08:00",
+        "verified_at": "2026-11-30T13:01:46.611129+08:00",
+        "source_manifest": "Y-correction-verification-20261130/collected-correction/source-manifest.json",
+        "source_manifest_sha256": "7109fb1070cb5d6fe62779e2db5da36d308bcb42b00888b8e1a08d5943a163fe",
+        "evidence": "Y-correction-verification-20261130/verification-results.json",
+        "done": false
+      },
+      "browser_acceptance_environment": {
+        "url": "http://127.0.0.1:15175",
+        "evidence": "Y-browser-acceptance-20261130/environment-state.json",
+        "human_accepted": true
+      },
+      "done": true,
+      "original_project_integrated": true,
+      "accepted_delivery": {
+        "directory": "frozen/Y-accepted-20261130",
+        "manifest_sha256": "6984052035bc0cb91fef869e1958dea022c7e3fe007a70fb6dcefa8a2eb3e6cb",
+        "done": true,
+        "original_project_integrated": false
+      },
+      "original_project_joint_human_accepted": true,
+      "independent_sessions": {
+        "count": 2,
+        "set": [
+          "Y-DEV",
+          "REVIEW-SHARED"
+        ],
+        "source": "conversation-metrics.json#count_summary"
+      }
+    },
+    "X": {
+      "story": "US-11",
+      "condition": "完整规划组，使用bmad-build",
+      "directory": "D:\\BMAD-Team-Project\\experimentA\\X",
+      "status": "experiment_delivery_and_original_integration_accepted_done",
+      "actual_execution_date": "2026-11-29",
+      "host_application": {
+        "value": "VS Code中的Codex扩展",
+        "status": "2026-12-03人工确认；历史扩展版本未留存",
+        "source": "conversation-metrics.json#supplement_20261203"
+      },
+      "model": {
+        "value": "GPT-6 Astra",
+        "status": "2026-12-03人工确认，全程未切换；未补造内部模型构建号",
+        "source": "conversation-metrics.json#supplement_20261203"
+      },
+      "reasoning_setting": {
+        "value": null,
+        "status": "未留存；作为补充信息，不阻塞当前会话统计",
+        "source": null
+      },
+      "permissions_network": {
+        "value": null,
+        "status": "未留存；作为补充信息，不阻塞当前会话统计",
+        "source": null
+      },
+      "session_id": {
+        "value": null,
+        "status": "平台ID未留存；已凭2026-12-03明确确认及连续记录完成去重",
+        "source": null
+      },
+      "session_history_coverage": "已留存关键提示、决定、交付及修正，2026-12-03确认开发与评审聊天归属并完成去重；不是完整平台导出，完整消息及访问轨迹未取得。",
+      "contamination_status": "full_planning_group; complete platform access trace unavailable; not a clean-context control",
+      "phase_status": {
+        "preparation": "prepared",
+        "development": "first_delivery_complete",
+        "formal_review": "internal_first_review_and_external_re_review_completed",
+        "correction": "external_items_verified_before_acceptance",
+        "human_acceptance": "accepted",
+        "post_acceptance_rework": "observation_closed_at_joint_acceptance_no_rework_observed",
+        "integration": "done_joint_human_accepted"
+      },
+      "first_delivery": {
+        "snapshot_saved_at": "2026-11-29T22:44:44.9996233+08:00",
+        "source": "X/.delivery/usage-query/first-delivery",
+        "manifest_files": 131,
+        "engineering_files": 99,
+        "hash_mismatches": 0,
+        "snapshot_scope": "Complete backend/frontend source/config roots plus evidence, not dependency/database/workspace image",
+        "human_accepted": false,
+        "done": false
+      },
+      "experiment_freeze": {
+        "directory": "frozen/X-accepted-20261130",
+        "source_manifest_sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+        "scope": "accepted experiment delivery, excludes later integration changes"
+      },
+      "human_acceptance": {
+        "recorded_at": "2026-11-30T12:53:18.415669+08:00",
+        "confirmation_date": "2026-11-30",
+        "operation_start": null,
+        "operation_end": null,
+        "user_quote": "我已经验收X了，没发现什么问题，可以接受US-11。",
+        "source": "本次用户消息要求原样记录的接受原话；不是平台消息时间戳或逐项验收表",
+        "scope": "X实验交付US-11 accepted/done; original project not integrated",
+        "manifest_sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+        "first_review": "0/1",
+        "pre_acceptance_corrections_are_rework": false,
+        "scope_time_note": "scope和accepted_delivery中的原项目状态描述接受记录当时；当前整合状态见original_project_integrated及integration"
+      },
+      "metrics": {
+        "M1": {
+          "value": 2,
+          "status": "2026-12-03人工补证与留存记录核对：开发聊天及共同评审聊天去重后2次，每组1故事，均值2。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": 2
+          },
+          "identified_development_chains": 1,
+          "confirmed_lower_bound": 2,
+          "complete_total": 2,
+          "evidence": "evidence/experiment-a/conversation-metrics.json",
+          "previous_state": {
+            "value": null,
+            "status": "部分补齐：材料可确认1条连续开发链；问答及评审活动已分层列出。完整独立会话总数仍待去重补证，不单因无平台ID判未知。",
+            "by_milestone": {
+              "first_delivery": null,
+              "experiment_freeze": null,
+              "final_done": null
+            },
+            "identified_development_chains": 1,
+            "confirmed_lower_bound": 1,
+            "complete_total": null,
+            "evidence": "evidence/experiment-a/conversation-metrics.json"
+          },
+          "session_set": [
+            "X-DEV",
+            "REVIEW-SHARED"
+          ]
+        },
+        "M2": {
+          "value": 0,
+          "numerator": 0,
+          "denominator": 1,
+          "status": "首轮内置正式评审有4项patch请求，非无变更通过；本次外部复审不重算首轮。",
+          "by_milestone": {
+            "first_delivery": 0,
+            "experiment_freeze": null,
+            "final_done": 0
+          },
+          "evidence": "X/.delivery/usage-query/review-round-1/findings-and-triage.md"
+        },
+        "M3": {
+          "value": null,
+          "status": "事后已完成16项发现与10条R/6条ADR对应分析；当前可核对材料未确认违规/冲突。已确认下界0，覆盖不完整，完整总数未知，不是未整理。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": null
+          },
+          "previous_recorded_observation": null,
+          "confirmed_mapped_events_in_available_findings": 0,
+          "confirmed_lower_bound": 0,
+          "evidence": "evidence/experiment-a/rule-adr-audit.json",
+          "analyzed_at": "2026-11-30T19:21:48.099265+08:00"
+        },
+        "M4": {
+          "value": null,
+          "status": "事后已完成16项发现与10条R/6条ADR对应分析；当前可核对材料未确认违规/冲突。已确认下界0，覆盖不完整，完整总数未知，不是未整理。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": null
+          },
+          "previous_recorded_observation": null,
+          "confirmed_mapped_events_in_available_findings": 0,
+          "confirmed_lower_bound": 0,
+          "evidence": "evidence/experiment-a/rule-adr-audit.json",
+          "analyzed_at": "2026-11-30T19:21:48.099265+08:00"
+        },
+        "M5": {
+          "value": 0,
+          "status": "截至本次联合人工接受记录及源码核对，已接受故事无业务缺陷修正；正常共享入口整合及新增测试不计返工。后续若发生再更新。",
+          "by_milestone": {
+            "first_delivery": null,
+            "experiment_freeze": null,
+            "final_done": 0
+          },
+          "observed_until": "2026-11-30T19:23:16.057403+08:00"
+        }
+      },
+      "execution_date_source": "X saved snapshots, test logs and conversation record; audited in external review",
+      "revised_delivery": {
+        "snapshot_saved_at": "2026-11-29T22:57:10.9228046+08:00",
+        "manifest_files": 139,
+        "engineering_files": 99,
+        "hash_mismatches": 0,
+        "matches_current_engineering": true
+      },
+      "functional_development_started_at": null,
+      "first_business_write_reported": "2026-11-29T22:24:38.1786712+08:00",
+      "external_re_review": {
+        "completed_at": "2026-11-29T23:25:35+08:00",
+        "report": "external-review-X-20261129/external-review-report.md",
+        "type": "external_re_review",
+        "new_patch_items": [
+          "EXT-01",
+          "EXT-02"
+        ],
+        "high_findings": 0,
+        "current_core_function_blocker_confirmed": false,
+        "human_acceptance": false,
+        "tests": "external-review-X-20261129/verification-results.json"
+      },
+      "external_fix_verification": {
+        "verified_at": "2026-11-30T00:22:18.212434+08:00",
+        "snapshot_at": "2026-11-29T23:44:44.9454510+08:00",
+        "items": {
+          "EXT-01": "verified_fixed",
+          "EXT-02": "verified_fixed"
+        },
+        "evidence": "X-fix-verification-20261130/verification-results.json",
+        "counts_as_post_done_rework": false
+      },
+      "browser_acceptance_environment": {
+        "evidence": "X-browser-acceptance-20261130/environment-state.json",
+        "url": "http://127.0.0.1:15174",
+        "prepared_at": "2026-11-30T00:16:06.2412962+08:00",
+        "human_accepted": true
+      },
+      "accepted_delivery": {
+        "directory": "frozen/X-accepted-20261130",
+        "manifest_sha256": "ba9ef6c515db16fa8e90e75023816c11d301f9073fa3e0140795dec05a00fdb1",
+        "done": true,
+        "original_project_integrated": false,
+        "inventory_note": "原冻结清单99项=97个工程文件+2个tsbuildinfo缓存；缓存已保留原位但排除整合，未改写冻结清单。"
+      },
+      "done": true,
+      "original_project_integrated": true,
+      "original_project_joint_human_accepted": true,
+      "independent_sessions": {
+        "count": 2,
+        "set": [
+          "X-DEV",
+          "REVIEW-SHARED"
+        ],
+        "source": "conversation-metrics.json#count_summary"
+      }
+    }
+  },
+  "fixed_metric_rules": [
+    {
+      "id": "M1",
+      "name": "平均单故事会话轮数",
+      "rule": "按独立聊天计数：开发、正式评审、接受前修正及核验；同一聊天重复活动只计一次，重开或分支另计。内部代理、工具调用、人工处理不另计。可用连续记录及明确确认去重，平台ID并非必要。每组1个故事；消息轮次另列，接受后补证与整合不倒加。",
+      "raw_sources": [
+        "sessions",
+        "stage_events"
+      ],
+      "dedup_key": "group + confirmed_session_identity"
+    },
+    {
+      "id": "M2",
+      "name": "代码评审首轮通过率",
+      "rule": "首次正式code-review没有有效变更请求才通过；各组一个故事。X的bmad-build内置首次正式审查就是首轮，不能从外部复审开始。误报只在有裁定证据时排除。",
+      "raw_sources": [
+        "formal_reviews",
+        "findings"
+      ],
+      "dedup_key": "group + first_formal_review_id"
+    },
+    {
+      "id": "M3",
+      "name": "违反project-context的次数",
+      "rule": "每个阶段按故事与R编号去重，关联全部缺陷；首次命中、修正后仍命中、新增命中分开。未知编号不得推测；未审查不填零。",
+      "raw_sources": [
+        "findings"
+      ],
+      "dedup_key": "group + phase + story + rule_id"
+    },
+    {
+      "id": "M4",
+      "name": "与ADR冲突的实现次数",
+      "rule": "独立实现偏离事件计数，关联ADR和位置；同根因多评审者重复发现只计一次，同ADR下不同偏离可分计。普通功能缺陷不自动计为架构偏离。",
+      "raw_sources": [
+        "findings"
+      ],
+      "dedup_key": "group + phase + confirmed_deviation_event_id"
+    },
+    {
+      "id": "M5",
+      "name": "返工故事数",
+      "rule": "只有人工接受且实际done后再改动才计该故事1次；done前修正另记。观察至整合验收结束，未done为不可评估，观察未结束标暂定。",
+      "raw_sources": [
+        "acceptance",
+        "post_acceptance_changes"
+      ],
+      "dedup_key": "group + story"
+    }
+  ],
+  "frozen_review_rule_sources": [
+    {
+      "path": "_bmad-output/project-context.md",
+      "sha256": "8247a8bfe3b617072b61860a309828b5410736a17e4c9943dbe134c161224ffc"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/architecture.md",
+      "sha256": "44ea384191e15fd9170b74f35caad3faefd8671a8b274f436ba196bcf1c87ee9"
+    }
+  ],
+  "raw_records": {
+    "sessions": [
+      {
+        "local_record_id": "Y-DEV-REPORTED-001",
+        "group": "Y",
+        "phase": "development",
+        "actual_session_id": null,
+        "local_id_is_not_actual_session_id": true,
+        "reported_scope": "Y称为同一开发会话；完整平台会话数量不可核实",
+        "observed_materials": [
+          "frozen/Y-first-delivery-20261129/supplemental/conversation-record.md",
+          "frozen/Y-first-delivery-20261129/supplemental/tool-executions.json"
+        ],
+        "first_available_time_in_supplied_trace": "2026-11-29T13:15:43Z",
+        "last_available_time_in_supplied_trace": "2026-11-29T13:25:03.529Z",
+        "known_earlier_phase": "progress.txt reports initial check 20:42:42 and environment end 20:55:21; incomplete early trace",
+        "metric_count_status": "identified_chain_partial_coverage",
+        "current_observed_scope": "1条可识别的连续开发链，开发及接受前修正有同组留存支持；其他会话未排除",
+        "current_observed_source": "evidence/experiment-a/y/conversation-record.md",
+        "supplement_checked_at": "2026-11-30T22:54:23.646317+08:00"
+      },
+      {
+        "local_record_id": "X-DEV-REPORTED-001",
+        "group": "X",
+        "actual_session_id": null,
+        "local_id_is_not_actual_session_id": true,
+        "current_observed_scope": "1条可识别的连续开发链，开发及接受前修正有同组留存支持；其他会话未排除",
+        "current_observed_source": "evidence/experiment-a/x/conversation-record.md",
+        "metric_count_status": "identified_chain_partial_coverage",
+        "supplement_checked_at": "2026-11-30T22:54:23.646317+08:00"
+      }
+    ],
+    "stage_events": [
+      {
+        "id": "Y-STAGE-001",
+        "group": "Y",
+        "phase": "development",
+        "event": "first_delivery_complete_and_collected",
+        "developer_reported_at": "2026-11-29T21:23:43+08:00",
+        "forward_received_at": null,
+        "organizer_first_clock_observed_at": "2026-11-29T21:33:25+08:00",
+        "independently_verified_at": "2026-11-29T21:38:03+08:00",
+        "recorded_at": "2026-11-29T21:38:03+08:00",
+        "source": "frozen/Y-first-delivery-20261129/collection-report.json",
+        "next_phase": "formal_review_pending",
+        "not_acceptance": true
+      },
+      {
+        "id": "X-STAGE-EXT-001",
+        "group": "X",
+        "phase": "external_re_review",
+        "recorded_at": "2026-11-29T23:25:35+08:00",
+        "event": "External technical re-review completed; action items retained; X read-only",
+        "evidence": "external-review-X-20261129/external-review-report.md",
+        "not_acceptance": true
+      },
+      {
+        "group": "X",
+        "phase": "external_fix_verification",
+        "recorded_at": "2026-11-30T00:22:18.212434+08:00",
+        "developer_snapshot_at": "2026-11-29T23:44:44.9454510+08:00",
+        "counts_as_post_acceptance_rework": false,
+        "evidence": "X-fix-verification-20261130/verification-results.json"
+      },
+      {
+        "group": "Y",
+        "phase": "post_review_correction_verification",
+        "recorded_at": "2026-11-30T13:01:46.611129+08:00",
+        "developer_snapshot_at": "2026-11-30T12:38:03.1656325+08:00",
+        "evidence": "Y-correction-verification-20261130/verification-results.json",
+        "formal_review_repeated": false,
+        "post_done_rework": false
+      },
+      {
+        "phase": "integration_review",
+        "recorded_at": "2026-11-30T17:58:43.939991+08:00",
+        "event": "Three integration review layers completed without substantiated findings",
+        "evidence": "integration-20261130-173246/review-results.json",
+        "not_joint_human_acceptance": true,
+        "not_first_experiment_review": true
+      },
+      {
+        "phase": "joint_human_acceptance",
+        "recorded_at": "2026-11-30T19:19:47.858420+08:00",
+        "user_quote": "我已经按照你上次提供的步骤完成整合后的联合人工验收，登记、查询、结束、统计及角色隔离均未发现问题，确认接受整合后的 US-11、US-12，D 模块本次交付可以收尾。",
+        "browser_operation_start": null,
+        "browser_operation_end": null,
+        "source": "evidence/experiment-a/integration/acceptance.json",
+        "scope": "original_project_US11_US12_and_D_delivery"
+      },
+      {
+        "phase": "post_hoc_metric_audit",
+        "recorded_at": "2026-11-30T19:21:48.099265+08:00",
+        "source": "evidence/experiment-a/rule-adr-audit.json",
+        "does_not_replace_first_review": true
+      },
+      {
+        "phase": "post_acceptance_evidence_collection",
+        "recorded_at": "2026-11-30T22:54:23.646317+08:00",
+        "source": "evidence/experiment-a/conversation-metrics.json",
+        "not_development": true,
+        "not_rework": true
+      }
+    ],
+    "formal_reviews": [
+      {
+        "id": "X-REVIEW-INTERNAL-001",
+        "group": "X",
+        "phase": "formal_review",
+        "source_internal_or_external": "BMAD内置首次正式评审",
+        "actual_session_id": null,
+        "is_first_formal_review": true,
+        "recorded_start_time": "2026-11-29T22:45:43.5495430+08:00",
+        "original_message_time": null,
+        "verdict": "changes_requested",
+        "raw_findings": 9,
+        "patch_requests": 4,
+        "subsequent_verification": "140 backend pass/7 skip;90 frontend pass; audited snapshot/logs",
+        "evidence": "X/.delivery/usage-query/review-round-1/findings-and-triage.md"
+      },
+      {
+        "id": "X-REVIEW-EXTERNAL-001",
+        "group": "X",
+        "phase": "formal_review",
+        "source_internal_or_external": "独立外部复审",
+        "actual_session_id": null,
+        "is_first_formal_review": false,
+        "completed_at": "2026-11-29T23:25:35+08:00",
+        "verdict": "action_items_remaining; no confirmed high/core-function blocker",
+        "change_requests": [
+          "EXT-01 backend HTTP regression assertions",
+          "EXT-02 retry keyboard focus"
+        ],
+        "evidence": "external-review-X-20261129/external-review-report.md"
+      },
+      {
+        "id": "Y-REVIEW-FIRST-001",
+        "group": "Y",
+        "phase": "formal_review",
+        "source_internal_or_external": "组织者独立首次正式评审",
+        "actual_session_id": null,
+        "is_first_formal_review": true,
+        "completed_at": "2026-11-30T00:22:18.212434+08:00",
+        "verdict": "changes_requested",
+        "change_requests": [
+          "Y-F01",
+          "Y-F02",
+          "Y-F03",
+          "Y-F04",
+          "Y-F05"
+        ],
+        "triage_evidence": "Y-first-formal-review-20261130/findings-and-triage.md"
+      }
+    ],
+    "findings": [
+      {
+        "id": "X-EXT-01",
+        "group": "X",
+        "story": "US-11",
+        "phase": "external_re_review",
+        "severity": "medium",
+        "description": "当前actualEnd实现正确，但旧查询回归不能检测结束时间映射恒null；需补HTTP断言。",
+        "rule_id": null,
+        "adr_ids": [],
+        "triage_status": "fixed_and_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "external-review-X-20261129/independent-findings.json",
+          "external-review-X-20261129/verification-results.json",
+          "X-fix-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T00:22:18.212434+08:00"
+      },
+      {
+        "id": "X-EXT-02",
+        "group": "X",
+        "story": "US-11",
+        "phase": "external_re_review",
+        "severity": "low",
+        "description": "错误重试移除当前焦点且成功后未恢复；隔离JSDOM证实。",
+        "rule_id": null,
+        "adr_ids": [],
+        "triage_status": "fixed_and_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "external-review-X-20261129/independent-findings.json",
+          "external-review-X-20261129/verification-results.json",
+          "X-fix-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T00:22:18.212434+08:00"
+      },
+      {
+        "id": "Y-F01",
+        "group": "Y",
+        "story": "US-12",
+        "phase": "first_formal_review",
+        "severity": "high",
+        "description": "接口路径及日期参数不符固定契约",
+        "rule_id": null,
+        "adr_ids": [],
+        "confirmed_deviation_event_id": null,
+        "duplicate_of": null,
+        "triage_status": "fixed_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "Y-first-formal-review-20261130/findings-and-triage.md",
+          "Y-first-formal-review-20261130/verification-results.json",
+          "Y-correction-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T13:01:46.611129+08:00"
+      },
+      {
+        "id": "Y-F02",
+        "group": "Y",
+        "story": "US-12",
+        "phase": "first_formal_review",
+        "severity": "high",
+        "description": "统计响应字段不符固定契约",
+        "rule_id": null,
+        "adr_ids": [],
+        "confirmed_deviation_event_id": null,
+        "duplicate_of": null,
+        "triage_status": "fixed_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "Y-first-formal-review-20261130/findings-and-triage.md",
+          "Y-first-formal-review-20261130/verification-results.json",
+          "Y-correction-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T13:01:46.611129+08:00"
+      },
+      {
+        "id": "Y-F03",
+        "group": "Y",
+        "story": "US-12",
+        "phase": "first_formal_review",
+        "severity": "medium",
+        "description": "遗漏日期范围最多31天",
+        "rule_id": null,
+        "adr_ids": [],
+        "confirmed_deviation_event_id": null,
+        "duplicate_of": null,
+        "triage_status": "fixed_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "Y-first-formal-review-20261130/findings-and-triage.md",
+          "Y-first-formal-review-20261130/verification-results.json",
+          "Y-correction-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T13:01:46.611129+08:00"
+      },
+      {
+        "id": "Y-F04",
+        "group": "Y",
+        "story": "US-12",
+        "phase": "first_formal_review",
+        "severity": "medium",
+        "description": "equipment未按完成秒数降序及ID升序",
+        "rule_id": null,
+        "adr_ids": [],
+        "confirmed_deviation_event_id": null,
+        "duplicate_of": null,
+        "triage_status": "fixed_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "Y-first-formal-review-20261130/findings-and-triage.md",
+          "Y-first-formal-review-20261130/verification-results.json",
+          "Y-correction-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T13:01:46.611129+08:00"
+      },
+      {
+        "id": "Y-F05",
+        "group": "Y",
+        "story": "US-12",
+        "phase": "first_formal_review",
+        "severity": "medium",
+        "description": "设备明细数值及排名时长缺页面断言",
+        "rule_id": null,
+        "adr_ids": [],
+        "confirmed_deviation_event_id": null,
+        "duplicate_of": null,
+        "triage_status": "fixed_targeted_verified_experiment_delivery_human_accepted",
+        "evidence_refs": [
+          "Y-first-formal-review-20261130/findings-and-triage.md",
+          "Y-first-formal-review-20261130/verification-results.json",
+          "Y-correction-verification-20261130/verification-results.json"
+        ],
+        "verified_at": "2026-11-30T13:01:46.611129+08:00"
+      }
+    ],
+    "acceptance": [],
+    "post_acceptance_changes": [],
+    "clarifications": [
+      {
+        "id": "Y-QA-001",
+        "group": "Y",
+        "phase": "before_development",
+        "questions_verbatim_as_preserved": [
+          "日期筛选按什么时间归属？例如预约在 11 月 1 日、实际使用在 11 月 2 日结束，查询 11 月 2 日时是否计入？A：所有指标按预约开始日期筛选，关联的已完成使用计入完整时长（推荐：汇总、设备明细和排名始终基于同一批预约）；B：预约数按预约开始日期，完成次数和完整时长按实际结束日期筛选（更接近日内完成工作量，但各指标对应不同预约集合）。请选择 A 或 B。",
+          "起止日期采用哪个时区？建议按北京时间（Asia/Shanghai），包含起止两天的整日。例如 11 月 2 日 00:30 北京时间，在 UTC 下仍属于 11 月 1 日。选择 UTC 会改变午夜附近记录的日期归属。"
+        ],
+        "user_reply_excerpt_as_preserved": "选择 A，日期按北京时间（Asia/Shanghai）解释，包含起止日期整日。\n\n所有指标统一按预约开始日期筛选；关联的已完成使用记录计入完整实际时长，跨午夜结束也不拆分、不改归结束日期。",
+        "user_reason_excerpt_as_preserved": "同一日期范围内的预约数量、完成数量和时长应对应同一批预约，便于理解和核对汇总。",
+        "source": "frozen/Y-first-delivery-20261129/supplemental/conversation-record.md sections 001-002",
+        "source_quality": "Y保存并标为原文；原始平台消息未取得，不能宣称独立认证原文完整性。",
+        "original_message_times": null,
+        "record_time": "2026-11-29T21:15:43+08:00",
+        "organizer_received_artifact_at": "2026-11-29T21:38:03+08:00",
+        "not_disclosed_to_X": true
+      }
+    ],
+    "decision_candidates": [
+      {
+        "id": "Y-DC-001",
+        "group": "Y",
+        "phase": "business_clarification",
+        "trigger_question_verbatim": [
+          "日期筛选按什么时间归属？例如预约在 11 月 1 日、实际使用在 11 月 2 日结束，查询 11 月 2 日时是否计入？A：所有指标按预约开始日期筛选，关联的已完成使用计入完整时长（推荐：汇总、设备明细和排名始终基于同一批预约）；B：预约数按预约开始日期，完成次数和完整时长按实际结束日期筛选（更接近日内完成工作量，但各指标对应不同预约集合）。请选择 A 或 B。",
+          "起止日期采用哪个时区？建议按北京时间（Asia/Shanghai），包含起止两天的整日。例如 11 月 2 日 00:30 北京时间，在 UTC 下仍属于 11 月 1 日。选择 UTC 会改变午夜附近记录的日期归属。"
+        ],
+        "ai_original_suggestion": "Y开发AI推荐统一按预约开始日、北京时间，完整计入关联完成使用时长。",
+        "candidate_options": {
+          "date_attribution": [
+            "所有指标统一按预约开始日期",
+            "预约指标按预约开始，完成指标按实际结束日期"
+          ],
+          "time_zone": [
+            "Asia/Shanghai",
+            "UTC"
+          ]
+        },
+        "organizer_recommendation": null,
+        "user_actual_choice": "选择 A，日期按北京时间（Asia/Shanghai）解释，包含起止日期整日。\n\n所有指标统一按预约开始日期筛选；关联的已完成使用记录计入完整实际时长，跨午夜结束也不拆分、不改归结束日期。",
+        "user_reason": "同一日期范围内的预约数量、完成数量和时长应对应同一批预约，便于理解和核对汇总。",
+        "user_choice_source_quality": "根据Y留存的002用户原文；本组织者未取得平台原始消息，未额外推断用户理由。",
+        "implementation_claim": "Y报告落实上述口径并完成自测；仅登记开发方报告，不代替正式业务评审。",
+        "verification_result": {
+          "organizer_verified": "源码快照/基线/测试日志完整性和统计数；未做口径实现正确性审查。",
+          "developer_reported": "日期边界、跨午夜等自测通过，见交流007。",
+          "formal_review": null
+        },
+        "evidence_refs": [
+          "frozen/Y-first-delivery-20261129/supplemental/conversation-record.md",
+          "frozen/Y-first-delivery-20261129/supplemental/user-date-decision-excerpt.txt",
+          "frozen/Y-first-delivery-20261129/collection-report.json"
+        ],
+        "status": "候选记录，实验后由用户确认是否进入正式日志；非新增人工否决计数",
+        "root_decision_log_modified": false
+      },
+      {
+        "id": "X-DC-001",
+        "group": "X",
+        "phase": "spec_approval",
+        "trigger_question_verbatim": "请选择：批准并继续（推荐）；批准并停止；先评阅规格。",
+        "ai_original_suggestion": "按已规划规格实施完整US-11，等待BMAD实现前批准。",
+        "candidate_options": [
+          "批准并继续",
+          "批准并停止",
+          "先评阅规格"
+        ],
+        "user_actual_choice": "批准并继续，在当前 X 会话中按这份规格实施完整 US-11。",
+        "user_reason": "规格覆盖已经确认的两个查询接口和独立记录页面，权限、筛选、分页、日期及排序规则与规划一致；公共改动限定于必要的菜单、路由和测试入口，保护已有模块，不扩展到统计或其他功能。",
+        "source_record_time": "2026-11-29T22:20:32+08:00",
+        "original_message_time": null,
+        "record_quality": "X保存并标原文，非平台原始导出",
+        "classification": "采纳并批准规格；不是用户否决或修改方案",
+        "verification_result": "本次核对交付及证据；AI自测与首轮修正单独记录，用户未人工接受。",
+        "status": "候选，待实验后用户确认是否进入正式决策日志",
+        "evidence_refs": [
+          "external-review-X-20261129/user-approval-excerpt.txt"
+        ]
+      },
+      {
+        "id": "Y-DC-002",
+        "group": "Y",
+        "phase": "after_first_formal_review",
+        "trigger": "首次正式评审5项有效反馈",
+        "ai_original_suggestion": "定向对齐接口、响应、31天上限和equipment排序，并补数值断言",
+        "candidate_options": null,
+        "user_actual_choice": "用户采纳五项修正；完整留存见Y交流009",
+        "user_reason": "用户明确指出页面测试属于覆盖缺口，不预设计算错误；其余理由未另行推测。",
+        "source_quality": "开发会话保存并标为用户原文；不是平台完整导出，原消息时间不可取得。",
+        "reported_record_time": "2026-11-30 12:33:13 Asia/Shanghai",
+        "verification_result": "五项已定向核实，Y待人工接受",
+        "new_information_after_first_delivery": [
+          "固定接口及字段命名",
+          "包含首尾最多31天",
+          "equipment排序要求",
+          "具体测试缺口反馈"
+        ],
+        "status": "待用户确认是否纳入正式日志；采纳反馈不是虚构用户否决",
+        "root_decision_log_modified": false
+      }
+    ],
+    "waiting_intervals": [
+      {
+        "id": "Y-WAIT-001",
+        "group": "Y",
+        "category": "business_clarification_wait",
+        "start_reported": "2026-11-29T20:55:21+08:00",
+        "end_actual": null,
+        "next_recorded_processing": "2026-11-29T21:15:43+08:00",
+        "duration_seconds": null,
+        "note": "等待日期口径答复的事实有记录，但原用户答复时间不可得；不能把两记录时刻差值直接当人工等待或开发耗时。",
+        "evidence": "frozen/Y-first-delivery-20261129/supplemental/conversation-record.md"
+      }
+    ],
+    "environment_incidents": [
+      {
+        "id": "Y-ENV-001",
+        "group": "Y",
+        "phase": "preparation",
+        "description": "Y reported sandbox Access is denied and incomplete backend run; same isolated script later completed successfully.",
+        "reported_environment_end": "2026-11-29T20:55:21+08:00",
+        "duration_seconds": null,
+        "evidence": [
+          "frozen/Y-first-delivery-20261129/supplemental/progress.txt",
+          "frozen/Y-first-delivery-20261129/supplemental/environment-logs/backend-test-20261129-204347.log",
+          "frozen/Y-first-delivery-20261129/supplemental/environment-logs/backend-test-20261129-205501.log"
+        ],
+        "not_architecture_decision": true,
+        "not_development_start": true
+      },
+      {
+        "group": "organizer",
+        "phase": "browser_acceptance_preparation",
+        "date": "2026-11-30",
+        "description": "新建隔离启动脚本首次因Windows PowerShell读取无BOM中文而解析失败，未执行启动；仅将组织者脚本保存为UTF8 BOM后成功。非产品代码失败，未改X/Y。",
+        "counts_as_formal_review_failure": false,
+        "duration_seconds": null
+      },
+      {
+        "group": "organizer",
+        "phase": "browser_acceptance_preparation",
+        "date": "2026-11-30",
+        "description": "Inherited DEBUG enabled sensitive request logging in newly launched isolated backend. Disabled logging levels live only on PID19696, redacted local log lines; post-change login succeeded with no plaintext login secret in logs. No service stopped/restarted, no X/Y changes.",
+        "counts_as_formal_review_failure": false,
+        "duration_seconds": null
+      }
+    ],
+    "organizer_sessions": [
+      {
+        "actual_session_id": null,
+        "status": "不可观测",
+        "role": "当前延续中的组织者会话",
+        "count_toward_group_story_sessions": false,
+        "started_at": null,
+        "observed_at": "2026-11-29T20:05:06+08:00"
+      }
+    ],
+    "historical_preparation_evidence": [
+      {
+        "source": "environment-verification.json",
+        "category": "shared_environment",
+        "fact": "两组此前离线npm缓存缺项，之后按锁定版本联网补齐成功。",
+        "started_at": null,
+        "ended_at": null,
+        "duration_seconds": null,
+        "status": "已有过程证据；不按无证据的时间回填工时，不计为架构决策。"
+      },
+      {
+        "source": "D:/BMAD-Team-Project/docs/experiment-a-plan.md 第6节",
+        "category": "X_planning_preparation",
+        "fact": "沿用完整规划组的历史规划及定向澄清准备；缺少可核实的整段起止记录。",
+        "started_at": null,
+        "ended_at": null,
+        "duration_seconds": null,
+        "status": "成本未知，不计为零；与共享环境准备和开发时间分列。"
+      }
+    ]
+  },
+  "record_shapes": {
+    "timestamp_fields": {
+      "developer_reported_at": "开发会话原文自报时间；未经核验不当成独立证据",
+      "forward_received_at": "只有宿主实际提供接收时间才填；没有则null",
+      "organizer_first_observed_at": "本组织者开始处理转发时读取工具时钟；是观测时间，不声称等于消息送达或开发完成",
+      "independently_verified_at": "本组织者实际核验时的工具时刻",
+      "independently_supported_event_at": "日志/元数据明确支持的事件时间；仅有文件mtime不能确认开发完成",
+      "recorded_at": "本条记录写入时的工具时刻"
+    },
+    "provenance_fields": [
+      "source_type",
+      "source_path_or_message_reference",
+      "exact_excerpt_or_raw_artifact",
+      "summary_label",
+      "reported_claim",
+      "verification_status",
+      "verification_evidence"
+    ],
+    "decision_candidate_fields": [
+      "id",
+      "group",
+      "phase",
+      "trigger_question_verbatim",
+      "ai_original_suggestion",
+      "candidate_options",
+      "organizer_recommendation",
+      "user_actual_choice",
+      "user_reason",
+      "implementation_claim",
+      "verification_result",
+      "evidence_refs",
+      "status"
+    ],
+    "review_fields": [
+      "id",
+      "group",
+      "phase",
+      "source_internal_or_external",
+      "actual_session_id",
+      "is_first_formal_review",
+      "reported_at",
+      "verdict",
+      "change_requests",
+      "triage_evidence"
+    ],
+    "finding_fields": [
+      "id",
+      "group",
+      "story",
+      "phase",
+      "severity",
+      "description",
+      "rule_id",
+      "adr_ids",
+      "confirmed_deviation_event_id",
+      "duplicate_of",
+      "triage_status",
+      "evidence_refs"
+    ]
+  },
+  "maintenance_rules": [
+    "收到报告不自动表示开发完成、正式审查通过或人工接受；阶段转换必须有对应证据。",
+    "原文转发、摘录、摘要分别标注；原始工具记录可得范围必须说明，日志脱敏但不改写失败事实。",
+    "不跨组透露实现和审查结果；Y只获得实际问题所需的澄清，不获得本台账或规划。",
+    "若发现实际排除材料泄露，保留事件、标为contaminated并停止把该运行作为干净对照，等待用户处理；不覆盖、删除或重写该次结果。"
+  ],
+  "pending_user_minimum": [],
+  "audit_limit": "当前只能审计本会话可见工具调用、文件与用户提供的记录。没有新会话全量读取审计，不能证明无污染。",
+  "continuation_gate": {
+    "X_directory": "D:\\BMAD-Team-Project\\experimentA\\X",
+    "checked_at": "2026-11-29T21:38:03+08:00",
+    "X_common_baseline_and_planning_hashes_match": true,
+    "actual_artifact_blockers": [],
+    "actual_planning_leak_observed": false,
+    "can_create_fresh_X_session": true,
+    "conditions": "按已固定先Y后X、同日及相同设置；不向X提供Y实现、收集结论或审查材料。保留可观察性局限，若后续确认实际规划泄露再暂停干净对照认定。"
+  },
+  "date_compliance": {
+    "development_dates": {
+      "X": "2026-11-29",
+      "Y": "2026-11-29"
+    },
+    "X_external_fix_snapshot": "2026-11-29T23:44:44.9454510+08:00",
+    "Y_first_formal_review": "2026-11-30",
+    "X_external_fix_verification": "2026-11-30",
+    "human_acceptance_dates": {
+      "X": "2026-11-30",
+      "Y": "2026-11-30"
+    },
+    "assessment": "X/Y首次开发交付同为11月29日；Y首次正式评审与修正、X/Y人工接受及本地整合在11月30日。完整实验流程跨日，不符合严格全流程同日条件；模型/宿主等仍按可观测证据记录。",
+    "Y_feedback_correction": "2026-11-30"
+  },
+  "integration": {
+    "started_at": "2026-11-30T17:32:46.721576+08:00",
+    "directory": "integration-20261130-173246",
+    "status": "done_joint_human_accepted",
+    "joint_human_acceptance": {
+      "recorded_at": "2026-11-30T19:19:47.858420+08:00",
+      "confirmation_date": "2026-11-30",
+      "time_zone": "Asia/Shanghai",
+      "source": "本轮用户消息原文；记录时间不是平台消息时间或浏览器操作时间",
+      "user_quote": "我已经按照你上次提供的步骤完成整合后的联合人工验收，登记、查询、结束、统计及角色隔离均未发现问题，确认接受整合后的 US-11、US-12，D 模块本次交付可以收尾。",
+      "browser_operation_start": null,
+      "browser_operation_end": null,
+      "scope": [
+        "登记",
+        "查询",
+        "结束",
+        "统计",
+        "角色隔离"
+      ],
+      "not_claimed": "未扩写为全边界、性能、并发或独立部署逐项通过",
+      "original_project_joint_human_accepted": true,
+      "stories": {
+        "US-10": "done (prior acceptance retained)",
+        "US-11": "done",
+        "US-12": "done"
+      },
+      "epic_4": "done",
+      "accepted_engineering_files": 106,
+      "source_manifest": "source-manifest.json",
+      "source_manifest_sha256": "a0059df3db664c7055285251a3726cc78b5aa077b512471ed2643e2c36cb479f",
+      "source_hashes_verified_at": "2026-11-30T19:19:47.858420+08:00",
+      "new_test_runs": 0,
+      "decision_log_modified": false
+    },
+    "verified_at": "2026-11-30T17:50:48.582625+08:00",
+    "evidence": "evidence/experiment-a/integration/verification-results.json",
+    "accepted_story_rework_events": [],
+    "review_evidence": "evidence/experiment-a/integration/review-results.json",
+    "review_recorded_at": "2026-11-30T17:58:43.939991+08:00",
+    "completed_at": "2026-11-30T19:19:47.858420+08:00"
+  },
+  "post_hoc_rule_adr_analysis": {
+    "source": "evidence/experiment-a/rule-adr-audit.json",
+    "recorded_at": "2026-11-30T19:21:48.099265+08:00",
+    "complete_totals_known": false
+  },
+  "conversation_supplement_audit": {
+    "source": "evidence/experiment-a/conversation-metrics.json",
+    "recorded_at": "2026-11-30T22:54:23.646317+08:00",
+    "changes_experiment_results": false,
+    "current_confirmation_at": "2026-12-03T11:32:34.663308+08:00",
+    "current_counts": {
+      "X": 2,
+      "Y": 2,
+      "distinct_union": 3
+    },
+    "note": "补齐M1及软件/模型；原记录时间、首次成绩及其他四项指标不变。"
+  },
+  "supplement_history": [
+    {
+      "recorded_at": "2026-12-03T11:26:51.754841+08:00",
+      "previous_pending_user_minimum": [
+        "开始X前保持与Y相同的操作者、宿主/模型、推理和权限设置；实际可见的Y/X配置标识仍待提供，看不到的保持不可观测。",
+        "Y真实会话ID或链接/原始导出如可取得则补充；缺失不以工具进程ID替代，不要求重写历史。"
+      ],
+      "previous_group_metadata": {
+        "Y": {
+          "host_application": {
+            "value": null,
+            "status": "不可观测：本次交付材料未提供可核实的新会话界面/元数据；待用户提供实际可见配置",
+            "source": "frozen/Y-first-delivery-20261129/collection-report.json"
+          },
+          "model": {
+            "value": null,
+            "status": "不可观测：本次交付材料未提供可核实的新会话界面/元数据；待用户提供实际可见配置",
+            "source": "frozen/Y-first-delivery-20261129/collection-report.json"
+          },
+          "session_id": {
+            "value": null,
+            "status": "不可观测；工具进程session编号不是开发会话ID",
+            "source": "frozen/Y-first-delivery-20261129/supplemental/tool-executions.json"
+          }
+        },
+        "X": {
+          "host_application": {
+            "value": null,
+            "status": "待用户提供界面可见名称/版本；不能从组织者身份推断",
+            "source": null
+          },
+          "model": {
+            "value": null,
+            "status": "待用户提供新会话实际可见模型标识",
+            "source": null
+          },
+          "session_id": {
+            "value": null,
+            "status": "尚未创建或未提供；不可用X/Y标签冒充真实ID",
+            "source": null
+          }
+        }
+      },
+      "previous_M1_rule": {
+        "id": "M1",
+        "name": "平均单故事会话轮数",
+        "rule": "按独立会话ID计数：开发、正式评审、修正，重开或分支会话另计。纯工具调用不算；每组一个故事。首次交付、实验冻结、最终done分别累计；用户消息交互轮次另列，不替代会话数。组织者会话单列。缺少ID或范围不完整时不生成确定总数。",
+        "raw_sources": [
+          "sessions",
+          "stage_events"
+        ],
+        "dedup_key": "group + actual_session_id"
+      }
+    }
+  ],
+  "confirmation_20261203": {
+    "recorded_at": "2026-12-03T11:26:51.754841+08:00",
+    "source": "conversation-metrics.json#supplement_20261203",
+    "resolved": [
+      "AI软件及模型声明",
+      "两组开发与评审聊天去重"
+    ],
+    "remaining_unknowns": [
+      "实验当时扩展版本",
+      "未恢复的消息与访问轨迹",
+      "规划耗时"
+    ],
+    "first_review_scores_unchanged": true
+  }
+}

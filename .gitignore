@@ -1,16 +1,13 @@
-# Local credentials, conversations awaiting redaction and personal BMAD overrides
-.env
-.env.*
-!.env.example
-evidence/private/
-*.user.toml
-
-# Local dependencies, caches and editor settings
-node_modules/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.iml
 .idea/
-.DS_Store
-Thumbs.db
+*.log
+application-local.yml
+.env
+*.tsbuildinfo
+.vscode/
+
+# Local experiment working copies and organizer workspace
+/experimentA/

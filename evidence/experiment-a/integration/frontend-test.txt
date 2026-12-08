@@ -1,0 +1,242 @@
+
+> lab-share-auth-frontend@1.0.0 test
+> node --test tests/time.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/equipment-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/reservation-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservations-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservation-manage-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/usage-ui.test.mjs tests/usage-routing.test.mjs tests/usage-query-ui.test.mjs tests/statistics-ui.test.mjs tests/usage-integration-routing.test.mjs
+
+✔ Shanghai date crosses UTC day independently of host timezone (11.1248ms)
+✔ seven inclusive booking dates cross month and year (0.9617ms)
+✔ slot labels and UTC times display in Shanghai (0.6436ms)
+✔ Shanghai slot range includes date and end time (0.3584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.8176
+(node:4100) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Vue Router warn]: No match found for location with path "/equipment"
+[Vue Router warn]: No match found for location with path "/equipment"
+(node:4100) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:4100) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:4100) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ directory exposes filters and only admins see create (9.2016ms)
+✔ create form renders bounded editable fields (1.9137ms)
+✔ six equipment API calls use exact contract paths and payloads (0.6478ms)
+✔ reservation API uses the US-07 contract path and payload (10.088ms)
+✔ purpose unicode count — 200 emojis allowed, 201 rejected (0.1882ms)
+✔ purpose unicode count — 199 bmp + 1 emoji = 200 codepoints allowed (0.0747ms)
+✔ purpose unicode count — 200 chinese allowed, 201 rejected (0.0737ms)
+✔ purpose unicode count — trims whitespace before codepoint check (0.0777ms)
+✔ purpose unicode count — 超长 purpose blocks POST before it is sent (0.5307ms)
+✔ availability renders exactly 24 Shanghai slots with accessible state text (31.8194ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2007.165
+(node:8632) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8632) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:8632) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:8632) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ exposes exactly five real reservation statuses and no sixth status (2.4134ms)
+✔ reuses the documented reservation endpoints without sending a status filter (0.9046ms)
+✔ loads the reservation list with Shanghai dates, purposes and status labels (44.6098ms)
+✔ filters by all and by each of the five statuses (605.7509ms)
+✔ shows empty states for no reservations and for an empty filter result (260.9051ms)
+✔ opens a reservation detail with full Shanghai time, purpose and status (157.0981ms)
+✔ shows cancel only for future PENDING and APPROVED reservations (76.8922ms)
+✔ hides cancel from administrators but keeps details (77.1622ms)
+✔ asks for confirmation with equipment, time and purpose before posting (263.5914ms)
+✔ cancels only after confirmation and reloads the list (246.9ms)
+✔ reloads the open detail after a successful cancellation (322.5341ms)
+✔ refetches server state after a 409 conflict (230.2392ms)
+✔ handles 403, 404 and network errors without dropping existing rows (737.0003ms)
+✔ prevents duplicate cancellation submissions (322.9794ms)
+✔ shows the rejection reason in detail only for rejected reservations (309.7072ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13096.3066
+(node:3652) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3652) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:3652) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:3652) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ exposes pending list and review endpoints with the documented methods (2.8913ms)
+✔ loads the pending list with equipment, applicant, time and purpose (86.8026ms)
+✔ shows an empty state when there are no pending reservations (71.9338ms)
+✔ asks for approval confirmation before sending the request (248.3017ms)
+✔ approves after confirmation and reloads the pending list (247.9952ms)
+✔ validates the reject reason with Unicode code point boundaries (432.7318ms)
+✔ rejects with a valid reason and reloads the pending list (341.0195ms)
+✔ refetches the pending list after a 409 conflict (248.2425ms)
+✔ handles 403, 404 and network errors without losing existing rows (744.2757ms)
+✔ prevents duplicate review submissions while a request is in flight (339.7455ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4236.2615
+(node:40856) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40856) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:40856) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:40856) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ loads all reservations by default with equipment, applicant, time and status (101.6924ms)
+✔ filters by each of the five statuses through the documented query parameter (460.4269ms)
+✔ shows approval actions only for pending reservations (76.1585ms)
+✔ shows the rejection reason only for rejected reservations (76.8135ms)
+✔ asks for approval confirmation before sending the request (262.5578ms)
+✔ approves after confirmation and reloads the list (247.6141ms)
+✔ validates the reject reason and reloads after a successful rejection (618.8701ms)
+[Vue Router warn]: No match found for location with path "/profile"
+[Vue Router warn]: No match found for location with path "/equipment"
+[Vue Router warn]: No match found for location with path "/usage"
+[Vue Router warn]: No match found for location with path "/usage-records"
+✔ refetches after 409 and reports 403, 404 and network errors (963.0923ms)
+[Vue Router warn]: No match found for location with path "/profile"
+[Vue Router warn]: No match found for location with path "/system/user"
+[Vue Router warn]: No match found for location with path "/equipment"
+[Vue Router warn]: No match found for location with path "/usage-records"
+[Vue Router warn]: No match found for location with path "/statistics"
+✔ shows the management entry only to administrators (202.1832ms)
+✔ prevents duplicate review submissions while a request is in flight (340.277ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4757.5661
+(node:17328) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17328) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:17328) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:17328) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ administrator reaches statistics by actual menu and sees all four totals (302.9669ms)
+✔ date query sends only date strings and renders equipment and descending duration ranking (246.4898ms)
+✔ invalid or partial dates do not request date statistics (339.1434ms)
+✔ inclusive 31 days accepted and 32 blocked from 2030-05-01 (322.9121ms)
+✔ inclusive 31 days accepted and 32 blocked from 2030-12-15 (325.6256ms)
+✔ inclusive 31 days accepted and 32 blocked from 2032-02-01 (341.9399ms)
+✔ empty range displays zero totals and explicit empty equipment and ranking (185.7575ms)
+✔ range failure clears previous results and retry recovers (310.9718ms)
+✔ initial failure remains an error and whole-summary retry recovers (186.1029ms)
+✔ pending request disables controls and suppresses duplicate submissions (232.8154ms)
+✔ ordinary user cannot see menu or navigate directly to statistics (78.2402ms)
+✔ anonymous direct navigation requires login (107.3303ms)
+✔ statistics API rejects invalid response envelopes (1.3585ms)
+(node:26152) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26152) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:26152) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:26152) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ ordinary user can navigate between registration and records in the combined App (435.4613ms)
+✔ administrator can navigate between records and statistics in the combined App (261.6641ms)
+✔ ordinary user direct statistics access is rejected before the statistics request (78.2758ms)
+✔ administrator direct registration access remains rejected after integration (77.2825ms)
+✔ anonymous direct access to /usage uses the production login guard (93.1307ms)
+✔ anonymous direct access to /usage-records uses the production login guard (90.6045ms)
+✔ anonymous direct access to /statistics uses the production login guard (92.7462ms)
+(node:6216) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6216) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:6216) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:6216) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ user production menu and route with role form (322.9499ms)
+✔ admin production menu and route with role form (217.2834ms)
+✔ combined filter, paging snapshot, page-size and filter reset (645.4627ms)
+✔ loading failure retry and empty results are separate (340.4466ms)
+✔ paging retains focused controls while loading and disables duplicate paging (482.1191ms)
+✔ mixed usage rows preserve status, Shanghai times, zero seconds and null placeholders in their cells (108.7248ms)
+✔ page-size change restores keyboard position without stealing moved focus (false) (217.325ms)
+✔ page-size change restores keyboard position without stealing moved focus (true) (341.005ms)
+✔ stale success cannot overwrite newer query (450.5176ms)
+✔ stale failure cannot overwrite newer query (478.4508ms)
+✔ anonymous route requires login (138.5455ms)
+✔ API rejects business errors and malformed page responses (0.6964ms)
+✔ keyboard retry restores usable focus after success (326.9165ms)
+✔ keyboard retry restores usable focus after failure (324.8358ms)
+✔ retry respects focus moved elsewhere, failure=false, then blur=false (323.9763ms)
+✔ retry respects focus moved elsewhere, failure=false, then blur=true (310.9807ms)
+✔ retry respects focus moved elsewhere, failure=true, then blur=false (341.7352ms)
+✔ retry respects focus moved elsewhere, failure=true, then blur=true (357.8564ms)
+✔ obsolete retry success cannot restore focus or replace newer results (463.0525ms)
+✔ obsolete retry failure cannot restore focus or replace newer results (467.89ms)
+✔ unmounted retry success never restores detached focus (369.8347ms)
+✔ unmounted retry failure never restores detached focus (340.6681ms)
+(node:26220) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26220) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:26220) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:26220) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+✔ ordinary user clicks production usage menu and reaches production page (295.0529ms)
+✔ ordinary user direct production route retains selected reservation (75.0475ms)
+✔ administrator has no usage menu in the actual App (78.8556ms)
+✔ production role guard redirects administrator direct access (77.3934ms)
+✔ production login guard redirects anonymous usage access (108.1043ms)
+(node:27780) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tests/vue-loader.mjs", pathToFileURL("./")); register("./tests/vue-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27780) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:27780) DeprecationWarning: mock.module(): options.defaultExport is deprecated. Use options.exports.default instead.
+(node:27780) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ past approved reservations remain accessible, pending excluded (92.411ms)
+✔ refresh restores server in-use record (74.9036ms)
+✔ completed record restores original notes and no write control (76.2442ms)
+✔ failed query never appears unstarted and retry recovers (154.3554ms)
+✔ lost start response recovers in-use from server (156.0912ms)
+✔ lost finish response recovers completed and first notes (231.6606ms)
+✔ failed write followed by failed recovery leaves unknown state (153.8642ms)
+✔ duplicate clicks submit once and disable selector (230.7102ms)
+✔ 1000 supplementary codepoints allowed, 1001 blocked (340.8709ms)
+✔ empty notes are submitted as empty string (141.0129ms)
+✔ selection is written to URL and reads status (153.8967ms)
+✔ API preserves explicit null but rejects missing data or business failure (0.4383ms)
+✔ route navigation during write cannot apply previous reservation response (340.5232ms)
+✔ lookup and start use reservation ID while finish uses usage ID (218.1716ms)
+✔ delayed router replacement immediately hides previous actionable usage (248.2624ms)
+✔ late A GET success cannot overwrite B (325.7472ms)
+✔ late A GET failure cannot overwrite B (342.6307ms)
+✔ A-B-A write recovery invalidates older GET success (493.0966ms)
+✔ A-B-A write recovery invalidates older GET failure (511.7743ms)
+✔ empty approved list and server start rules are explained (93.7263ms)
+✔ refresh restores actual start and end in Shanghai across date boundary (154.6931ms)
+✔ write failure before persistence restores unstarted state (231.9041ms)
+✔ write failure before persistence restores in-use state (325.7949ms)
+✔ reservation list failure remains separate from URL-selected usage and can retry (155.622ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9212.9204
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,302 @@
+[
+  {
+    "path": ".env.example",
+    "sha256": "edcf2dca9f48bfa7ac7f879c805304eeb9df9d781344525141f6d7f2bec1638e",
+    "workingCopySha256": "e7b907fab72a54f19b60a0a0c3fac9af465a1e5fc960b1ffe6721cba7391936e",
+    "matchesWorkingCopy": false
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "1aefc8bbc2b5d1ba3b168f5b33168e82aeffbd481aacc7f72472d00bfcbdd8ab",
+    "workingCopySha256": "1aefc8bbc2b5d1ba3b168f5b33168e82aeffbd481aacc7f72472d00bfcbdd8ab",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "compose.yaml",
+    "sha256": "6f5d911016939033f076b3fc5bffed2964e89abbb81e27a8e2daab92ed848268",
+    "workingCopySha256": "6f5d911016939033f076b3fc5bffed2964e89abbb81e27a8e2daab92ed848268",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "README.md",
+    "sha256": "53e0e4a93e26a5e9d14aba82b51fde31bac48431d115c32c3eb7446ce7a2ce87",
+    "workingCopySha256": "53e0e4a93e26a5e9d14aba82b51fde31bac48431d115c32c3eb7446ce7a2ce87",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/pom.xml",
+    "sha256": "b8647ac8690635b22fd219a9bebc978a7762b7c3a0b664ace32c230e4ef33a53",
+    "workingCopySha256": "b8647ac8690635b22fd219a9bebc978a7762b7c3a0b664ace32c230e4ef33a53",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+    "sha256": "05f0c327a211427c534d228ba219145878efc755696a56a6c09bd4a6a6eae174",
+    "workingCopySha256": "05f0c327a211427c534d228ba219145878efc755696a56a6c09bd4a6a6eae174",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+    "sha256": "a1d868222ba080ba919f3b82f6f691c33ab0d72cbd5c8795716788f4c8f7f912",
+    "workingCopySha256": "a1d868222ba080ba919f3b82f6f691c33ab0d72cbd5c8795716788f4c8f7f912",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+    "sha256": "694ff0d6b741e23dda1011e050eb40382b3afea8efe3c2d702a204d9f2b33fe5",
+    "workingCopySha256": "694ff0d6b741e23dda1011e050eb40382b3afea8efe3c2d702a204d9f2b33fe5",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+    "sha256": "d87dc17f5551f5686bbfaf92a26ced1177410faa50e7229c7ccf593ba9e05595",
+    "workingCopySha256": "d87dc17f5551f5686bbfaf92a26ced1177410faa50e7229c7ccf593ba9e05595",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+    "sha256": "56fd2f77966d8c55b50574340ce4ffbf9c0f4e5c814b72db02413b3a158857e8",
+    "workingCopySha256": "56fd2f77966d8c55b50574340ce4ffbf9c0f4e5c814b72db02413b3a158857e8",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+    "sha256": "345f47a620e029c8e4904b42092f9a46c4a10105131d118b7022c4afe9be64ff",
+    "workingCopySha256": "345f47a620e029c8e4904b42092f9a46c4a10105131d118b7022c4afe9be64ff",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+    "sha256": "c7246342062c4c320ed4da2be66a63ac5936210e0d739c4eb41154de57252adf",
+    "workingCopySha256": "c7246342062c4c320ed4da2be66a63ac5936210e0d739c4eb41154de57252adf",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+    "sha256": "0327661c0de7322acb4a5cc8e6d973103ef28ac5e35042cc805da519fe87074a",
+    "workingCopySha256": "0327661c0de7322acb4a5cc8e6d973103ef28ac5e35042cc805da519fe87074a",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+    "sha256": "a95e93c0a9adc5254262cf170cee51c7a43cc7c661941d621ff8bed288a6f5df",
+    "workingCopySha256": "a95e93c0a9adc5254262cf170cee51c7a43cc7c661941d621ff8bed288a6f5df",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/entity/User.java",
+    "sha256": "286bb95188fe52cfbec4239fee83091d17bfc0697b8d41f7e4f742dba2c24703",
+    "workingCopySha256": "286bb95188fe52cfbec4239fee83091d17bfc0697b8d41f7e4f742dba2c24703",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+    "sha256": "d69bccce426a51735789fa0855b6e4a650557bcdc734014f4b60998eb4f52955",
+    "workingCopySha256": "d69bccce426a51735789fa0855b6e4a650557bcdc734014f4b60998eb4f52955",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+    "sha256": "a50301da099c3685282a2bdf951998442c72ab96e7805d6803a5f8f65586b8ac",
+    "workingCopySha256": "a50301da099c3685282a2bdf951998442c72ab96e7805d6803a5f8f65586b8ac",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+    "sha256": "c3a2d86ed28288e0875ff8a394352889202f6a4d9b6fd16475c881672805c511",
+    "workingCopySha256": "c3a2d86ed28288e0875ff8a394352889202f6a4d9b6fd16475c881672805c511",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+    "sha256": "77ff2faf24d26c8ed8a3f5d5d1e2971ce0b68a6d4ae858e88f322c0795f1e2e7",
+    "workingCopySha256": "77ff2faf24d26c8ed8a3f5d5d1e2971ce0b68a6d4ae858e88f322c0795f1e2e7",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+    "sha256": "159bfcef1c9693f7203d47d4b3bffa9bb88f5cb14961021c403dc412620121e6",
+    "workingCopySha256": "159bfcef1c9693f7203d47d4b3bffa9bb88f5cb14961021c403dc412620121e6",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+    "sha256": "67a475c684324e827d2f0eb2e456f5c754d768ec7d3153b1aac23856da34eb35",
+    "workingCopySha256": "67a475c684324e827d2f0eb2e456f5c754d768ec7d3153b1aac23856da34eb35",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+    "sha256": "702dd698a7549b2bdf9ff7d9990a70bf9299cd63c80d78e6fcf8ccc0cc5039fd",
+    "workingCopySha256": "702dd698a7549b2bdf9ff7d9990a70bf9299cd63c80d78e6fcf8ccc0cc5039fd",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+    "sha256": "a8de768a9bbafe99e6f95451afbd0395b9eb44660180a876c176b08e2a875363",
+    "workingCopySha256": "a8de768a9bbafe99e6f95451afbd0395b9eb44660180a876c176b08e2a875363",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/resources/application.yml",
+    "sha256": "f9022461d16bae5e72f1b72d3f08d2bc68f8f5fee0591bd4e1d4a51414d1fdc8",
+    "workingCopySha256": "f9022461d16bae5e72f1b72d3f08d2bc68f8f5fee0591bd4e1d4a51414d1fdc8",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+    "sha256": "7012de1132ee187753e8cdd8afdf886ed082361280057b04c70e36c219d70ebb",
+    "workingCopySha256": "7012de1132ee187753e8cdd8afdf886ed082361280057b04c70e36c219d70ebb",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/test/java/com/lab/share/auth/AccountIntegrationTest.java",
+    "sha256": "1fdfc9df5d764fb66336386122d4996afd37a9cae1d9d9022b8c66d08b23a589",
+    "workingCopySha256": "1fdfc9df5d764fb66336386122d4996afd37a9cae1d9d9022b8c66d08b23a589",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "backend/src/test/resources/application-test.yml",
+    "sha256": "659caea0a66cce336b651603d070bee00bd341714584d9023fa64b2b3aa9d46d",
+    "workingCopySha256": "659caea0a66cce336b651603d070bee00bd341714584d9023fa64b2b3aa9d46d",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "docs/A-module-handoff.md",
+    "sha256": "5f6204decfda7ef0a70082d842dc29b181fe4d9728e7b3a71e210c046d5a48eb",
+    "workingCopySha256": "5f6204decfda7ef0a70082d842dc29b181fe4d9728e7b3a71e210c046d5a48eb",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "docs/verification.md",
+    "sha256": "939fbe15f043c36276984b9d8e2a9bee63689f450a18b92bbf1a07cdfe871b32",
+    "workingCopySha256": "939fbe15f043c36276984b9d8e2a9bee63689f450a18b92bbf1a07cdfe871b32",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "docs/contracts/openapi.json",
+    "sha256": "a2e16bd1d8392f23b5b7ced68825670673cda07c10669d93cf04e7ddbe543107",
+    "workingCopySha256": "a2e16bd1d8392f23b5b7ced68825670673cda07c10669d93cf04e7ddbe543107",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/index.html",
+    "sha256": "eef00e3b27975901fb418bde7b86808969cce6b400f391ef623bf15016948691",
+    "workingCopySha256": "eef00e3b27975901fb418bde7b86808969cce6b400f391ef623bf15016948691",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "sha256": "94791bc956cb4b55a89d5f4be210c8c6802432a91365011dd8b7f0a33b2edad2",
+    "workingCopySha256": "94791bc956cb4b55a89d5f4be210c8c6802432a91365011dd8b7f0a33b2edad2",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/package.json",
+    "sha256": "4c258887362277311ce6d8050ebc86b91e75822311db5406beb5573fd37a56f2",
+    "workingCopySha256": "4c258887362277311ce6d8050ebc86b91e75822311db5406beb5573fd37a56f2",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/tsconfig.app.json",
+    "sha256": "1e5d48a2ee92bd510b27b3c6be846da64e41e6c28861fff235766ebe08b0c7e0",
+    "workingCopySha256": "1e5d48a2ee92bd510b27b3c6be846da64e41e6c28861fff235766ebe08b0c7e0",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/tsconfig.json",
+    "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "workingCopySha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/tsconfig.node.json",
+    "sha256": "5860dcb81957c067a07af13f3eb0b81a1585c82373615e2c202e686ed04f0dea",
+    "workingCopySha256": "5860dcb81957c067a07af13f3eb0b81a1585c82373615e2c202e686ed04f0dea",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/vite.config.ts",
+    "sha256": "0960afe6a87f10e7426b2ed623d84c14872bd46866453718fb0357ad91e48817",
+    "workingCopySha256": "0960afe6a87f10e7426b2ed623d84c14872bd46866453718fb0357ad91e48817",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/App.vue",
+    "sha256": "527c2f1e3a89ec5abcce1ac91baea7680f87682b2761f937df8e96cdddbbb464",
+    "workingCopySha256": "527c2f1e3a89ec5abcce1ac91baea7680f87682b2761f937df8e96cdddbbb464",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/main.ts",
+    "sha256": "58d9be63e7cfd7353c202702a6ff532fe6c1063c4acc12872ffa311c6a2d9f1a",
+    "workingCopySha256": "58d9be63e7cfd7353c202702a6ff532fe6c1063c4acc12872ffa311c6a2d9f1a",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/style.css",
+    "sha256": "c35d60455c325ca16149bb6af8c5fe13f72954fdc9c3e3360b43a234d23150b0",
+    "workingCopySha256": "c35d60455c325ca16149bb6af8c5fe13f72954fdc9c3e3360b43a234d23150b0",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/api/account.ts",
+    "sha256": "01c804ab05217d32063ed7508c5b6e819087094008062c08b3cc512fb229cf58",
+    "workingCopySha256": "01c804ab05217d32063ed7508c5b6e819087094008062c08b3cc512fb229cf58",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/api/http.ts",
+    "sha256": "44b0f828428f59e111d84c51187fe9787c1d91f18decdde5678ced9b321f261f",
+    "workingCopySha256": "44b0f828428f59e111d84c51187fe9787c1d91f18decdde5678ced9b321f261f",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/router/index.ts",
+    "sha256": "21090c917090bc25ddcffd0a5eb8234299fe87a5f1c3f8c38c375fb4e2ae9eaf",
+    "workingCopySha256": "21090c917090bc25ddcffd0a5eb8234299fe87a5f1c3f8c38c375fb4e2ae9eaf",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/stores/auth.ts",
+    "sha256": "381373a913a41982020b9bc53e96ac45d62a28d9321bfa93af4eca651eb56bdf",
+    "workingCopySha256": "381373a913a41982020b9bc53e96ac45d62a28d9321bfa93af4eca651eb56bdf",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/views/LoginView.vue",
+    "sha256": "620eb407a11128c44e579f85d0a228d39b54395531f8866a67fd660a91d08c17",
+    "workingCopySha256": "620eb407a11128c44e579f85d0a228d39b54395531f8866a67fd660a91d08c17",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/views/ProfileView.vue",
+    "sha256": "83f310df2bc04ed1f96c1a65dbdfffd5b8bff1a7c074e47d0ceedcbfd634fd35",
+    "workingCopySha256": "83f310df2bc04ed1f96c1a65dbdfffd5b8bff1a7c074e47d0ceedcbfd634fd35",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/views/RegisterView.vue",
+    "sha256": "e1ae85bfd69396fe055dafed5e9e39a57fe00c40c3f37175de739cf2d4e336c4",
+    "workingCopySha256": "e1ae85bfd69396fe055dafed5e9e39a57fe00c40c3f37175de739cf2d4e336c4",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "frontend/src/views/UserManagementView.vue",
+    "sha256": "cea504c8d21709dd01cabc69792a29d60b9a108fa701c32c9eb7aafe7621900f",
+    "workingCopySha256": "cea504c8d21709dd01cabc69792a29d60b9a108fa701c32c9eb7aafe7621900f",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "scripts/smoke.mjs",
+    "sha256": "7965b05266cda56a5bf58896ec82b1562755c675a7bf4b48efef2cf42b7a7f8b",
+    "workingCopySha256": "7965b05266cda56a5bf58896ec82b1562755c675a7bf4b48efef2cf42b7a7f8b",
+    "matchesWorkingCopy": true
+  },
+  {
+    "path": "scripts/start-backend.ps1",
+    "sha256": "cda7ce816c2733ff3a39b130da7e31ccbfe7e4223d8d73d0b21de14a11422bac",
+    "workingCopySha256": "cda7ce816c2733ff3a39b130da7e31ccbfe7e4223d8d73d0b21de14a11422bac",
+    "matchesWorkingCopy": true
+  }
+]

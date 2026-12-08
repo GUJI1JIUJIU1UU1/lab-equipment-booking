@@ -1,0 +1,223 @@
+{
+    "before":  {
+                   "code":  200,
+                   "msg":  "æ¥è¯¢æ´ä½ä½¿ç¨ç»è®¡æå",
+                   "data":  {
+                                "reservationCount":  9,
+                                "approvedCount":  9,
+                                "completedUsageCount":  1,
+                                "totalUsageSeconds":  1
+                            }
+               },
+    "permissions":  {
+                        "adminStart":  403,
+                        "userStatistics":  403,
+                        "otherReservation":  404,
+                        "anonymousStatistics":  401,
+                        "anonymousRecords":  401,
+                        "userUserFilter":  403
+                    },
+    "note":  "自动操作只针对AUTO_CHAIN_ONLY预约；所有人工预约保留未开始，未修改时钟。",
+    "humanUsageCount":  0,
+    "start":  {
+                  "code":  200,
+                  "msg":  "æä½æå",
+                  "data":  {
+                               "usageId":  3,
+                               "reservationId":  9,
+                               "actualStart":  "2026-11-30T09:47:24.344202Z",
+                               "actualEnd":  null,
+                               "durationSeconds":  null,
+                               "status":  "IN_USE",
+                               "notes":  ""
+                           }
+              },
+    "inUseQuery":  {
+                       "code":  200,
+                       "msg":  "æä½æå",
+                       "rows":  [
+                                    {
+                                        "usageId":  3,
+                                        "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯å¤æ ¸è®¾å¤",
+                                        "applicantName":  "joint_user_a",
+                                        "actualStart":  "2026-11-30T09:47:24.344202Z",
+                                        "actualEnd":  null,
+                                        "durationSeconds":  null,
+                                        "status":  "IN_USE"
+                                    }
+                                ],
+                       "total":  1
+                   },
+    "databaseRow":  "3\tCOMPLETED\t2026-11-30 09:47:24.344202\t2026-11-30 09:47:25.597590\t1\tAPPROVED",
+    "ownBasic":  {
+                     "code":  200,
+                     "msg":  "æä½æå",
+                     "data":  [
+                                  {
+                                      "usageId":  3,
+                                      "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯å¤æ ¸è®¾å¤",
+                                      "applicantName":  "joint_user_a",
+                                      "actualStart":  "2026-11-30T09:47:24.344202Z",
+                                      "actualEnd":  "2026-11-30T09:47:25.597590Z",
+                                      "durationSeconds":  1,
+                                      "status":  "COMPLETED"
+                                  },
+                                  {
+                                      "usageId":  2,
+                                      "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯è®¾å¤",
+                                      "applicantName":  "joint_user_a",
+                                      "actualStart":  "2026-11-30T09:43:11.984496Z",
+                                      "actualEnd":  "2026-11-30T09:43:13.269683Z",
+                                      "durationSeconds":  1,
+                                      "status":  "COMPLETED"
+                                  }
+                              ]
+                 },
+    "autoReservationId":  9,
+    "finish":  {
+                   "code":  200,
+                   "msg":  "æä½æå",
+                   "data":  {
+                                "usageId":  3,
+                                "reservationId":  9,
+                                "actualStart":  "2026-11-30T09:47:24.344202Z",
+                                "actualEnd":  "2026-11-30T09:47:25.597590Z",
+                                "durationSeconds":  1,
+                                "status":  "COMPLETED",
+                                "notes":  "ç»ç»è\u0085æ´åé¾è·¯èªå¨éªè¯"
+                            }
+               },
+    "after":  {
+                  "code":  200,
+                  "msg":  "æ¥è¯¢æ´ä½ä½¿ç¨ç»è®¡æå",
+                  "data":  {
+                               "reservationCount":  9,
+                               "approvedCount":  9,
+                               "completedUsageCount":  2,
+                               "totalUsageSeconds":  2
+                           }
+              },
+    "completedQuery":  {
+                           "code":  200,
+                           "msg":  "æä½æå",
+                           "rows":  [
+                                        {
+                                            "usageId":  3,
+                                            "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯å¤æ ¸è®¾å¤",
+                                            "applicantName":  "joint_user_a",
+                                            "actualStart":  "2026-11-30T09:47:24.344202Z",
+                                            "actualEnd":  "2026-11-30T09:47:25.597590Z",
+                                            "durationSeconds":  1,
+                                            "status":  "COMPLETED"
+                                        }
+                                    ],
+                           "total":  1
+                       },
+    "during":  {
+                   "code":  200,
+                   "msg":  "æ¥è¯¢æ´ä½ä½¿ç¨ç»è®¡æå",
+                   "data":  {
+                                "reservationCount":  9,
+                                "approvedCount":  9,
+                                "completedUsageCount":  1,
+                                "totalUsageSeconds":  1
+                            }
+               },
+    "otherBasic":  {
+                       "code":  200,
+                       "msg":  "æä½æå",
+                       "data":  [
+                                    {
+                                        "usageId":  1,
+                                        "equipmentName":  "èåéªæ¶-å¦ä¸ç¨æ·è®¾å¤",
+                                        "applicantName":  "joint_user_b",
+                                        "actualStart":  "2026-11-29T02:00:00Z",
+                                        "actualEnd":  null,
+                                        "durationSeconds":  null,
+                                        "status":  "IN_USE"
+                                    }
+                                ]
+                   },
+    "repeat":  {
+                   "code":  200,
+                   "msg":  "æä½æå",
+                   "data":  {
+                                "usageId":  3,
+                                "reservationId":  9,
+                                "actualStart":  "2026-11-30T09:47:24.344202Z",
+                                "actualEnd":  "2026-11-30T09:47:25.597590Z",
+                                "durationSeconds":  1,
+                                "status":  "COMPLETED",
+                                "notes":  "ç»ç»è\u0085æ´åé¾è·¯èªå¨éªè¯"
+                            }
+               },
+    "actualHumanAcceptance":  false,
+    "verifiedAt":  "2026-11-30T17:47:25.8732888+08:00",
+    "dateRange":  {
+                      "code":  200,
+                      "msg":  "æ¥è¯¢æ¥æä½¿ç¨ç»è®¡æå",
+                      "data":  {
+                                   "dateFrom":  "2026-11-30",
+                                   "dateTo":  "2026-11-30",
+                                   "timeZone":  "Asia/Shanghai",
+                                   "totals":  {
+                                                  "reservationCount":  7,
+                                                  "approvedCount":  7,
+                                                  "completedUsageCount":  2,
+                                                  "totalUsageSeconds":  2
+                                              },
+                                   "equipment":  [
+                                                     {
+                                                         "equipmentId":  3,
+                                                         "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯è®¾å¤",
+                                                         "reservationCount":  1,
+                                                         "approvedCount":  1,
+                                                         "completedUsageCount":  1,
+                                                         "totalUsageSeconds":  1
+                                                     },
+                                                     {
+                                                         "equipmentId":  4,
+                                                         "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯å¤æ ¸è®¾å¤",
+                                                         "reservationCount":  1,
+                                                         "approvedCount":  1,
+                                                         "completedUsageCount":  1,
+                                                         "totalUsageSeconds":  1
+                                                     },
+                                                     {
+                                                         "equipmentId":  1,
+                                                         "equipmentName":  "èåéªæ¶-äººå·¥è®¾å¤",
+                                                         "reservationCount":  5,
+                                                         "approvedCount":  5,
+                                                         "completedUsageCount":  0,
+                                                         "totalUsageSeconds":  0
+                                                     }
+                                                 ],
+                                   "ranking":  [
+                                                   {
+                                                       "equipmentId":  3,
+                                                       "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯è®¾å¤",
+                                                       "reservationCount":  1,
+                                                       "approvedCount":  1,
+                                                       "completedUsageCount":  1,
+                                                       "totalUsageSeconds":  1
+                                                   },
+                                                   {
+                                                       "equipmentId":  4,
+                                                       "equipmentName":  "èåéªæ¶-èªå¨é¾è·¯å¤æ ¸è®¾å¤",
+                                                       "reservationCount":  1,
+                                                       "approvedCount":  1,
+                                                       "completedUsageCount":  1,
+                                                       "totalUsageSeconds":  1
+                                                   },
+                                                   {
+                                                       "equipmentId":  1,
+                                                       "equipmentName":  "èåéªæ¶-äººå·¥è®¾å¤",
+                                                       "reservationCount":  5,
+                                                       "approvedCount":  5,
+                                                       "completedUsageCount":  0,
+                                                       "totalUsageSeconds":  0
+                                                   }
+                                               ]
+                               }
+                  }
+}

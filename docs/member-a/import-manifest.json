@@ -1,0 +1,1762 @@
+{
+  "sourceRef": "origin/feat/member-a-accounts",
+  "sourceCommit": "06480809676d1d89873171dd15455672fb5148fe",
+  "baseDBranchCommit": "bb4e7434c8886fadd7879d69a0c81fc7f598cf32",
+  "mode": "selective document integration; no git merge/commit/push; no production or test code imported",
+  "imported": [
+    {
+      "sourcePath": "00-提交说明.md",
+      "destinationPath": "docs/member-a/source/00-提交说明.md",
+      "sourceSha256": "ab80c3868644a49ae6b930ee6582c4c1bee629d0bbdcfc415be435f7d064ec7a",
+      "destinationSha256": "3233115c2528f62d6ed5cb9aead967465a59e6dfdcaaba6be1adb2301afdbc72",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "_bmad-output/planning-artifacts/PRD.md",
+      "destinationPath": "docs/member-a/source/_bmad-output/planning-artifacts/PRD.md",
+      "sourceSha256": "6df499109d7c02e1a512620cf7319054a58032cf63701e4fe8bcc826d78d0c69",
+      "destinationSha256": "da91f973c4a404a8bf00e9d6dd4e8e338459092802dbc1be1d43ac29be2f0487",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "_bmad-output/planning-artifacts/architecture.md",
+      "destinationPath": "docs/member-a/source/_bmad-output/planning-artifacts/architecture.md",
+      "sourceSha256": "ef807059dcf984f35142881294a4e749e51d6f381acb7a90711180b268d76e0f",
+      "destinationSha256": "4c30a3c100b49f2006b00907e4ee0db30c13dd8f390f02dd622aeea4beee0a71",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "_bmad-output/planning-artifacts/epics.md",
+      "destinationPath": "docs/member-a/source/_bmad-output/planning-artifacts/epics.md",
+      "sourceSha256": "362bc2211531af04f9e8f7ef53f8bfce217734f4d77d1992e08d7db08411c185",
+      "destinationSha256": "14ecb8a1bdd2cfc6513979da97fba7c62f8bc7e8a8c6745b558d6724d6c17d60",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "_bmad-output/planning-artifacts/stories/README.md",
+      "destinationPath": "docs/member-a/source/_bmad-output/planning-artifacts/stories/README.md",
+      "sourceSha256": "5d857f960a320a6a5d03c3503a07ab31e44e2691a576bb1b6a8b940f63cbedf3",
+      "destinationSha256": "27447cc811cc036ddf91bf5b8596ad52192410bb6ec8b97e466f6a26ce58948d",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "_bmad-output/project-context.md",
+      "destinationPath": "docs/member-a/source/_bmad-output/project-context.md",
+      "sourceSha256": "ace4d99546e8b4c273e62225fa6dd3119b03fd4f5ef7e754b996fd124361fd8c",
+      "destinationSha256": "abac01d145ef85009a1fb582856758dc13fe056085435fe4410a865f365d8ee7",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "decision-log.md",
+      "destinationPath": "docs/member-a/source/decision-log.md",
+      "sourceSha256": "af693348e798bd253b658dbf1dbf7f6c63e7cfff1556019faa3a30ea5b723925",
+      "destinationSha256": "6726a1e979bdad23d4b61d5aaa8891b3989219ab256f8691acb54fc3c4d472fc",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/A-delivery-checklist.md",
+      "destinationPath": "docs/member-a/source/docs/A-delivery-checklist.md",
+      "sourceSha256": "6218622ccbece373e3de8ca6d70783328396961149871495c6605dd448fba2d7",
+      "destinationSha256": "68865b07d5c1269d542dc22bf8c6f26cca3e862bb4e60b3ff4f6342510823c31",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/architecture-decisions.md",
+      "destinationPath": "docs/member-a/source/docs/architecture-decisions.md",
+      "sourceSha256": "8ce9e56088554cd1def997a4b59ab706ff0f8383013a9b3aa7244b42c33fbe3d",
+      "destinationSha256": "9bfc0b5ee14b9b433609ec816c348a45aec23c08dfd54df0704006426f8ffcc3",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/demo-and-collaboration.md",
+      "destinationPath": "docs/member-a/source/docs/demo-and-collaboration.md",
+      "sourceSha256": "13501f50bd02428ac5d9d2e4cffaed6796fc0499a251ff718b62489911e66627",
+      "destinationSha256": "f5700857a91f9f19568839b444ff4805c04fbcc63e8305968d7b3de0c29c3f90",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/evidence/README.md",
+      "destinationPath": "docs/member-a/source/docs/evidence/README.md",
+      "sourceSha256": "55c142bbdbe5f6a2c171497fcb1ab1974ac37c766830b4169d7a26e19fcabce7",
+      "destinationSha256": "cfaeee06b9a44e3c02a1c924e154b9b7c2c7a3aba8f27276f10e8229fba50e9e",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/evidence/backend-test.log",
+      "destinationPath": "docs/member-a/source/docs/evidence/backend-test.log.txt",
+      "sourceSha256": "6b81210f3e13e5bab1429dde67bd4905b677c2a60169dced4cb52aa3683413b9",
+      "destinationSha256": "6b81210f3e13e5bab1429dde67bd4905b677c2a60169dced4cb52aa3683413b9",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/document-checks.md",
+      "destinationPath": "docs/member-a/source/docs/evidence/document-checks.md",
+      "sourceSha256": "b4182127270a64e5a91d8234f829ce8e613159aa925061827bbeca8f3ad943ca",
+      "destinationSha256": "c993bf7d3739154d21875627ddf92dec2b9b15cb39683d59a1027e5f316055e0",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/evidence/frontend-build.log",
+      "destinationPath": "docs/member-a/source/docs/evidence/frontend-build.log.txt",
+      "sourceSha256": "4b79a58e0668de3dd44dd0602bb6703005aba44a0b1a8293f1f785fd002b2ab8",
+      "destinationSha256": "4b79a58e0668de3dd44dd0602bb6703005aba44a0b1a8293f1f785fd002b2ab8",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/http-smoke.log",
+      "destinationPath": "docs/member-a/source/docs/evidence/http-smoke.log.txt",
+      "sourceSha256": "3f97ec86646183ef41066fdae9556a66bd37d17508fd70dc4fe08ea532048bb4",
+      "destinationSha256": "3f97ec86646183ef41066fdae9556a66bd37d17508fd70dc4fe08ea532048bb4",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/junit-cases.json",
+      "destinationPath": "docs/member-a/source/docs/evidence/junit-cases.json",
+      "sourceSha256": "e96ce5f6fa424d6c334d3e6a9350651682a2c501e4a62d19fecd548b96857195",
+      "destinationSha256": "e96ce5f6fa424d6c334d3e6a9350651682a2c501e4a62d19fecd548b96857195",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/origins.json",
+      "destinationPath": "docs/member-a/source/docs/evidence/origins.json",
+      "sourceSha256": "062622bdaa156cd235bf24c3111dd42462ae96583c27f9e7ffccea6f8f77ea2a",
+      "destinationSha256": "062622bdaa156cd235bf24c3111dd42462ae96583c27f9e7ffccea6f8f77ea2a",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/session-record.md",
+      "destinationPath": "docs/member-a/source/docs/evidence/session-record.md",
+      "sourceSha256": "20127407290f198669de182d8213a89fd1f571c37da557e08015ca1a1a105c97",
+      "destinationSha256": "78945d1c4dfd0cf187364cdb81841b37a1a4098bb011c2fd8362c0ead0be302e",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/evidence/source-snapshot-2026-11-24.json",
+      "destinationPath": "docs/member-a/source/docs/evidence/source-snapshot-2026-11-24.json",
+      "sourceSha256": "c9986a45c3ae993edbc74f7d5dddc88fab099ba43e440fe6ce35d14ba39fdd2f",
+      "destinationSha256": "c9986a45c3ae993edbc74f7d5dddc88fab099ba43e440fe6ce35d14ba39fdd2f",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/evidence/surefire-summary.txt",
+      "destinationPath": "docs/member-a/source/docs/evidence/surefire-summary.txt",
+      "sourceSha256": "34aaf7a9adf21834354aada60520a8b8f5f31c5a2e20c623cb1284e0f4d6817c",
+      "destinationSha256": "34aaf7a9adf21834354aada60520a8b8f5f31c5a2e20c623cb1284e0f4d6817c",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "docs/experiment-a/protocol.md",
+      "destinationPath": "docs/member-a/source/docs/experiment-a/protocol.md",
+      "sourceSha256": "389b2052833fc5995a9972cefc100d4c4fe36e4fda022fd5450937bccea12969",
+      "destinationSha256": "07dbeb23908af5aaf52f83c244411b5d10baaa99fc162ce1c5c86f5c47abc6dc",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/experiment-a/startup-record.md",
+      "destinationPath": "docs/member-a/source/docs/experiment-a/startup-record.md",
+      "sourceSha256": "34024d3347623f54f5d5a491628835c55e8e3c1578f5aca4041a5f73a2003aa3",
+      "destinationSha256": "3005497b6069a1501e3ba341204c3c09249acf79ea85e3c63bac71a0fc8ab3db",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/review-and-handoff.md",
+      "destinationPath": "docs/member-a/source/docs/review-and-handoff.md",
+      "sourceSha256": "4fd68c2829ff22c07252c68944e1fe1d0f8f3cb7bb92d9a084e010d98707dd03",
+      "destinationSha256": "e9e27a8b6998c7326a70daa34476f17762b76eb6b9d10649eacec3b930e02048",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/stories-and-acceptance.md",
+      "destinationPath": "docs/member-a/source/docs/stories-and-acceptance.md",
+      "sourceSha256": "24d94a84be9f0445f3afe71388e373cd10a800631fb0267490578427998d0a56",
+      "destinationSha256": "a737da80d0962e9f029ecf1593f102526a76fb01a0ed00f7b155c6abf7bf700a",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "docs/traceability.md",
+      "destinationPath": "docs/member-a/source/docs/traceability.md",
+      "sourceSha256": "67fd8966dd0f8c9e7ee6eb7e947d79432a48d3ffb25c8d1bd05eb312020399a2",
+      "destinationSha256": "01940e59994a82e8c792cde4368afccc42ec7d238e2c1410f75545fc2e979f3a",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X-baseline.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X-baseline.json",
+      "sourceSha256": "1df6b66ebba5423c782fcb961441fda161b1ce3c177608865619cddf1e25034c",
+      "destinationSha256": "1df6b66ebba5423c782fcb961441fda161b1ce3c177608865619cddf1e25034c",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X-candidate.diff",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X-candidate.diff",
+      "sourceSha256": "48bca07746ed25153f412e8c282af8dbafe2212ef2abc4f3149a36934ccb9fd9",
+      "destinationSha256": "48bca07746ed25153f412e8c282af8dbafe2212ef2abc4f3149a36934ccb9fd9",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X-candidate.sha256.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X-candidate.sha256.json",
+      "sourceSha256": "8cea677254e5b0bb4f84c6c7f64ef634e209e56a06db90c41a00b929c9f73eac",
+      "destinationSha256": "8cea677254e5b0bb4f84c6c7f64ef634e209e56a06db90c41a00b929c9f73eac",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-stall-thread-dump-elevated.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-stall-thread-dump-elevated.log.txt",
+      "sourceSha256": "82052531962bd255db7395fffec45d07c17ff9ba0177955205349b4d02c05b9b",
+      "destinationSha256": "82052531962bd255db7395fffec45d07c17ff9ba0177955205349b4d02c05b9b",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-stall-thread-dump.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-stall-thread-dump.log.txt",
+      "sourceSha256": "27d1b21a8345077bb63a88ace102956a0ac71e53434ed85711b524e063b5e19e",
+      "destinationSha256": "27d1b21a8345077bb63a88ace102956a0ac71e53434ed85711b524e063b5e19e",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-test-agent-stall.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-test-agent-stall.log.txt",
+      "sourceSha256": "34edfd4dc1fee194c381c994b2758a24dc7e3a2f4925d1cc2335d64c84e6d6de",
+      "destinationSha256": "34edfd4dc1fee194c381c994b2758a24dc7e3a2f4925d1cc2335d64c84e6d6de",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-test-encoding-failure.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-test-encoding-failure.log.txt",
+      "sourceSha256": "fc3db2d8d4016db8778f8d8817103a5ba31a83a81314b106ca13b235168d46c7",
+      "destinationSha256": "fc3db2d8d4016db8778f8d8817103a5ba31a83a81314b106ca13b235168d46c7",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-test-initial.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-test-initial.log.txt",
+      "sourceSha256": "172f075e53083b0dadc5d1a1c102061f249edb1da7756e87bc239d20d681ada9",
+      "destinationSha256": "172f075e53083b0dadc5d1a1c102061f249edb1da7756e87bc239d20d681ada9",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-test-sandbox-stall.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-test-sandbox-stall.log.txt",
+      "sourceSha256": "203340c7a4f02d8a03477bcf5dc202e1d48d41fc1fa11178d146320e94529bb9",
+      "destinationSha256": "203340c7a4f02d8a03477bcf5dc202e1d48d41fc1fa11178d146320e94529bb9",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/backend-test.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/backend-test.log.txt",
+      "sourceSha256": "b9cd3e176593be704af8beacec14c762c6d4f3862079cc0f0e54b6125beb4f5c",
+      "destinationSha256": "b9cd3e176593be704af8beacec14c762c6d4f3862079cc0f0e54b6125beb4f5c",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/component-state.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/component-state.log.txt",
+      "sourceSha256": "3286731909fce9f87db0032ace5459bd106ef82cb2836efbbe7cf2b8954ca729",
+      "destinationSha256": "3286731909fce9f87db0032ace5459bd106ef82cb2836efbbe7cf2b8954ca729",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/frontend-build.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/frontend-build.log.txt",
+      "sourceSha256": "1f704a8342229ad8aad67fb3f44d9022e94f7b7af8055f3e5d180c3a39bbe9df",
+      "destinationSha256": "1f704a8342229ad8aad67fb3f44d9022e94f7b7af8055f3e5d180c3a39bbe9df",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/frontend-npm-ci-online.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/frontend-npm-ci-online.log.txt",
+      "sourceSha256": "83929df9807caf0161c128acf5a2725c196b8dda33144b7792066408f6ac1f18",
+      "destinationSha256": "83929df9807caf0161c128acf5a2725c196b8dda33144b7792066408f6ac1f18",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/frontend-npm-ci.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/frontend-npm-ci.log.txt",
+      "sourceSha256": "d3a3e13d92550ef3085d22daec997ad50513ace8e8bfce89e7712c922e1d0717",
+      "destinationSha256": "d3a3e13d92550ef3085d22daec997ad50513ace8e8bfce89e7712c922e1d0717",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/X/evidence/verification.txt",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/X/evidence/verification.txt",
+      "sourceSha256": "37bba60049ac8e0900f4600da7d91d0b10b8efc147477120cdfdb8a988f22c10",
+      "destinationSha256": "37bba60049ac8e0900f4600da7d91d0b10b8efc147477120cdfdb8a988f22c10",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y-baseline.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y-baseline.json",
+      "sourceSha256": "1df6b66ebba5423c782fcb961441fda161b1ce3c177608865619cddf1e25034c",
+      "destinationSha256": "1df6b66ebba5423c782fcb961441fda161b1ce3c177608865619cddf1e25034c",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y-candidate.diff",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y-candidate.diff",
+      "sourceSha256": "53d9bae75d6d3d4eadea34a9414a7e2bd394dd1532e7e1081e58737ac85243ab",
+      "destinationSha256": "53d9bae75d6d3d4eadea34a9414a7e2bd394dd1532e7e1081e58737ac85243ab",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y-candidate.sha256.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y-candidate.sha256.json",
+      "sourceSha256": "99a5f7c6f8e0e3f8240be5c83ae2e5c40e998fadd5e1412195c85efa418371bd",
+      "destinationSha256": "99a5f7c6f8e0e3f8240be5c83ae2e5c40e998fadd5e1412195c85efa418371bd",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/backend-baseline.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/backend-baseline.log.txt",
+      "sourceSha256": "996b02f4353bbcf308a2a36795f6a76e6943ddc48b8bdbcfc0842108bb0fd67b",
+      "destinationSha256": "996b02f4353bbcf308a2a36795f6a76e6943ddc48b8bdbcfc0842108bb0fd67b",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/backend-test-report.txt",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/backend-test-report.txt",
+      "sourceSha256": "5ef0f2d0f72338f8dee06285c25cf608b79c15f297f49f709b9b39927a28a428",
+      "destinationSha256": "5ef0f2d0f72338f8dee06285c25cf608b79c15f297f49f709b9b39927a28a428",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/backend-tests-first-run.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/backend-tests-first-run.log.txt",
+      "sourceSha256": "0d6185b257445d4ba75ec88dd79e7671bead9fe99347f172557c9414e4569687",
+      "destinationSha256": "0d6185b257445d4ba75ec88dd79e7671bead9fe99347f172557c9414e4569687",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/backend-tests-no-fork.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/backend-tests-no-fork.log.txt",
+      "sourceSha256": "94c11c6cf4a66be209029e09146495b1f6087e86e13bca90465fac0e9f23defe",
+      "destinationSha256": "94c11c6cf4a66be209029e09146495b1f6087e86e13bca90465fac0e9f23defe",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/backend-tests.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/backend-tests.log.txt",
+      "sourceSha256": "6bd29fe44fca1570458dfcecc438575cd274e782317f662ca9a095fb09db9ebe",
+      "destinationSha256": "6bd29fe44fca1570458dfcecc438575cd274e782317f662ca9a095fb09db9ebe",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/component-state.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/component-state.log.txt",
+      "sourceSha256": "b7c1b7fec1bad4a4e192ddcb493abf84327a283607f7ee67811f9e1835079354",
+      "destinationSha256": "b7c1b7fec1bad4a4e192ddcb493abf84327a283607f7ee67811f9e1835079354",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/frontend-build.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/frontend-build.log.txt",
+      "sourceSha256": "6a50441417d3f1c24208c2b2c27f040ed6d6ead9c16e6d562e1a8e87e7bfe552",
+      "destinationSha256": "6a50441417d3f1c24208c2b2c27f040ed6d6ead9c16e6d562e1a8e87e7bfe552",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/Y/evidence/verification.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/Y/evidence/verification.log.txt",
+      "sourceSha256": "b565fc386b92de4e13b003fe27013ed7798df890ae21097119d1dd74a9494266",
+      "destinationSha256": "b565fc386b92de4e13b003fe27013ed7798df890ae21097119d1dd74a9494266",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/preregistration.md",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/preregistration.md",
+      "sourceSha256": "662c95303ee3fd524a51787d72c8375a8f253064f634673d5983d46c6b8377e5",
+      "destinationSha256": "6f342d5a0e7c58bd1a7a80f7595606a79377df2c923bf089953ad7126b2d7489",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/review-standard.md",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/review-standard.md",
+      "sourceSha256": "bf33d94de4e1bd77474f2bc697c3a37470fb726f4205d7cd255bac56098da5ea",
+      "destinationSha256": "9409d4b40be67bb9fd8e44cc44b758b00b7ebea77178b1c330d953e8b674ecdc",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/review-triage.md",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/review-triage.md",
+      "sourceSha256": "5e384912937514331140803b3dd137c9f46dc9d184f0bb5e96f1527d783cc0dd",
+      "destinationSha256": "d2d5d9ea5638a50ca948d1010fcf8d1491d66442ec62e79cf125845d694bf347",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/session-records/README.md",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/session-records/README.md",
+      "sourceSha256": "81296206da44f123566a66837861a1b659d786d5b80c7b12ec8495ce8216036a",
+      "destinationSha256": "b514ccd722edad107cb3a764ce83a71e9e7db8650e183518991eb8bfbd2b7480",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/session-records/X-initial-candidate.sha256.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/session-records/X-initial-candidate.sha256.json",
+      "sourceSha256": "8cea677254e5b0bb4f84c6c7f64ef634e209e56a06db90c41a00b929c9f73eac",
+      "destinationSha256": "8cea677254e5b0bb4f84c6c7f64ef634e209e56a06db90c41a00b929c9f73eac",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/session-records/X-spec-before-review.md",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/session-records/X-spec-before-review.md",
+      "sourceSha256": "67706693566fe2b938b8abe65e72aa7d9f873ce09122f06320b5b34db06169ad",
+      "destinationSha256": "da23e00aef628fa01dc1be47680f277440fa0bdf6e802df0763ed31d3622345a",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/artifacts/session-records/Y-initial-candidate.sha256.json",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/session-records/Y-initial-candidate.sha256.json",
+      "sourceSha256": "99a5f7c6f8e0e3f8240be5c83ae2e5c40e998fadd5e1412195c85efa418371bd",
+      "destinationSha256": "99a5f7c6f8e0e3f8240be5c83ae2e5c40e998fadd5e1412195c85efa418371bd",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/X/contract-test.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/X/contract-test.log.txt",
+      "sourceSha256": "0aa191a2a305b8b8e0d5c1d004b7ead4a07a0414c3471e7bc1dab08ba498cabe",
+      "destinationSha256": "0aa191a2a305b8b8e0d5c1d004b7ead4a07a0414c3471e7bc1dab08ba498cabe",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/X/final-test.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/X/final-test.log.txt",
+      "sourceSha256": "3c6250f7f2b5504b3c61b43ce64f360b171751d8fd1da7683950cbc8869ba444",
+      "destinationSha256": "3c6250f7f2b5504b3c61b43ce64f360b171751d8fd1da7683950cbc8869ba444",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/X/type-probe.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/X/type-probe.log.txt",
+      "sourceSha256": "99c28c497ad9c16c932c5f6c03833f2ca7abcd5c691b7ae06513888e94eb1293",
+      "destinationSha256": "99c28c497ad9c16c932c5f6c03833f2ca7abcd5c691b7ae06513888e94eb1293",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/Y/contract-test.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/Y/contract-test.log.txt",
+      "sourceSha256": "20939292080ae007c47ac9825b79b87315602260664b67db16e8e4b0782ec0ab",
+      "destinationSha256": "20939292080ae007c47ac9825b79b87315602260664b67db16e8e4b0782ec0ab",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/Y/final-test.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/Y/final-test.log.txt",
+      "sourceSha256": "40a80690a8ea7d82bf561157a863cd4704b17c9b16be0a2a4c17a21f201a540a",
+      "destinationSha256": "40a80690a8ea7d82bf561157a863cd4704b17c9b16be0a2a4c17a21f201a540a",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/artifacts/validation/Y/type-probe.log",
+      "destinationPath": "docs/member-a/source/experiments/artifacts/validation/Y/type-probe.log.txt",
+      "sourceSha256": "d36b371ff9f877ea609d37f96f292e4b4e45c15d9de211fee529fe5a0c9b67ac",
+      "destinationSha256": "d36b371ff9f877ea609d37f96f292e4b4e45c15d9de211fee529fe5a0c9b67ac",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/redactions.json",
+      "destinationPath": "docs/member-a/source/experiments/redactions.json",
+      "sourceSha256": "49a83dc0103d022d57ed5dd2cd39244bb297976c308ed9e2092bbc868d2e3ec6",
+      "destinationSha256": "49a83dc0103d022d57ed5dd2cd39244bb297976c308ed9e2092bbc868d2e3ec6",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/results.json",
+      "destinationPath": "docs/member-a/source/experiments/results.json",
+      "sourceSha256": "c05a60f0b1c540475209a1e23bc1c971fd05d6a07d66dae48446823c14e50b08",
+      "destinationSha256": "c05a60f0b1c540475209a1e23bc1c971fd05d6a07d66dae48446823c14e50b08",
+      "treatment": "byte-for-byte; .log renamed .log.txt where applicable"
+    },
+    {
+      "sourcePath": "experiments/复现说明.md",
+      "destinationPath": "docs/member-a/source/experiments/复现说明.md",
+      "sourceSha256": "9e62706c36770eeb1af90d08a6053bddbd79d5d0b404ba22b4a96c0bb6cbf627",
+      "destinationSha256": "3a03a4d52eab1973d74ad4fe6792224f0a337d1a47cd9c7a45254d52d3276733",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "experiments/实验A-结果报告.md",
+      "destinationPath": "docs/member-a/source/experiments/实验A-结果报告.md",
+      "sourceSha256": "54a1f25041da9ef09b10bc5ce27c22c69abf4d5972544d13b942bcd98e6be86f",
+      "destinationSha256": "11b44006690ba7d235a417380a3b61bd4a5c60c2d26c656077958483eff39ae2",
+      "treatment": "historical-scope note and link relocation"
+    },
+    {
+      "sourcePath": "retrospective.md",
+      "destinationPath": "docs/member-a/source/retrospective.md",
+      "sourceSha256": "79548eee5505997d2b8cae8a12bbe935df73943385fb333938458f66da1b8af3",
+      "destinationSha256": "b90614613958ec60c2644e9464eabebbd6ab5be7d9783feb5bf16c071f7c9881",
+      "treatment": "historical-scope note and link relocation"
+    }
+  ],
+  "notImported": [
+    {
+      "path": "README.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/README.md"
+    },
+    {
+      "path": "experiments/artifacts/X/.gitignore",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/.gitignore"
+    },
+    {
+      "path": "experiments/artifacts/X/DEV-ENV.txt",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/DEV-ENV.txt"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/implementation-artifacts/epic-1-context.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/implementation-artifacts/epic-1-context.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/implementation-artifacts/spec-1-2-profile.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/implementation-artifacts/spec-1-2-profile.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/planning-artifacts/PRD.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/planning-artifacts/PRD.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/planning-artifacts/architecture.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/planning-artifacts/architecture.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/planning-artifacts/epics.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/planning-artifacts/epics.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/planning-artifacts/stories/README.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/planning-artifacts/stories/README.md"
+    },
+    {
+      "path": "experiments/artifacts/X/_bmad-output/project-context.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/_bmad-output/project-context.md"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/X/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/A-delivery-checklist.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/A-delivery-checklist.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/architecture-decisions.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/architecture-decisions.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/contracts/01-四模块范围与共同开发约定.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/contracts/01-%E5%9B%9B%E6%A8%A1%E5%9D%97%E8%8C%83%E5%9B%B4%E4%B8%8E%E5%85%B1%E5%90%8C%E5%BC%80%E5%8F%91%E7%BA%A6%E5%AE%9A.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/contracts/02-接口与数据字典.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/contracts/02-%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AD%97%E5%85%B8.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/contracts/03-联调清单与BMAD交接提示词.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/contracts/03-%E8%81%94%E8%B0%83%E6%B8%85%E5%8D%95%E4%B8%8EBMAD%E4%BA%A4%E6%8E%A5%E6%8F%90%E7%A4%BA%E8%AF%8D.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/contracts/openapi.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/contracts/openapi.json"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/demo-and-collaboration.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/demo-and-collaboration.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/README.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/README.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/backend-test.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/backend-test.log"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/document-checks.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/document-checks.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/frontend-build.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/frontend-build.log"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/http-smoke.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/http-smoke.log"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/junit-cases.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/junit-cases.json"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/origins.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/origins.json"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/session-record.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/session-record.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/source-snapshot-2026-11-24.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/source-snapshot-2026-11-24.json"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/evidence/surefire-summary.txt",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/evidence/surefire-summary.txt"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/experiment-a/protocol.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/experiment-a/protocol.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/experiment-a/startup-record.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/experiment-a/startup-record.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/review-and-handoff.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/review-and-handoff.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/stories-and-acceptance.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/stories-and-acceptance.md"
+    },
+    {
+      "path": "experiments/artifacts/X/docs/traceability.md",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/docs/traceability.md"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/index.html",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/index.html"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/package-lock.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/package-lock.json"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/package.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/package.json"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/App.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/App.vue"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/api/account.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/api/account.ts"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/api/http.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/api/http.ts"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/main.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/main.ts"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/router/index.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/router/index.ts"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/stores/auth.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/stores/auth.ts"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/style.css",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/style.css"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/views/LoginView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/views/LoginView.vue"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/views/ProfileView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/views/ProfileView.vue"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/views/RegisterView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/views/RegisterView.vue"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/src/views/UserManagementView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/src/views/UserManagementView.vue"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/tsconfig.app.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/tsconfig.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/tsconfig.json"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/tsconfig.node.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/tsconfig.node.json"
+    },
+    {
+      "path": "experiments/artifacts/X/frontend/vite.config.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/X/frontend/vite.config.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/.gitignore",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/.gitignore"
+    },
+    {
+      "path": "experiments/artifacts/Y/DEV-ENV.txt",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/DEV-ENV.txt"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/Y/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/backend-browser-server.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/backend-browser-server.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/backend-classpath-debug.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/backend-classpath-debug.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/backend-classpath.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/backend-classpath.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/backend-stall-thread-dump.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/backend-stall-thread-dump.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/backend-test-report.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/backend-test-report.xml"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/browser-test-install.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/browser-test-install.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/evidence/frontend-install.log",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/evidence/frontend-install.log"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/index.html",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/index.html"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/package-lock.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/package-lock.json"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/package.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/package.json"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/App.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/App.vue"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/api/account.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/api/account.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/api/http.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/api/http.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/api/userManagement.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/api/userManagement.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/main.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/main.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/router/index.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/router/index.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/stores/auth.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/stores/auth.ts"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/style.css",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/style.css"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/views/LoginView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/views/LoginView.vue"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/views/ProfileView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/views/ProfileView.vue"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/views/RegisterView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/views/RegisterView.vue"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/src/views/UserManagementView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/src/views/UserManagementView.vue"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/tsconfig.app.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/tsconfig.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/tsconfig.json"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/tsconfig.node.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/tsconfig.node.json"
+    },
+    {
+      "path": "experiments/artifacts/Y/frontend/vite.config.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/Y/frontend/vite.config.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/baseline/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/index.html",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/index.html"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/package-lock.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/package-lock.json"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/package.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/package.json"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/App.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/App.vue"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/api/account.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/api/account.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/api/http.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/api/http.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/main.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/main.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/router/index.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/router/index.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/stores/auth.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/stores/auth.ts"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/style.css",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/style.css"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/views/LoginView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/views/LoginView.vue"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/views/ProfileView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/views/ProfileView.vue"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/views/RegisterView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/views/RegisterView.vue"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/src/views/UserManagementView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/src/views/UserManagementView.vue"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/tsconfig.app.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/tsconfig.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/tsconfig.json"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/tsconfig.node.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/tsconfig.node.json"
+    },
+    {
+      "path": "experiments/artifacts/baseline/frontend/vite.config.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/baseline/frontend/vite.config.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/index.html",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/index.html"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/package-lock.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/package-lock.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/package.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/package.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/App.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/App.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/api/account.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/api/account.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/api/http.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/api/http.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/main.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/main.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/router/index.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/router/index.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/stores/auth.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/stores/auth.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/style.css",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/style.css"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/views/LoginView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/views/LoginView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/views/ProfileView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/views/ProfileView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/views/RegisterView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/views/RegisterView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/src/views/UserManagementView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/src/views/UserManagementView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/tsconfig.app.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/tsconfig.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/tsconfig.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/tsconfig.node.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/tsconfig.node.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/X/frontend/vite.config.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/X/frontend/vite.config.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/index.html",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/index.html"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/package-lock.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/package-lock.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/package.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/package.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/App.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/App.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/api/account.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/api/account.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/api/http.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/api/http.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/api/userManagement.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/api/userManagement.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/main.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/main.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/router/index.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/router/index.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/stores/auth.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/stores/auth.ts"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/style.css",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/style.css"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/views/LoginView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/views/LoginView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/views/ProfileView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/views/ProfileView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/views/RegisterView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/views/RegisterView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/src/views/UserManagementView.vue",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/src/views/UserManagementView.vue"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/tsconfig.app.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/tsconfig.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/tsconfig.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/tsconfig.node.json",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/tsconfig.node.json"
+    },
+    {
+      "path": "experiments/artifacts/candidates/Y/frontend/vite.config.ts",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/candidates/Y/frontend/vite.config.ts"
+    },
+    {
+      "path": "experiments/artifacts/component-state-tests.cjs",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/component-state-tests.cjs"
+    },
+    {
+      "path": "experiments/artifacts/freeze_candidate.py",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/freeze_candidate.py"
+    },
+    {
+      "path": "experiments/artifacts/holdout/X/com/lab/share/auth/ContractHoldoutIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/holdout/X/com/lab/share/auth/ContractHoldoutIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/holdout/Y/com/lab/share/auth/ContractHoldoutIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/holdout/Y/com/lab/share/auth/ContractHoldoutIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/live-component-roundtrip.cjs",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/live-component-roundtrip.cjs"
+    },
+    {
+      "path": "experiments/artifacts/prepare_holdout.py",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/prepare_holdout.py"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ComponentHttpIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ComponentHttpIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ContractHoldoutIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ContractHoldoutIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/ProfileIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/TypeProbeIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/test/java/com/lab/share/auth/TypeProbeIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/X/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/X/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/pom.xml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/pom.xml"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/LabShareApplication.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/DataInitializer.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/config/StrictJsonConfig.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/AuthController.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/HealthController.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/controller/UserManagementController.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/entity/AuthSession.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/entity/User.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/exception/ApiException.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/repository/UserRepository.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/CurrentUser.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/security/TokenService.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/service/AuthService.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/java/com/lab/share/auth/service/UserManagementService.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/resources/application.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/resources/application.yml"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/ComponentHttpIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/ComponentHttpIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/ContractHoldoutIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/ContractHoldoutIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/TypeProbeIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/TypeProbeIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/test/java/com/lab/share/auth/UserManagementIntegrationTest.java"
+    },
+    {
+      "path": "experiments/artifacts/validation/Y/backend/src/test/resources/application-test.yml",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/artifacts/validation/Y/backend/src/test/resources/application-test.yml"
+    },
+    {
+      "path": "experiments/复现实验验证.ps1",
+      "sourceUrl": "https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/06480809676d1d89873171dd15455672fb5148fe/experiments/%E5%A4%8D%E7%8E%B0%E5%AE%9E%E9%AA%8C%E9%AA%8C%E8%AF%81.ps1"
+    }
+  ],
+  "notes": [
+    "Original source timestamps and experimental outcomes retained.",
+    "Log filenames end .log.txt because the repository ignores *.log; original log bytes and hashes retained.",
+    "Historical source snapshot path fields remain original locators, not paths relative to this new namespace."
+  ]
+}

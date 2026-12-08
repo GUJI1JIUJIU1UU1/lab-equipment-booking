@@ -1,0 +1,502 @@
+{
+  "recorded_at": "2026-11-30T12:53:18.415669+08:00",
+  "files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "6304d89f2d9fe9355c2904ee322b0b5798582bf7f84858befa72f4d8c9b8adbf",
+      "bytes": 2142
+    },
+    {
+      "path": "frontend/env.d.ts",
+      "sha256": "d79c17a5cadee46b83e07318046bf541eaa6c5db53a6959a21938a8d54bcdb03",
+      "bytes": 183
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "09ffe9739249e9fca41faff6bfe99145cbc36626c0845bc5898512fa3ce1e564",
+      "bytes": 318
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "40d5a5bf19abc3b8573b74acca9eb239f21efafbe150efb88a687b58045c0985",
+      "bytes": 81066
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "0cfeb049b8988eb06d21e47e54be665f9cbae14832d13f9cc4ea0a63f2a6e64c",
+      "bytes": 1481
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "sha256": "e9fab357507aea12767593e09c7b3f55e3de6e9dd962221cea2f3b222859f482",
+      "bytes": 468
+    },
+    {
+      "path": "frontend/tsconfig.app.tsbuildinfo",
+      "sha256": "b0947ce4041ab74afae51e5e976b03bf630f36d31bf7ae10db8553ef2ddf31c8",
+      "bytes": 841
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "ad28d132ee48d6e23917cf5827cace785d0fc01a44ca68b0dda51cc8c3fd3f52",
+      "bytes": 126
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "sha256": "f2198a5ee9f47c4e893dde99ca2dbea9ddb90dd2957c5291105e5b2b7c8d9d9e",
+      "bytes": 223
+    },
+    {
+      "path": "frontend/tsconfig.node.tsbuildinfo",
+      "sha256": "32ffe734d269319dbdd236567bda1508d236c099253b8bfbf83bd068165760a2",
+      "bytes": 47
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "56ee5e9a579bd9bb574e04abf1e6436c060624a8c5b2f810cb427b8ee377737a",
+      "bytes": 348
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "125138070a5154bb3db68a70ae7ea2f9282c470d985b852efb6d06a7abb2f765",
+      "bytes": 884
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/LabShareApplication.java",
+      "sha256": "f72909cecc0a402cbca9b829d0c2455b6f6ecb62f9f5f83757ccc3190c502285",
+      "bytes": 482
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/config/DataInitializer.java",
+      "sha256": "62226611244b0e9094a799758eceec3b8894a48e9d07336904064e9996266579",
+      "bytes": 2184
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/config/SecurityConfig.java",
+      "sha256": "108c6d2da01c8a0a392d09faa1e8273c9b6c73751c47e9de7863bb6db85b32b2",
+      "bytes": 3708
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/controller/AuthController.java",
+      "sha256": "5e209b46a628d14e9ee6dde3cb727562392844bf423e229b81829e75115549ed",
+      "bytes": 4198
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/controller/HealthController.java",
+      "sha256": "ecdb2e233fe373041fff99da3d98e2144c086434e26b88c56503ff6678c5ce7e",
+      "bytes": 283
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/dto/ApiResponse.java",
+      "sha256": "a053032c5900bb7bde53f144a79793faf53b13cf6931694a51b43ce8d7c26f95",
+      "bytes": 319
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/dto/AuthDtos.java",
+      "sha256": "ab17d6a9099517bc904917ea84a53123841405251f77b008b246fd461b773bce",
+      "bytes": 1532
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/dto/ErrorResponse.java",
+      "sha256": "5ed573d4b0069af5f96bac7b8129044ca0a4206be49288038b4ee59e785ecdf9",
+      "bytes": 105
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/entity/AuthSession.java",
+      "sha256": "1e8ddb135c58f54c596dd8af2317e9815795421aa40457fcaead2b70ca9fad4c",
+      "bytes": 672
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/entity/User.java",
+      "sha256": "65e2f7ee78466fafbfe5f0eb86691726ba305c5cfc755be45a621a74d313f2d0",
+      "bytes": 2490
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/equipment/EquipmentController.java",
+      "sha256": "9dfb217f3e2e1c0193dee5125d7db2f6ce291d2ad4d8218614b570db3a69087b",
+      "bytes": 2300
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/equipment/EquipmentDtos.java",
+      "sha256": "972df6f079499f87d3b30228640e93fa8830007ec6485b56e91acc1c71820d05",
+      "bytes": 1027
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/equipment/EquipmentService.java",
+      "sha256": "a2e64501ba0856a71a99dad95ba47becd06e7cb54addef4a4160fc94120384cd",
+      "bytes": 5237
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/exception/ApiException.java",
+      "sha256": "1ab9ff74cc83c0deb69eac30cfc8ea5402ce3fd470057f356d7f871a6fdcd65c",
+      "bytes": 542
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/exception/GlobalExceptionHandler.java",
+      "sha256": "0a9f5cfb721128c2e090063ccc7139734a416f400547f426fe534add42078fcc",
+      "bytes": 2678
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/repository/SessionRepository.java",
+      "sha256": "408a94aeac8ef005629ff549c8e9dbdc153e8099ac64efee4f82488251faf978",
+      "bytes": 569
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/repository/UserRepository.java",
+      "sha256": "b73d71c9f952f7b97b15b67e63497104b8bf3038cb80cd49d05e416b7b45f4e0",
+      "bytes": 935
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationCancellationTransactionService.java",
+      "sha256": "c67ea92cdb4796f56568b5c0eee8786d0ff5f31ab791571aed11e227e38f639c",
+      "bytes": 2756
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationController.java",
+      "sha256": "fe99e2ec8b3cf70b540cf4f92315bf9e69dd55d8214f8a0455564314c003e2ba",
+      "bytes": 3461
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationDtos.java",
+      "sha256": "88f4152604421df4515e6347ab37a0b910b36a41793d16b6625cdf19622b7dad",
+      "bytes": 745
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationExpirationScheduler.java",
+      "sha256": "c70d4f11211c3b4f2cb754f118ac517db6522f6756676fca820ec2980da6f41f",
+      "bytes": 979
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationExpirationService.java",
+      "sha256": "3de1c8121e6259b1a8814e1a87906c972279934186b6aa39f17a5a208f70e37c",
+      "bytes": 2500
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationExpirationTransactionService.java",
+      "sha256": "532611bcaf8fe123a81b06d11e6576d7d4f740daa8685a4b820608feece93c90",
+      "bytes": 2044
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationRepository.java",
+      "sha256": "9427422ccfff7ff1fdd85ac5a3acfac5d9b37055b03bee0b6b3bc26e2426a245",
+      "bytes": 12798
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationReviewTransactionService.java",
+      "sha256": "9e0f3b25749772806374058ec7c42c02df0ad3b1aafab8b2d57671ceb483aeed",
+      "bytes": 2830
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/reservation/ReservationService.java",
+      "sha256": "1a502a22d10a9bbf48da18f9f93ed68b58e727658a7a51321311c37e1856b180",
+      "bytes": 12056
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/security/BearerTokenFilter.java",
+      "sha256": "accfa55cc55717384fe759567da0149e34282f7bf9fe00f6764359047ecb7818",
+      "bytes": 2396
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/security/CurrentUser.java",
+      "sha256": "1db965f12acdb31c78393e0da061308f5855a983b2954cdecc17676630aecef9",
+      "bytes": 279
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/security/TokenService.java",
+      "sha256": "00b02e577e88763852586f1cf22d8a3e52d2cc8cf807291a556430242618f231",
+      "bytes": 4339
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/service/AuthService.java",
+      "sha256": "4701413021143b9d580689a2c4b991dc5b7022d0a6f84b86e0d957c7ca5b12be",
+      "bytes": 5191
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageController.java",
+      "sha256": "2b862f35cfc8c0d28ef61f990f49902ba14886e66f97e05acbc3f4eb36997b43",
+      "bytes": 2178
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageDtos.java",
+      "sha256": "c673a056e7e86f3231dce1d657406b101dddcd2b06d0d1b8c7bce86bf11ecba6",
+      "bytes": 678
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryController.java",
+      "sha256": "2b366d303bfd5547e40dc36e40563ff4cf122ae430389d7d2a20fb2b465ff12b",
+      "bytes": 980
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryDtos.java",
+      "sha256": "0411d8409974bee51d8c8a147b1b6c1cf3c91975236dbe3f0c2809c66bd198c9",
+      "bytes": 699
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryRepository.java",
+      "sha256": "d14a3ae79518580b3f7185e1943f35fe8d03aeb2878294f6d2904aa21493e594",
+      "bytes": 2714
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageQueryService.java",
+      "sha256": "4e9278081d4d5ddc091e5cf00cd4356beca8ff51010db2734608ee91c8552136",
+      "bytes": 3102
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageRepository.java",
+      "sha256": "80cbe080022e6b88a7a61b5aa4de10598b29602ef89cbf76118ae1d2f557366a",
+      "bytes": 3224
+    },
+    {
+      "path": "backend/src/main/java/com/lab/share/auth/usage/UsageService.java",
+      "sha256": "05a629e194e8f711e6f96d63550bed54b328ef50ff6ae7ffd12af247208152cb",
+      "bytes": 2919
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__accounts_and_sessions.sql",
+      "sha256": "a7aca106b1eeb21c16ee1de3fbe4b953cf57a39c72f4bece26df4f62818ef60f",
+      "bytes": 1139
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__equipment_and_reservation_occupation.sql",
+      "sha256": "1083dcb1c196c37296710b2a8425dd5074ee5bff50062ff4fb738cd729a3b337",
+      "bytes": 1900
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__usage_records.sql",
+      "sha256": "f47da5c0de7b4c1bd80e8008320cc7b3c1759afbacc1ab5d7c913334a0324914",
+      "bytes": 913
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "f3733c7ab6f537087247a66b2be75ac70fe065fbda5ededab0a693a6476c9ea2",
+      "bytes": 443
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/AccountIntegrationTest.java",
+      "sha256": "6ea2ea874b7f8b1c57fc4e695e010a8cf76e61e7c72948f2accbf7056983d8c3",
+      "bytes": 13949
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/equipment/EquipmentIntegrationTest.java",
+      "sha256": "11e77ed1c3f026475cad3ea8e70a0dcfedfce6392cdb170f63f4c6d052c5948e",
+      "bytes": 10144
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/reservation/ReservationAdminQueryIntegrationTest.java",
+      "sha256": "cbac0768502b0e793539a4dc4f29597a2050244b716558b7c7aa850c2bc2c636",
+      "bytes": 14597
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/reservation/ReservationIntegrationTest.java",
+      "sha256": "b7194f105f644e5aa6382af33cd35d5d5a0ffef34ecf018f3a6ecb8a9afc52bb",
+      "bytes": 53061
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/reservation/ReservationReviewIntegrationTest.java",
+      "sha256": "fb27dc52a6c5e29e0bc39ef827ce92a0fb0b96f9e1c88208cbad75f3cd46afe6",
+      "bytes": 37142
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/usage/UsageIntegrationTest.java",
+      "sha256": "72a90f8e8a3a6b4d741a7de403260a9fe048eb29db52b540fe0c7e12ee7e6539",
+      "bytes": 18528
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/usage/UsageMySqlTest.java",
+      "sha256": "ea524931cd0c4437a9b823b66a00a2d9b8a678637cb5c383d28ab81a2395c74d",
+      "bytes": 11664
+    },
+    {
+      "path": "backend/src/test/java/com/lab/share/auth/usage/UsageQueryIntegrationTest.java",
+      "sha256": "a66f93d5c274af4d74d6d259b776af5cbbd53db64fc04a4510469f03b31e38f7",
+      "bytes": 11225
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "sha256": "188dcbd1d6e580a13f4d4992ffd5b86f4d5fb2eb7b92a7b5e4cfc3434d8948f8",
+      "bytes": 3337
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "sha256": "7d380548c4a1a255c4c18573c1626222d917f623387bb4808afaf25f822767ff",
+      "bytes": 438
+    },
+    {
+      "path": "frontend/src/style.css",
+      "sha256": "1de68992a6e54f58fe42e1c3a36faa627ccf0137ddad61c26ad1f4054f387e5e",
+      "bytes": 14574
+    },
+    {
+      "path": "frontend/tests/admin-reservation-manage-ui.test.mjs",
+      "sha256": "6fb72aab2fc2de72da051f4b2afffae8e864e6f47877aa8d3202d781baee0514",
+      "bytes": 13751
+    },
+    {
+      "path": "frontend/tests/admin-reservations-ui.test.mjs",
+      "sha256": "95523220eec30c17602df0796957168fdc0698e20e685779a9cbedb37ecaa269",
+      "bytes": 10673
+    },
+    {
+      "path": "frontend/tests/equipment-ui.test.mjs",
+      "sha256": "ad0f6600aa1cad85efe98f71e8b5d1867859a1be3fa97a809eeaefe81b3a302b",
+      "bytes": 7702
+    },
+    {
+      "path": "frontend/tests/reservation-ui.test.mjs",
+      "sha256": "5d84887fa34dfbd9869f35e6bf6b982d71db15a940c5854c4d01261513b7d61f",
+      "bytes": 15518
+    },
+    {
+      "path": "frontend/tests/time.test.mjs",
+      "sha256": "9ae703185011d6bade5ece0fb6516017da3c9385e70efdb409a95344ffdd90dc",
+      "bytes": 1216
+    },
+    {
+      "path": "frontend/tests/usage-query-ui.test.mjs",
+      "sha256": "16f2b9344b95ff158d245f2f7d1f5cb3639588bf75082759064a12428be3931e",
+      "bytes": 12063
+    },
+    {
+      "path": "frontend/tests/usage-routing.test.mjs",
+      "sha256": "d950c19ffd3a54e84677fa81c4c0472a8de0f2524eb580756370cb54b5dde259",
+      "bytes": 5013
+    },
+    {
+      "path": "frontend/tests/usage-ui.test.mjs",
+      "sha256": "6d9a08f705a63ada631380f2c3e9f78953bf55c5b961ebf45bfd84b8fda4cfa9",
+      "bytes": 13359
+    },
+    {
+      "path": "frontend/tests/usage-vite.config.ts",
+      "sha256": "ca663ca5ffc239377be42a1eb0851d3f1e81c2d54a9413b25ff47cadb8dab9de",
+      "bytes": 1158
+    },
+    {
+      "path": "frontend/tests/vue-loader.mjs",
+      "sha256": "755db6086c65edbda40327cc9aa435f29f737d64cbf7ce85961705d7a8a0d68e",
+      "bytes": 1308
+    },
+    {
+      "path": "frontend/src/api/account.ts",
+      "sha256": "75eef3686a54538187b6043ff68bfbad563cd2f8de7d1b08c883234a746b4809",
+      "bytes": 1128
+    },
+    {
+      "path": "frontend/src/api/equipment.ts",
+      "sha256": "460a7ef9fdcd8788ccbedf671e1125590c868afc9e0e70f86651f2b8ba8a81a2",
+      "bytes": 1584
+    },
+    {
+      "path": "frontend/src/api/http.ts",
+      "sha256": "dabc7449eae633a90a40c299f6ba8f6720c24e71acf69984815053a87a3f5bbd",
+      "bytes": 1659
+    },
+    {
+      "path": "frontend/src/api/reservation.ts",
+      "sha256": "543d766b49fa1bab8577070d37f5d3314e05495b33dec839fe5d02add70de3f8",
+      "bytes": 2616
+    },
+    {
+      "path": "frontend/src/api/usage.ts",
+      "sha256": "f42a5c4a0daed7a083f5342c58b2f5ee4d5223cc9b14647f770de40647bb0a75",
+      "bytes": 880
+    },
+    {
+      "path": "frontend/src/api/usageQuery.ts",
+      "sha256": "8e68d9e089fc974de5912efaa9ba2218001be86becefd4953489d57da548689d",
+      "bytes": 824
+    },
+    {
+      "path": "frontend/src/equipment/AvailabilitySlots.vue",
+      "sha256": "825dc74e2b1086dde94a8f4d59f6c5e186a48ce2a9527d9e5e895088ca9a6f1a",
+      "bytes": 898
+    },
+    {
+      "path": "frontend/src/equipment/time.ts",
+      "sha256": "1e5bff8f1186c3770ca365e6b5313d3c38f73e474ac01ebffb19cedbadc62452",
+      "bytes": 1271
+    },
+    {
+      "path": "frontend/src/reservation/ReservationReviewDialogs.vue",
+      "sha256": "d1632545406b8f48b9e9a48a86034cdce6f025699305c2d7066df0d1c89a9a0f",
+      "bytes": 3688
+    },
+    {
+      "path": "frontend/src/reservation/useReservationReview.ts",
+      "sha256": "c947f3210502fb7142ce37f461b6b32ce7cc355c1d3de629127ad8dff4d95c11",
+      "bytes": 3458
+    },
+    {
+      "path": "frontend/src/router/index.ts",
+      "sha256": "034a9c556be9c177c4ffddd432818310da8dd984d02af3d398af655bd0c60928",
+      "bytes": 2590
+    },
+    {
+      "path": "frontend/src/stores/auth.ts",
+      "sha256": "c609bd8755ec5998dbea4f8705a4a75731ee2e05a50e4b24b7c061cf0449ae88",
+      "bytes": 1269
+    },
+    {
+      "path": "frontend/src/views/AdminReservationManageView.vue",
+      "sha256": "c87caa6e6242b7ae87d0bd9061ee28f297ac4388bccb65f3ffbd89cf865b33ee",
+      "bytes": 5176
+    },
+    {
+      "path": "frontend/src/views/AdminReservationsView.vue",
+      "sha256": "cf0371fa4e1f5f0fdcb939e52f2c120e6ffb63cd4a2f0388b193e2bf672ac03c",
+      "bytes": 3746
+    },
+    {
+      "path": "frontend/src/views/EquipmentDetailView.vue",
+      "sha256": "2b6f2921e3edf64832e5cfbb17dce30cbdd81544540b0158adde4d7f6dfc876a",
+      "bytes": 5334
+    },
+    {
+      "path": "frontend/src/views/EquipmentFormView.vue",
+      "sha256": "84c11d6f5fba2422519d3229690d8a65a5d8974eb5e78ccd86db7ac61f3dd6e2",
+      "bytes": 2914
+    },
+    {
+      "path": "frontend/src/views/EquipmentListView.vue",
+      "sha256": "cf4c8d94c8f772237ea341af5e9e8b07d9eaa2afc1e4a266d95a31bbe70e111f",
+      "bytes": 2269
+    },
+    {
+      "path": "frontend/src/views/LoginView.vue",
+      "sha256": "3af216f4cfee7131fab8e44c3152fa06f24685fc5376db7759b41165f76f07c7",
+      "bytes": 2921
+    },
+    {
+      "path": "frontend/src/views/MyReservationsView.vue",
+      "sha256": "a9ce4af0928a7f9daa08bf7c85d6151bd9a625ae5fda7fb7b521bcb751184279",
+      "bytes": 8729
+    },
+    {
+      "path": "frontend/src/views/ProfileView.vue",
+      "sha256": "68f8d2dd1268e2588824d7dcb0d22f23d83b9625860a29dd625a6670f0a1ed43",
+      "bytes": 3739
+    },
+    {
+      "path": "frontend/src/views/RegisterView.vue",
+      "sha256": "e2b5940e2391b1881319b99a4c66bdf9afd8affa6dd723612bf3a41d569f8c98",
+      "bytes": 3568
+    },
+    {
+      "path": "frontend/src/views/UsageRecordsView.vue",
+      "sha256": "cd306fe322be6b5b4f3687514613aa32f472c37eb746f5def3ce05fa5e7603a8",
+      "bytes": 6573
+    },
+    {
+      "path": "frontend/src/views/UsageRegistrationView.vue",
+      "sha256": "9d7869c2d1c486708bed92b984b3d7e201176432286a88dcb7b06f3b9c8d3b0b",
+      "bytes": 8357
+    },
+    {
+      "path": "frontend/src/views/UserManagementView.vue",
+      "sha256": "90b5e273f5c1563eda15cc52be2f8743cc529430ad4a6cb922506d45a72855ec",
+      "bytes": 3632
+    }
+  ],
+  "engineering_files": 99,
+  "scope": "Full backend/frontend source/config, excludes dependencies, runtime, DB, and build outputs"
+}

@@ -1,0 +1,1 @@
+{"arm":"X","scope":"Component script state tests with mocked Vue refs and API; no browser or DOM validation","checks":5,"failures":0}

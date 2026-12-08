@@ -1,0 +1,23 @@
+
+> lab-share-auth-frontend@1.0.0 build
+> vue-tsc -b && vite build --configLoader native
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1649 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.42 kB │ gzip:  0.32 kB
+dist/assets/index-DwemwLld.css                7.67 kB │ gzip:  2.37 kB
+dist/assets/lock-keyhole-4mnffd5b.js          0.72 kB │ gzip:  0.39 kB
+dist/assets/LoginView-CRb0OLiD.js             2.68 kB │ gzip:  1.46 kB
+dist/assets/RegisterView-BkHOZt7r.js          3.16 kB │ gzip:  1.66 kB
+dist/assets/UserManagementView-5Wl26TtZ.js    4.30 kB │ gzip:  1.92 kB
+dist/assets/ProfileView-DH3CZitJ.js           4.32 kB │ gzip:  1.97 kB
+dist/assets/index-SGL1mLAY.js               169.04 kB │ gzip: 64.55 kB
+✓ built in 3.28s
+npm notice
+npm notice New major version of npm available! 11.12.1 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice
