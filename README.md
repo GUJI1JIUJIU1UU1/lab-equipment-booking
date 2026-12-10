@@ -21,7 +21,7 @@
 | --- | --- | --- | --- |
 | 1 | 王叶婷 | 史诗E1（US-01～03） | 完成史诗E1、实验A |
 | 2 |  | 史诗E2（US-04～06） |  |
-| 3 |  | 史诗E3（US-07～09） |  |
+| 3 | 郭婷婷 | 史诗E3（US-07～09） | 完成史诗E3、并发控制 |
 | 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A |
 
 详细验收条件见[故事清单](_bmad-output/planning-artifacts/stories/README.md)，模块边界见[共同开发约定](docs/contracts/01-四模块范围与共同开发约定.md)，完整接口见[接口与数据字典](docs/contracts/02-接口与数据字典.md)及[OpenAPI](docs/contracts/openapi.json)。
@@ -118,7 +118,7 @@ npm --prefix frontend run build
 | --- | --- |
 | A：账号与权限 | [A模块交接](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/A-module-handoff.md)、[验证记录](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/verification.md)、[补充材料](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/A-delivery-checklist.md)|
 | B：设备管理 | [B模块交接](docs/B-module-handoff.md) |
-| C：预约与审批 | [US-07验收](_bmad-output/implementation-artifacts/acceptance/us07/final-acceptance.md)、[US-08验收](_bmad-output/implementation-artifacts/acceptance/us08/final-acceptance.md)、[US-09验收](_bmad-output/implementation-artifacts/acceptance/us09/final-acceptance.md) |
+| C：预约与审批 | [C模块交接](docs/C-module-handoff.md) |
 | D：使用与统计 | [D模块交接](docs/D-module-handoff.md) |
 
 ## 5. 最终项目文件结构
@@ -196,7 +196,7 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 | --- | --- | --- |
 | 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol,见[会话摘要](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/evidence/session-record.md)及[实现与评审会话记录](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/experiments/artifacts/session-records/README.md)。|
 | B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
-| C | GitHub Copilot、TRAE | 模型与关键会话入口待本人补充 |
+| 郭婷婷 | GitHub Copilot、TRAE | MAI Code 2 Flash（GitHub Copilot）、DeepSeek-V4.1-Flash（TRAE），见[C模块AI会话关键摘录](evidence/C-module-ai-session-record.md) |
 | 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
 
 关键提示词、澄清和回复的留存入口见[evidence/README.md](evidence/README.md)；原文节选、摘要和补记分别注明，不将摘要视为平台完整导出。
