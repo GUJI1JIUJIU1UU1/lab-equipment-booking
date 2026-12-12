@@ -24,7 +24,7 @@ onMounted(load);
       <button class="primary-button" :disabled="busy">查询</button>
     </form>
     <p v-if="error" class="form-error table-message" role="alert">{{ error }}</p>
-    <div v-if="busy" class="loading-card" role="status">正在加载设备…</div>
+    <div v-else-if="busy" class="loading-card" role="status">正在加载设备…</div>
     <div v-else-if="!rows.length" class="empty-state">没有符合条件的设备</div>
     <div v-else class="equipment-table"><table><thead><tr><th>编号</th><th>名称</th><th>位置</th><th>状态</th><th>操作</th></tr></thead>
       <tbody><tr v-for="item in rows" :key="item.equipmentId"><td>{{ item.code }}</td><td>{{ item.name }}</td><td>{{ item.location }}</td><td>{{ item.status === 'AVAILABLE' ? '可用' : '维护中' }}</td><td><RouterLink :to="`/equipment/${item.equipmentId}`">详情与时段</RouterLink></td></tr></tbody></table></div>

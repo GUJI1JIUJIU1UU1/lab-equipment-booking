@@ -12,7 +12,7 @@ public final class EquipmentDtos {
       @Size(max=2000) String description) {}
   public record EditInput(@NotBlank @Size(max=100) String name,
       @NotBlank @Size(max=100) String location, @Size(max=2000) String description) {}
-  public record StatusInput(@NotNull Status status) {}
+  public record StatusInput(@NotNull @Pattern(regexp="AVAILABLE|MAINTENANCE") String status) {}
   public enum Status { AVAILABLE, MAINTENANCE }
   public record Equipment(long equipmentId, String code, String name, String location,
       String description, Status status) {}

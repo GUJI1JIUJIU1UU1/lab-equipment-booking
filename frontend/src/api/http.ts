@@ -12,11 +12,13 @@ export interface Envelope<T> {
 
 export class HttpError extends Error {
   status?: number;
+  serverDate?: string;
 
-  constructor(message: string, status?: number) {
+  constructor(message: string, status?: number, serverDate?: string) {
     super(message);
     this.name = "HttpError";
     this.status = status;
+    this.serverDate = serverDate;
   }
 }
 export interface User {
@@ -59,6 +61,7 @@ http.interceptors.response.use(
       new HttpError(
         error.response?.data?.msg || error.message || "网络请求失败",
         error.response?.status,
+        error.response?.headers?.date,
       ),
     );
   },

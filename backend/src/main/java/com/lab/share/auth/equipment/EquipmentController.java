@@ -33,7 +33,7 @@ public class EquipmentController {
   @PutMapping("/{equipmentId}/status")
   @PreAuthorize("hasRole('ADMIN')")
   public ApiResponse<Equipment> status(@PathVariable @Positive long equipmentId,@Valid @RequestBody StatusInput input) {
-    return ok(service.status(equipmentId,input.status()));
+    return ok(service.status(equipmentId,Status.valueOf(input.status())));
   }
   @GetMapping("/{equipmentId}/availability")
   public ApiResponse<Availability> availability(@PathVariable @Positive long equipmentId,

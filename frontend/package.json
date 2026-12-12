@@ -7,7 +7,7 @@
     "dev": "vite --configLoader native --host 127.0.0.1",
     "build": "vue-tsc -b && vite build --configLoader native",
     "preview": "vite preview --configLoader native --host 127.0.0.1",
-    "test": "node --test tests/time.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/equipment-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/reservation-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservations-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservation-manage-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/usage-ui.test.mjs tests/usage-routing.test.mjs tests/usage-query-ui.test.mjs tests/statistics-ui.test.mjs tests/usage-integration-routing.test.mjs"
+    "test": "node --test tests/time.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/equipment-ui.test.mjs tests/equipment-interactions.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/reservation-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservations-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/admin-reservation-manage-ui.test.mjs && node --experimental-test-module-mocks --loader ./tests/vue-loader.mjs --test tests/usage-ui.test.mjs tests/usage-routing.test.mjs tests/usage-query-ui.test.mjs tests/statistics-ui.test.mjs tests/usage-integration-routing.test.mjs"
   },
   "dependencies": {
     "axios": "^1.7.7",

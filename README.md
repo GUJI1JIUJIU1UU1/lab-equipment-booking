@@ -20,7 +20,7 @@
 | 顺序 | 姓名 | 负责模块 | 主要工作 |
 | --- | --- | --- | --- |
 | 1 | 王叶婷 | 史诗E1（US-01～03） | 完成史诗E1、实验A |
-| 2 |  | 史诗E2（US-04～06） |  |
+| 2 | 李怡涵 | 史诗E2（US-04～06） | 完成史诗E2、演示视频录制 |
 | 3 | 郭婷婷 | 史诗E3（US-07～09） | 完成史诗E3、并发控制 |
 | 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A |
 
@@ -195,7 +195,7 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 | 成员 | 使用工具 | 模型及记录 |
 | --- | --- | --- |
 | 王叶婷 | OpenAI Codex桌面端，配合BMAD Method工作流 | gpt-6.1-sol,见[会话摘要](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/docs/evidence/session-record.md)及[实现与评审会话记录](https://github.com/GUJI1JIUJIU1UU1/bmad-team-project/blob/feat/member-a-accounts/experiments/artifacts/session-records/README.md)。|
-| B | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
+| 李怡涵 | Codex CLI | gpt-6.1-sol，见[B关键会话](evidence/B-US04-US06-codex-cli.md) |
 | 郭婷婷 | GitHub Copilot、TRAE | MAI Code 2 Flash（GitHub Copilot）、DeepSeek-V4.1-Flash（TRAE），见[C模块AI会话关键摘录](evidence/C-module-ai-session-record.md) |
 | 徐思颖 | VS Code中的Codex扩展 | GPT-6 Astra，见[会话与工具记录](evidence/experiment-a/conversation-metrics.json) |
 

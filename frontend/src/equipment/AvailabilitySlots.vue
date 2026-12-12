@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { Slot } from "../api/equipment";
 import { slotTime, slotLabels } from "./time";
-defineProps<{ slots: Slot[] }>();
+const props = withDefaults(defineProps<{ slots: Slot[]; selectable?: boolean }>(), { selectable: true });
 const emit = defineEmits<{ select: [slot: Slot] }>();
 function select(slot: Slot) {
-  if (slot.state === "FREE") emit("select", slot);
+  if (props.selectable && slot.state === "FREE") emit("select", slot);
 }
 </script>
 <template>
@@ -17,7 +17,7 @@ function select(slot: Slot) {
         type="button"
         class="slot-card"
         :class="slot.state"
-        :disabled="slot.state !== 'FREE'"
+        :disabled="!selectable || slot.state !== 'FREE'"
         @click="select(slot)"
       >
         <strong>{{ slotTime(slot.slotStart) }}–{{ slotTime(slot.slotEnd) }}</strong>

@@ -92,6 +92,18 @@ class EquipmentIntegrationTest {
     mvc.perform(get("/lab/equipment/"+id+"/availability").header("Authorization",user)).andExpect(status().isBadRequest());
     availability(id,"2030-05-07");
   }
+
+  @Test void equipmentStatusAcceptsOnlyTheNamedValues() throws Exception {
+    long id=create("status-values");
+    String path="/lab/equipment/"+id+"/status";
+    for (Object invalid : List.of(0, 1, "0", "1", true, "available")) {
+      send(put(path),Map.of("status",invalid),admin).andExpect(status().isBadRequest());
+    }
+    mvc.perform(get("/lab/equipment/"+id).header("Authorization",user))
+        .andExpect(jsonPath("$.data.status").value("AVAILABLE"));
+    send(put(path),Map.of("status","MAINTENANCE"),admin)
+        .andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("MAINTENANCE"));
+  }
   void reserve(long id,int slot,String state) {
     LocalDateTime start=LocalDateTime.of(2030,5,1,0,0).plusMinutes(slot*30);
     jdbc.update("INSERT INTO lab_reservation(user_id,equipment_id,slot_start,slot_end,purpose,status) VALUES (?,?,?,?,?,?)",

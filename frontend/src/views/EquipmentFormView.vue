@@ -12,20 +12,22 @@ watch(() => route.params.id, async () => {
   const current = ++request;
   error.value = ""; loaded.value = false;
   Object.assign(form, { code: "", name: "", location: "", description: "" });
+  loading.value = editing.value;
   if (!editing.value) { loaded.value = true; return; }
-  loading.value = true;
   try { const result = await getEquipment(id.value); if (current === request) { Object.assign(form, result); loaded.value = true; } }
   catch (e) { if (current === request) error.value = (e as Error).message; }
   finally { if (current === request) loading.value = false; }
-}, { immediate: true });
+}, { immediate: true, flush: "sync" });
 async function save() {
+  if (busy.value || loading.value || !loaded.value) return;
+  const current = request;
   busy.value = true; error.value = "";
   try {
     const input = { name: form.name.trim(), location: form.location.trim(), description: form.description };
     if (!input.name || !input.location || (!editing.value && !form.code.trim())) throw new Error("编号、名称和位置不能为空");
     const result = editing.value ? await editEquipment(id.value, input) : await createEquipment({ ...input, code: form.code.trim() });
-    await router.push(`/equipment/${result.equipmentId}`);
-  } catch (e) { error.value = (e as Error).message; }
+    if (current === request) await router.push(`/equipment/${result.equipmentId}`);
+  } catch (e) { if (current === request) error.value = (e as Error).message; }
   finally { busy.value = false; }
 }
 </script>
