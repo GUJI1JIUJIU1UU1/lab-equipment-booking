@@ -1,0 +1,63 @@
+[
+  {
+    "check": "fresh-schema-created",
+    "recordedAt": "2026-12-12T08:05:07.653216+00:00",
+    "tableCount": 0
+  },
+  {
+    "check": "frontend-html-and-api-proxy",
+    "recordedAt": "2026-12-12T08:05:23.870692+00:00",
+    "passed": true
+  },
+  {
+    "check": "vite-serves-transformed-entry",
+    "recordedAt": "2026-12-12T08:05:23.917521+00:00",
+    "passed": true
+  },
+  {
+    "check": "empty-schema-flyway",
+    "recordedAt": "2026-12-12T08:05:23.958574+00:00",
+    "versions": [
+      "1",
+      "2",
+      "3"
+    ],
+    "passed": true
+  },
+  {
+    "check": "configured-admin-login",
+    "recordedAt": "2026-12-12T08:05:24.143121+00:00",
+    "passed": true
+  },
+  {
+    "check": "register-and-login",
+    "recordedAt": "2026-12-12T08:05:24.326027+00:00",
+    "passed": true
+  },
+  {
+    "check": "equipment-write-read-through-proxy",
+    "recordedAt": "2026-12-12T08:05:24.414599+00:00",
+    "equipmentId": 1,
+    "passed": true
+  },
+  {
+    "check": "statistics-on-fresh-install",
+    "recordedAt": "2026-12-12T08:05:24.440963+00:00",
+    "completedUsageCount": 0,
+    "passed": true
+  },
+  {
+    "check": "scope",
+    "recordedAt": "2026-12-12T08:05:24.440963+00:00",
+    "method": "AI automated README startup on clean source copy using existing toolchain and offline dependency caches; no browser or non-author human acceptance",
+    "commands": [
+      "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-backend.ps1",
+      "cd frontend; npm ci (previous stage); npm run dev"
+    ],
+    "ports": {
+      "mysql": 13320,
+      "backend": 8080,
+      "frontend": 5173
+    }
+  }
+]

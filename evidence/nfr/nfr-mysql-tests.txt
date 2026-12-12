@@ -1,0 +1,94 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.lab:lab-share-auth >-----------------------
+[INFO] Building lab-share-auth 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lab-share-auth ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lab-share-auth ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 42 source files with javac [debug parameters release 17] to target\classes
+[INFO] /D:/BMAD-Team-Project/.idea/nfr-verification-20261212155954/project/backend/src/main/java/com/lab/share/auth/reservation/ReservationService.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/BMAD-Team-Project/.idea/nfr-verification-20261212155954/project/backend/src/main/java/com/lab/share/auth/reservation/ReservationService.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lab-share-auth ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab-share-auth ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lab-share-auth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.lab.share.auth.reservation.NonFunctionalMySqlTest
+16:00:27.616 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.lab.share.auth.LabShareApplication for test class com.lab.share.auth.reservation.NonFunctionalMySqlTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-12T16:00:28.135+08:00  INFO 31644 --- [           main] c.l.s.a.r.NonFunctionalMySqlTest         : Starting NonFunctionalMySqlTest using Java 17.0.21 with PID 31644 (started by xsy in D:\BMAD-Team-Project\.idea\nfr-verification-20261212155954\project\backend)
+2026-12-12T16:00:28.137+08:00  INFO 31644 --- [           main] c.l.s.a.r.NonFunctionalMySqlTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T16:00:28.740+08:00  INFO 31644 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-12T16:00:28.796+08:00  INFO 31644 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 2 JPA repository interfaces.
+2026-12-12T16:00:29.597+08:00  INFO 31644 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T16:00:29.630+08:00  INFO 31644 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T16:00:29.630+08:00  INFO 31644 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-12T16:00:29.767+08:00  INFO 31644 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T16:00:29.768+08:00  INFO 31644 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1605 ms
+2026-12-12T16:00:30.280+08:00  INFO 31644 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T16:00:30.301+08:00  INFO 31644 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73da7f08
+2026-12-12T16:00:30.303+08:00  INFO 31644 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-12T16:00:30.367+08:00  INFO 31644 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13320/nfr_verify_20261212155954 (MySQL 8.4)
+2026-12-12T16:00:30.388+08:00  WARN 31644 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-12T16:00:30.434+08:00  INFO 31644 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `nfr_verify_20261212155954`.`flyway_schema_history` does not exist yet
+2026-12-12T16:00:30.440+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.034s)
+2026-12-12T16:00:30.460+08:00  INFO 31644 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `nfr_verify_20261212155954`.`flyway_schema_history` ...
+2026-12-12T16:00:30.545+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `nfr_verify_20261212155954`: << Empty Schema >>
+2026-12-12T16:00:30.553+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `nfr_verify_20261212155954` to version "1 - accounts and sessions"
+2026-12-12T16:00:30.652+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `nfr_verify_20261212155954` to version "2 - equipment and reservation occupation"
+2026-12-12T16:00:30.717+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `nfr_verify_20261212155954` to version "3 - usage records"
+2026-12-12T16:00:30.765+08:00  INFO 31644 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema `nfr_verify_20261212155954`, now at version v3 (execution time 00:00.161s)
+2026-12-12T16:00:30.885+08:00  INFO 31644 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-12T16:00:30.948+08:00  INFO 31644 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-12T16:00:30.993+08:00  INFO 31644 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-12T16:00:31.294+08:00  INFO 31644 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-12T16:00:31.364+08:00  WARN 31644 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-12-12T16:00:31.462+08:00  WARN 31644 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-12-12T16:00:31.463+08:00  WARN 31644 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-12-12T16:00:31.463+08:00  WARN 31644 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-12-12T16:00:31.481+08:00  WARN 31644 --- [           main] org.hibernate.orm.incubating             : HHH90006001: Encountered incubating setting [hibernate.type.preferred_instant_jdbc_type].  See javadoc on corresponding `org.hibernate.cfg.AvailableSettings` constant for details.
+2026-12-12T16:00:31.926+08:00  INFO 31644 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-12T16:00:31.948+08:00  INFO 31644 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T16:00:32.186+08:00  INFO 31644 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-12T16:00:33.443+08:00  INFO 31644 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 58940 (http) with context path '/'
+2026-12-12T16:00:33.454+08:00  INFO 31644 --- [           main] c.l.s.a.r.NonFunctionalMySqlTest         : Started NonFunctionalMySqlTest in 5.755 seconds (process running for 6.741)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-12T16:00:35.437+08:00  INFO 31644 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T16:00:35.437+08:00  INFO 31644 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T16:00:35.437+08:00  INFO 31644 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.56 s -- in com.lab.share.auth.reservation.NonFunctionalMySqlTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.024 s
+[INFO] Finished at: 2026-12-12T16:00:39+08:00
+[INFO] ------------------------------------------------------------------------

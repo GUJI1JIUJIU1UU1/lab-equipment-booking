@@ -1,28 +1,37 @@
-# 2026-11-30补齐校验器所需元数据；generated为本次格式补齐日期，不冒充历史首次生成时间。
+# 冲刺进度：四模块交付收尾
+# 沿用 BMAD 的史诗／故事状态结构；此文件记录当前状态，Git 提交保存历史流转。
+# 故事：backlog（待排期）→ ready-for-dev（就绪）→ in-progress（开发中）→ review（评审中）→ done（完成）。
+# 史诗：backlog → in-progress → done；所属故事全部完成后关闭史诗。
+# 2026-12-12依据本次全组已收尾确认同步最终状态，不回填历史验收日期或新增测试结果。
+# generated保留原元数据补齐日期；last_updated为本次状态同步日期。
+# 项目复盘集中在根目录retrospective.md，不另设各史诗的可选复盘任务。
 generated: 2026-11-30
+last_updated: 2026-12-12
 project: BMAD-Team-Project
-# B 分支自测后进入评审。全组门禁和跨模块验收仍由团队确认。
+tracking_system: file-system
+story_location: _bmad-output/planning-artifacts/stories
+
 development_status:
-  # 2026-12-03补齐遗漏的A条目：docs/verification.md已记实现与自测，团队交叉验收待确认；review不是新增人工接受。
-  epic-1: in-progress
-  1-1-register-login-logout: review
-  1-2-profile: review
-  1-3-account-status: review
-  epic-2: in-progress
-  2-1-equipment-maintenance: review
-  2-2-equipment-search: review
-  2-3-equipment-availability: review
-  epic-3: in-progress
-  # US-07 六项 Story 验收标准已满足：H2 35 项通过、真实 MySQL 10 并发×20 轮历史执行通过（原始终端输出未单独留存）；2026-11-23。
+  # E1 账号与身份｜王叶婷｜注册登录、本人资料、普通账号启停
+  epic-1: done
+  1-1-register-login-logout: done
+  1-2-profile: done
+  1-3-account-status: done
+
+  # E2 设备与时段｜李怡涵｜设备维护、检索详情、维护状态与可用时段
+  epic-2: done
+  2-1-equipment-maintenance: done
+  2-2-equipment-search: done
+  2-3-equipment-availability: done
+
+  # E3 预约与审批｜郭婷婷｜提交冲突控制、本人预约与取消、审批驳回
+  epic-3: done
   3-1-reservation-submit: done
   3-2-reservation-query-cancel: done
-  # US-09 两轮需求已完成，93 项后端、44 项前端测试通过；B1–B6 浏览器人工验收与 B7 后端自动化 404 防泄露测试通过（2026-11-23）。
   3-3-reservation-review: done
-  epic-3-retrospective: optional
+
+  # E4 使用与统计｜徐思颖｜开始结束登记、记录查询、使用统计
   epic-4: done
-  # 2026-11-29 用户反馈已完成浏览器实际操作、未发现问题，并确认接受当前交付；非逐项边界验收声明。
   4-1-usage-start-end: done
-  # 2026-11-30 用户明确接受原项目联合验收；US-10～12完成后关闭Epic4。
   4-2-usage-query: done
   4-3-usage-statistics: done
-last_updated: 2026-12-03

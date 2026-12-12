@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-12T08:50:16.590587+00:00",
+  "participant": "徐思颖",
+  "source": "本次对话明确确认",
+  "confirmationQuestion": "你说“都没问题”，是指开始使用、结束使用、记录刷新后保留、管理员统计更新，以及普通用户不能访问统计页这五项也都检查通过了，对吗？",
+  "confirmationAnswer": "对",
+  "confirmedChecks": [
+    "普通用户和管理员均能打开页面并登录",
+    "普通用户开始使用成功",
+    "结束使用成功，记录刷新后时间、时长及备注保留",
+    "管理员统计的完成次数和累计时长相应更新",
+    "普通用户不能通过菜单或直接地址进入统计页"
+  ],
+  "status": "listed human checks accepted",
+  "setup": "AI prepared clean source copy, installed dependencies and migrated fresh isolated database; participant ran local helper and timezone correction script",
+  "fixture": "synthetic approved reservation; not created by participant through reservation and review pages",
+  "notConfirmed": [
+    "参与者亲自重新注册账号",
+    "参与者亲自创建设备",
+    "参与者亲自提交预约并通过审批",
+    "参与者不借助辅助脚本独立完成全套环境初始化"
+  ],
+  "operationStartTime": null,
+  "operationEndTime": null
+}

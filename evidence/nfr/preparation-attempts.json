@@ -1,0 +1,14 @@
+[
+  {
+    "localDirectory": ".idea/nfr-verification-20261212155454",
+    "result": "Failed Spring configuration load after environment cleanup left an empty configuration-location variable; script changed to remove variables.",
+    "sourceLogSha256": "5f09e41f65482067518b992836b1bacb48b385b41cad1411b11a885ccbfe43bd",
+    "sourceBytes": 138389
+  },
+  {
+    "localDirectory": ".idea/nfr-verification-20261212155651",
+    "result": "Spring context started; tests did not progress; interrupted. Exact stalled thread cause not established. Final run explicitly preloaded Byte Buddy agent.",
+    "sourceLogSha256": "bd9e512c8e543fbdd76f317a9eff06fcbc2e2fd2db9d891618de332551fadb01",
+    "sourceBytes": 9597
+  }
+]

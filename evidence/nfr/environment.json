@@ -1,0 +1,10 @@
+{
+  "recordedAt" : "2026-12-12T08:00:33.515159100Z",
+  "java" : "17.0.21",
+  "os" : "Windows 11 10.0",
+  "arch" : "amd64",
+  "logicalProcessors" : 16,
+  "mysql" : "8.4.13",
+  "syntheticBusinessClock" : "2030-05-01T01:00:00Z",
+  "databaseEngine" : "InnoDB"
+}

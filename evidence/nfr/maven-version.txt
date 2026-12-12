@@ -1,0 +1,5 @@
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: C:\Users\xsy\Documents\Codex\2026-11-03\github-c-users-xsy-desktop-bmad\outputs\BMAD-Lab-Booking\.local\tools\maven\apache-maven-3.9.11
+Java version: 17.0.21, vendor: Amazon.com Inc., runtime: C:\Users\xsy\Documents\Codex\2026-11-03\github-c-users-xsy-desktop-bmad\outputs\BMAD-Lab-Booking\.local\tools\jdk\jdk17.0.21_0
+Default locale: zh_CN, platform encoding: GBK
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"

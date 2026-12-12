@@ -1,0 +1,12 @@
+{
+  "script": "scripts/verify-nfr.ps1",
+  "offline": true,
+  "mysqlPort": 13320,
+  "mavenRepository": "existing local Maven cache",
+  "npmCache": "existing local npm cache",
+  "javaAgent": "byte-buddy-agent-1.14.19.jar",
+  "source": "current working tree, not HEAD alone",
+  "startupMethod": "README PowerShell startup plus npm run dev in clean copy; private .env, new schema, host Java/Maven and offline Maven cache",
+  "startupDriverSha256": "5551572f6e5f9f7b62057c6aee167b58bba03025ca8a893ea437f98e99be4b40",
+  "productionCodeChanged": false
+}

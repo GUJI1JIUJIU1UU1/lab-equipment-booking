@@ -28,7 +28,7 @@
 - `active_slot` 对 PENDING/APPROVED 取 `slotStart`，其余状态为 NULL，由 `(equipment_id, active_slot)` 唯一约束兜底。槽位随状态提交由生成列自动释放或保留，不手动维护该列。
 - 状态转换使用带原状态和时间条件的原子 UPDATE。写操作按设备 ID、预约 ID 升序并遵循“设备行→预约行”加锁；锁后通过注入的 `Clock` 重新取得 UTC 时间，以最终时间校验和更新。
 - 到期状态须先正常提交再返回业务冲突，不能因随后的 409 回滚。死锁重试位于事务外，回滚后最多重试一次并重新加锁、取时和读取状态。
-- 过期任务初步采用 60 秒 fixedDelay、每批最多 100 条、独立事务且不使用 `GET_LOCK()`；参数尚未经过运行验证。
+- 过期任务采用60秒fixedDelay、每批最多100条、独立事务且不使用 `GET_LOCK()`；当前配置见 `ReservationExpirationScheduler` 和 `ReservationExpirationService`，不把配置值作为性能测量结论。
 
 ## UX & Interaction Patterns
 

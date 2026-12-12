@@ -1,0 +1,12 @@
+{"stage":"java-version","startedAt":"2026-12-12T07:59:54.8060760Z","finishedAt":"2026-12-12T07:59:54.8768365Z","exitCode":0}
+{"stage":"maven-version","startedAt":"2026-12-12T07:59:54.8832229Z","finishedAt":"2026-12-12T07:59:55.2057306Z","exitCode":0}
+{"stage":"node-version","startedAt":"2026-12-12T07:59:55.2126583Z","finishedAt":"2026-12-12T07:59:55.2376399Z","exitCode":0}
+{"stage":"npm-version","startedAt":"2026-12-12T07:59:55.2445715Z","finishedAt":"2026-12-12T07:59:55.7589637Z","exitCode":0}
+{"stage":"mysql-version","startedAt":"2026-12-12T07:59:55.7665515Z","finishedAt":"2026-12-12T07:59:55.7969037Z","exitCode":0}
+{"stage":"mysql-initialize","startedAt":"2026-12-12T07:59:55.8514454Z","finishedAt":"2026-12-12T07:59:58.4665660Z","exitCode":0}
+{"stage":"nfr-mysql-tests","startedAt":"2026-12-12T08:00:18.1528974Z","finishedAt":"2026-12-12T08:00:39.3833817Z","exitCode":0}
+{"stage":"backend-regression","startedAt":"2026-12-12T08:00:39.3847558Z","finishedAt":"2026-12-12T08:01:00.2196217Z","exitCode":0}
+{"stage":"backend-build","startedAt":"2026-12-12T08:01:00.2209707Z","finishedAt":"2026-12-12T08:01:05.5648588Z","exitCode":0}
+{"stage":"frontend-install","startedAt":"2026-12-12T08:01:05.5715280Z","finishedAt":"2026-12-12T08:01:24.2633956Z","exitCode":0}
+{"stage":"frontend-regression","startedAt":"2026-12-12T08:01:24.2692938Z","finishedAt":"2026-12-12T08:01:49.8466744Z","exitCode":0}
+{"stage":"frontend-build","startedAt":"2026-12-12T08:01:49.8479046Z","finishedAt":"2026-12-12T08:01:54.6550372Z","exitCode":0}

@@ -1,6 +1,6 @@
 # C 模块交接与验证
 
-预约与审批模块对应史诗 E3：US-07～US-09（Story 3.1～3.3），涵盖预约提交与冲突控制、本人预约查询与取消、预约审批与驳回。截至 2026-11-23，三个 Story 均在 `sprint-status.yaml` 中标记为 `done`，Epic 3 保持 `in-progress`。本文件整合既有 Story、实施规格、最终验收与测试证据，不重复三份验收报告；原验收文件、Decision Log（D-008～D-015）与 Story 均未改动。
+预约与审批模块对应史诗 E3：US-07～US-09（Story 3.1～3.3），涵盖预约提交与冲突控制、本人预约查询与取消、预约审批与驳回。三个故事及Epic 3当前均为 `done`。本文件汇总实施规格、最终验收与测试证据；各阶段验收文件和Decision Log（D-008～D-015）保留当时记录，当前进度见[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)。
 
 ## 1. 交付范围与主要成果
 
@@ -51,7 +51,7 @@ D 模块完成后，于 2026-12-10 依据当前源码、接口契约和既有测
 - **US-09 最终整合回归**：后端共 93 项通过，其中预约相关测试 77 项（`ReservationIntegrationTest` 35 项、`ReservationReviewIntegrationTest` 30 项、`ReservationAdminQueryIntegrationTest` 12 项）；其余 16 项为 A、B 回归。前端共 44 项通过，其中预约相关页面测试 35 项（15 + 10 + 10），其余 9 项为时间工具及设备页面测试。`vue-tsc -b` 与 `npm run build` 通过。上述数量按各阶段验收报告分别记录，不将整合回归全部归为 C 模块独立测试，详见 [US-09 最终验收](../_bmad-output/implementation-artifacts/acceptance/us09/final-acceptance.md)。
 - **真实 HTTP 与浏览器**：US-07 真实 HTTP 主流程、权限、维护、重复冲突和时段边界通过；US-08 浏览器 B1～B6 通过；US-09 浏览器 B1～B6 通过，B7 由后端自动化 404 防泄露测试覆盖，并非单独的浏览器 UI 留证。
 
-**验证范围说明：**预约冲突与并发控制机制已实现，应用层并发测试及 US-07 真实 MySQL 10×20 并发提交测试已有通过记录。真实 InnoDB 引擎级死锁及 Epic 级 NFR-01 真实 MySQL 高并发专项未单独验证；C→D 端到端联调情况见第 4 节，其他保留事项详见各 Story 最终验收报告。
+**验证范围说明：**预约冲突与并发控制机制已实现，应用层并发测试及 US-07 真实 MySQL 10×20 并发提交测试已有通过记录。2026-12-12另完成[真实MySQL NFR-01专项](../evidence/nfr/README.md)：10独立连接×20轮、10HTTP客户端×20轮、60轮审批／取消／过期竞争、终态和锁后边界检查均通过，原始输出已留存。真实InnoDB引擎级死锁注入仍未执行；C→D 端到端联调情况见第 4 节，其他保留事项详见各 Story 最终验收报告。
 
 ## 6. 复现入口
 

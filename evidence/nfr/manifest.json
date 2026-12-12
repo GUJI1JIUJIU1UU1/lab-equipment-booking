@@ -1,0 +1,132 @@
+[
+  {
+    "path": "backend-build.txt",
+    "sha256": "11ce5db37d2a8a809c871d954b79597cea2ac2a7e8916331137c643794f7516b",
+    "bytes": 2049
+  },
+  {
+    "path": "backend-regression.txt",
+    "sha256": "06361fefc1e8a115afc8503fa1ffcbfebd0c29587053a3245a4550877e714c2f",
+    "bytes": 55988
+  },
+  {
+    "path": "environment.json",
+    "sha256": "66ab7465415390d357e05f7a056b8d1e027c8880dea9d1c56fe4be6cc3b544ef",
+    "bytes": 266
+  },
+  {
+    "path": "execution.jsonl",
+    "sha256": "af65d8c9671ebc11b5117b3aaa3c9a9e989427f1d15caf7da59f8a0d4c1baf04",
+    "bytes": 1540
+  },
+  {
+    "path": "frontend-build.txt",
+    "sha256": "f3a3784acac04c1d69d36f4c62975ff33adf8559d7347e28d316610f9f5c072c",
+    "bytes": 2296
+  },
+  {
+    "path": "frontend-install.txt",
+    "sha256": "6c509f0918daad40b666afdfe2df28e97a698ad9cd0043d4d04ff25afd2c2356",
+    "bytes": 558
+  },
+  {
+    "path": "frontend-regression.txt",
+    "sha256": "5892b379752bd0b1d99b21a11a11aa8b6ef2511d0cfef6258a1c896904ec4bfb",
+    "bytes": 19976
+  },
+  {
+    "path": "human-reproduction-source.json",
+    "sha256": "39e13f81bedc206ca2364bc9e5227c6f8332816618eee235c01c26ea00947228",
+    "bytes": 14116
+  },
+  {
+    "path": "human-reproduction.json",
+    "sha256": "42fc0358ef01943ceb6809524434e7f3cb898ad0465125ae0606b12652ff241f",
+    "bytes": 1333
+  },
+  {
+    "path": "human-reproduction.md",
+    "sha256": "b2255b960bcb58baabe672a40a58af3b6b32a5872eba05f36d800f63f6592f5b",
+    "bytes": 2846
+  },
+  {
+    "path": "java-version.txt",
+    "sha256": "f0b2bedb5c49d41b035b8c0a641c43d57b821540be825fad6d1ccf3db0bc7b61",
+    "bytes": 208
+  },
+  {
+    "path": "machine.json",
+    "sha256": "ccd834a258f73dbadbae0b23ec6888a7886a77293378f83682295458faa032ba",
+    "bytes": 166
+  },
+  {
+    "path": "maven-version.txt",
+    "sha256": "57c673d30b0ee799eb7b4799d99854cdb5a2c84dec90803dba548da355f3acfb",
+    "bytes": 519
+  },
+  {
+    "path": "mysql-version.txt",
+    "sha256": "4ce6f6bba84e895892eede22bedbd4f8d42a7ab0efdfee6d6b6af049af01463c",
+    "bytes": 215
+  },
+  {
+    "path": "nfr-mysql-tests.txt",
+    "sha256": "2ff95d981f8b4d2fecdcc960617bcd2ce880575272392859cafe3f2a3e1ed3c7",
+    "bytes": 10767
+  },
+  {
+    "path": "node-version.txt",
+    "sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+    "bytes": 10
+  },
+  {
+    "path": "npm-version.txt",
+    "sha256": "165cd838734f79eda32ac408b099381deb3fef2148d6ef6179c954604238cfc7",
+    "bytes": 9
+  },
+  {
+    "path": "observations.jsonl",
+    "sha256": "0f87cdbcdee261b6c68a9a9f50b8e0408b9f8b524e6a47e6ebcc03ca3703f4e8",
+    "bytes": 81557
+  },
+  {
+    "path": "performance.json",
+    "sha256": "401617301f649ac5c3712b35581d8fce50f8069550122993b95eac18420c4941",
+    "bytes": 2121
+  },
+  {
+    "path": "preparation-attempts.json",
+    "sha256": "98410c6061efe773be1dab6eb801d3f6aa3b025425d716591ec516d5f322ac44",
+    "bytes": 721
+  },
+  {
+    "path": "readme-backend-startup.txt",
+    "sha256": "8ddcaa5bc564a12911960f1fb4c24c15eef6aefeb30ad2b921747c3e026560ad",
+    "bytes": 9129
+  },
+  {
+    "path": "readme-frontend-startup.txt",
+    "sha256": "653f2d4252444835b102668addf25a18c924c1cd3a187adebdf931df751c9652",
+    "bytes": 164
+  },
+  {
+    "path": "readme-startup.json",
+    "sha256": "03f478daebc2c918e254a2e6715f99b6164bce1019c8e14034e9257678594685",
+    "bytes": 1676
+  },
+  {
+    "path": "README.md",
+    "sha256": "1e97fa8af5b9b39dc93da58271ae915eaabea0ddab5082d6aeae22cf1341f1bd",
+    "bytes": 9078
+  },
+  {
+    "path": "run-configuration.json",
+    "sha256": "75773ad161afb7d3b19f350d63cad89af9113bc1e4744fe4acda87269c9119f2",
+    "bytes": 557
+  },
+  {
+    "path": "source-manifest.json",
+    "sha256": "0b6c277b645f004220995f17dd217a0921584aafc1244bc852f898ea09b90416",
+    "bytes": 18843
+  }
+]

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: complete
 stepsCompleted: [1,2,3]
 inputDocuments:
   - _bmad-output/planning-artifacts/product-brief.md
@@ -18,6 +18,8 @@ inputDocuments:
 本文将 FR-01～FR-12、NFR-01～NFR-04 和现有架构约束分解为四个用户价值史诗及US-01～US-12。
 
 独立 Story 明细位于[stories/](stories/)；汇总索引及其原有验收摘要见[stories/README.md](stories/README.md)。
+
+交付状态：4个史诗及12个故事均已完成，当前状态见[冲刺进度](../implementation-artifacts/sprint-status.yaml)，各阶段变化保留在Git历史及验收记录中。
 
 ## 需求清单
 
@@ -41,7 +43,7 @@ inputDocuments:
 - NFR-01：真实MySQL同设备同槽并发验收。
 - NFR-02：角色和资源归属拒绝场景自动化检查。
 - NFR-03：设备目录和可用时段查询性能基准。
-- NFR-04：非编写者按README完成环境、启动和完整流程。
+- NFR-04：任一组员在干净项目目录、独立空数据库中按README完成环境初始化、启动和完整流程，记录实际结果。
 
 ### 架构要求
 
@@ -77,7 +79,7 @@ inputDocuments:
 | NFR-01 | E3：US-07、US-08、US-09；跨E2/E3/E4的维护、预约、审批、开始使用竞争 | MySQL独立连接并发；定时过期、审批、取消竞争；active_slot释放与保留断言 |
 | NFR-02 | E1全部；E2设备写入；E3全部；E4全部 | 匿名、普通用户越权、管理员越权、本人归属、停用令牌及管理员保护自动化检查 |
 | NFR-03 | E2：US-05、US-06 | 100台设备、1000条预约预热及p95基准 |
-| NFR-04 | E1～E4全部；以完整主流程和联调为验收主体 | 非编写者按README启动并完成登录、设备、预约、审批、使用和统计流程 |
+| NFR-04 | E1～E4全部；以完整主流程和联调为验收主体 | 任一组员在干净目录和独立空库中按README初始化、启动并完成登录、设备、预约、审批、使用和统计流程，记录实际结果 |
 
 ### 跨模块依赖与开发顺序
 

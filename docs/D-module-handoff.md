@@ -4,7 +4,7 @@
 
 D负责US-10～12（Story 4.1～4.3），三个故事及Epic 4均为done。US-10于2026-11-29记录接受；X/US-11、Y/US-12实验副本接受、原项目增量整合、整合后的联合人工接受三个阶段均已完成。联合接受的原话及记录时间见下方证据；不推断浏览器操作起止，不将总体接受扩大成全部边界逐项通过。
 
-[联合接受原话及源码清单](../evidence/experiment-a/integration/acceptance.json)保留登记、查询、结束、统计及角色隔离的实际反馈。2026-12-01仅整理当前文档，不重开故事、不重测；历史规格和输出中的待验收、失败及修正记录仍保留。实验A已完成并保留统计局限，实验B和每周汇报已取消；其他成员和全组待办见文末。
+[联合接受原话及源码清单](../evidence/experiment-a/integration/acceptance.json)保留登记、查询、结束、统计及角色隔离的实际反馈。2026-12-01仅整理当前文档，不重开故事、不重测；历史规格和输出中的待验收、失败及修正记录仍保留。实验A已完成并保留统计局限，实验B和每周汇报已取消；全组交付入口与验证范围见文末。
 
 | 故事 | 页面、菜单与角色 | 已交付操作 |
 | --- | --- | --- |
@@ -58,12 +58,12 @@ D负责US-10～12（Story 4.1～4.3），三个故事及Epic 4均为done。US-10
 
 | 既有NFR | D责任／场景 | 实际测试名称 | 实际结果证据 | 尚未覆盖及责任边界 |
 | --- | --- | --- | --- | --- |
-| NFR-01 预约并发一致性（D提供相关一致性证据） | 一预约一使用记录、重复及并发不覆盖首次结果；维护／结束边界等待锁后重查 | `UsageIntegrationTest.concurrentStartAndFinishKeepFirstResult`、`repeatsAndOvertimeMaintenanceFinish`；`UsageMySqlTest.concurrentStartAndFinishKeepSingleFirstResult`、`lockWaitRechecksEndBoundary`、`lockWaitRechecksCommittedMaintenance` | 整合H2 Usage类38项通过；2026-11-25真实MySQL专项7/7，[逐方法结果](../evidence/us10/mysql-test-cases.json)和[实际输出](../evidence/us10/mysql-final.txt)，含4并发开始／结束及真实锁等待；整合回归这7项跳过 | **不替代C的10连接×20轮预约与审批／取消／过期竞争**。C核对原始并发证据；D未覆盖锁等待时预约状态变化的专门交错组合，保留已记录边界，不新增无关压测 |
+| NFR-01 预约并发一致性（D提供相关一致性证据） | 一预约一使用记录、重复及并发不覆盖首次结果；维护／结束边界等待锁后重查 | `UsageIntegrationTest.concurrentStartAndFinishKeepFirstResult`、`repeatsAndOvertimeMaintenanceFinish`；`UsageMySqlTest.concurrentStartAndFinishKeepSingleFirstResult`、`lockWaitRechecksEndBoundary`、`lockWaitRechecksCommittedMaintenance` | 整合H2 Usage类38项通过；2026-11-25真实MySQL专项7/7，[逐方法结果](../evidence/us10/mysql-test-cases.json)和[实际输出](../evidence/us10/mysql-final.txt)，含4并发开始／结束及真实锁等待；整合回归这7项跳过 | D历史专项不替代C；C所需并发与状态竞争已在[本次NFR专项](../evidence/nfr/README.md)单独验证。D锁等待时预约状态变化的其他专门交错仍未穷举 |
 | NFR-02 角色及归属：US-10 | 匿名、管理员、他人预约／使用记录、停用账号旧令牌拒绝；归属检查不能只靠按钮 | `UsageIntegrationTest.permissionsAllOperations`、`otherAndMissingHaveSameMessage`、`unauthorizedRequestsNeverTakeEquipmentLock` | [整合后端输出](../evidence/experiment-a/integration/backend-test.txt)38项通过；[MySQL链路](../evidence/experiment-a/integration/mysql-chain-results.json)保留管理员开始403、他人预约404等真实请求；[联合接受](../evidence/experiment-a/integration/acceptance.json) | 使用层覆盖不代替A的管理员账号保护及整组安全审计 |
 | NFR-02 角色及归属：US-11 | 本人记录隔离、禁止普通用户传userId、匿名与停用旧令牌拒绝 | `UsageQueryIntegrationTest.listOwnershipShapeOrderAndNulls`、`invalidParametersAndForbiddenUserFilter`、`authenticationAndDisabledIdentity` | 整合后端该类8项通过；[整合结果](../evidence/experiment-a/integration/verification-results.json)记录匿名查询401、普通用户userId筛选403 | 前端隐藏筛选不当作后端安全证据；不是所有异常输入的穷举 |
 | NFR-02 角色及归属：US-12 | 两统计接口仅管理员，普通用户403、匿名401；真实菜单及直达路由保护 | `StatisticsIntegrationTest.bothEndpointsEnforceAuthenticationAndAdminRole`；statistics-ui的`ordinary user cannot see menu or navigate directly to statistics`及`anonymous direct navigation requires login` | 整合后端Statistics类19项通过、前端实际输出；[Y真实HTTP核验](../evidence/experiment-a/y/correction-verification.json)保留admin200/user403/anonymous401 | 该后端方法使用测试身份；真实令牌由隔离HTTP补证。**统计专用测试未单列停用后旧令牌场景**；A公共认证及D登记／查询已有停用覆盖，不能声称每个统计路径均已单测 |
-| NFR-03 设备查询性能 | D复用设备资料，不承担新增查询性能目标 | 无D测试可替代B性能基准 | 已有D功能回归不是性能证据 | B仍需100设备／1000预约，列表与可用性各预热10次、采样100次、各p95≤500ms及机器／数据记录；不是D新增任务 |
-| NFR-04 可复现交付 | 交接命令、迁移和运行证据可供复现；密钥不入库 | `UsageMySqlTest.upgradePreservesV1V2SyntheticData`、`connectorUtcMicrosecondsAndDurationRoundTrip`；没有可代替真人独立部署的自动测试 | MySQL逐方法结果、[整合构建与链路](../evidence/experiment-a/integration/README.md)、[接受版本清单](../evidence/experiment-a/integration/source-manifest.json) | **仍缺非编写者按README独立初始化→启动→完整账号/设备/预约/审批/使用/统计流程的实际记录**。本人接受及自动验证不能替代；全组交叉安排，不是微服务或生产SLA任务 |
+| NFR-03 设备查询性能 | D复用设备资料，不承担新增查询性能目标 | 无D测试可替代B性能基准 | 已有D功能回归不是性能证据 | [统一NFR报告](../evidence/nfr/README.md)已补100设备／1000预约测量，两端点p95分别7.4759ms、6.7174ms，均通过；非D新增性能目标 |
+| NFR-04 可复现交付 | 交接命令、迁移和运行证据可供复现；密钥不入库 | `UsageMySqlTest.upgradePreservesV1V2SyntheticData`、`connectorUtcMicrosecondsAndDurationRoundTrip`；自动测试与组员亲自复现的记录分别留存 | MySQL逐方法结果、[整合构建与链路](../evidence/experiment-a/integration/README.md)、[接受版本清单](../evidence/experiment-a/integration/source-manifest.json) | [自动复现报告](../evidence/nfr/README.md)已补干净副本启动、空库迁移和HTTP完整链路；[徐思颖人工检查](../evidence/nfr/human-reproduction.md)已确认登录及D使用链路五项操作；环境由AI辅助准备，前半程注册／设备／预约审批未另作人工确认 |
 
 ## 复现环境、命令与结果入口
 
@@ -135,42 +135,40 @@ try {
 
 D正式决策为D-016及D-017～020；后四条分别为空数据语义、规格批准、日期归属、US-11外部反馈。候选分析已移入本地备份；关键决定及Y反馈原文仍在[实验关键证据](../evidence/experiment-a/README.md)，正式决定以根decision-log.md为准。D-016保留历史review描述，不作为当前交付状态来源。
 
-## 全组课程产物与待办
+## 全组课程交付入口
 
-依据老师《BMAD讲义+作业》第33页原图，结合第32、34、36、37、39页。原PPT SHA-256：`434180b35bc83bf46ffe5c496a8d282de77348c4b63519d56a61b0051bc7ebd5`。2026-12-03重新对照课件内嵌原图和当前文档进行静态核对，未重跑业务测试。用户确认实验B及每周汇报取消，最终交GitHub链接；10分钟演示/录屏未被本次取消，不擅自分配给D。第37页原评分权重记录不自行重分配：决策25、追溯20、质量20、敏捷15、实验15、团队演示5；取消B后的具体评分分配以老师实际安排为准。
+全组4个史诗、12个故事已收尾，当前状态见[冲刺进度](../_bmad-output/implementation-artifacts/sprint-status.yaml)。课件第33页要求的十项产物统一由[根README](../README.md#8-课程交付物与演示)导航，演示录屏位于[demo/演示视频.mp4](../demo/演示视频.mp4)。README包含成员分工、启动步骤、BMAD交互过程和四人的工具／模型声明。
 
-下表“满足”只表示本地内容层面；未提交的文件尚不满足“全部进Git仓库”的最终交付要求。
+| 产物 | 当前交付与核查入口 |
+| --- | --- |
+| Product brief | [产品简报](../_bmad-output/planning-artifacts/product-brief.md)：问题、用户、成功度量及非目标 |
+| PRD | [产品需求](../_bmad-output/planning-artifacts/PRD.md)：12项FR、4项可测NFR、范围及证据对应 |
+| Architecture | [架构](../_bmad-output/planning-artifacts/architecture.md)：6条ADR，含备选方案及取舍依据 |
+| Epics＋stories | [史诗](../_bmad-output/planning-artifacts/epics.md)、[故事清单](../_bmad-output/planning-artifacts/stories/README.md)：4个史诗、12个故事及可检查验收条件 |
+| Project context | [项目规则](../_bmad-output/project-context.md)：技术栈版本来源及10条实现规则 |
+| Sprint status | [冲刺进度](../_bmad-output/implementation-artifacts/sprint-status.yaml)：全部史诗和故事为done，开发阶段流转保存在Git历史中 |
+| 源码＋测试 | [后端](../backend/)、[前端](../frontend/)、[证据](../evidence/README.md)：D接受版本的整合结果为后端160通过／7跳过、前端120通过，双端构建及隔离MySQL链路通过；这是历史执行结果，不代表本轮重测 |
+| Decision log | [人机决策日志](../decision-log.md)：27条记录，D对应D-016～020；人工取舍与验证按各条原文及证据核对 |
+| Retrospective | [复盘](../retrospective.md)：D的US-11／US-12为实验A主报告；A的US-02／US-03为独立补充案例，两份指标分别保留 |
+| README＋演示 | [项目说明](../README.md)、[演示录屏](../demo/演示视频.mp4) |
 
-| 产物 | 当前文件位置 | 硬性要求核对 | 缺口 | 建议负责方 |
-| --- | --- | --- | --- | --- |
-| Product brief | `_bmad-output/planning-artifacts/product-brief.md` | 问题、用户、成功度量、非目标齐备 | 没有本轮发现的内容硬缺口；最终提交统一核查 | 全组产品材料维护者 |
-| PRD | 同目录`PRD.md` | FR-01～12、4条可测NFR、范围外齐备 | 文档齐备不等于NFR都已实证，见上方NFR覆盖表 | 全组；各NFR相关成员 |
-| Architecture | 同目录`architecture.md` | 6条ADR，每条有备选与否决理由 | 不是6次人工否决的自动证据；规则及实现证据按来源区分 | 全组架构维护者 |
-| Epics + stories | 同目录`epics.md`、`stories/` | 4个Epic、12故事；已拆开混合场景并明确状态码、分页、时间和统计断言；D的验收到实际测试可追溯 | A/B/C逐条最终验收/测试对应由所属成员复核，本轮不替代验收 | A/B/C各自负责；D追溯已补齐 |
-| Project context | `_bmad-output/project-context.md` | 已按POM、前端锁文件和Compose补齐版本来源；10条具体实现规则齐备 | X/Y原始轨迹不全，不可据静态规则表宣称全过程合规 | 全组 |
-| Sprint status | `_bmad-output/implementation-artifacts/sprint-status.yaml` | 已有BMAD格式校验记录；本次补齐A三故事为review，D三故事/Epic4仍为done | A依据实现/自测记录补为review，待人工确认；B仍review、Epic3仍in-progress由所属成员核对；历史已有3次该文件提交，本地更新尚未提交 | A/B/C确认自身接受状态；集成人员负责真实提交 |
-| 源码 + 测试 | `backend/`、`frontend/`、`evidence/` | D已接受，整合160后端通过/7跳过、120前端通过、双构建及MySQL链路通过 | NFR-01完整并发原始证据、NFR-03性能、NFR-04非编写者复现仍不足 | 并发以C主导B/D配合；性能B主导；复现全组交叉安排 |
-| Decision log | 根`decision-log.md` | 20条，满足≥15数量 | ≥5真实否决/实质修改须逐条核实原始依据，不能只数措辞；D-014/015等自述原文缺失。D-017～020已按明确选择补记；本次新增独立追溯表，保留D-001～016原文；缺少原话的记录由当事人核实 | 各记录当事人核对；未入选候选继续保留 |
-| Retrospective | 根`retrospective.md`、`evidence/experiment-a/` | 五指标口径、结果/未知、阶段、局限及条件性结论已整理；B取消 | 每组已识别1条连续开发链；会话数已补齐为每组2次；历史扩展版本、规划耗时及完整历史违规总数仍有证据限制；证据在Git可见目录但尚未入提交 | D整理实验；全组补各自复盘 |
-| README + 演示录屏 | 根`README.md`；当前纳入检查目录未找到录屏交付 | README已补十项产物入口、A/B/C/D分工、工具声明与准确的Compose配置步骤 | 完整团队AI工具/模型版本声明不齐；非编写者实际照文档复现未确认；10分钟录屏与最终GitHub链接待全组安排 | 组长协调录屏、提交；各人提供真实AI使用信息 |
+## 验证范围与已知边界
 
-`sprint-status.yaml`此前已补generated/project。本次依据A交接与验证说明补上遗漏的A三故事（review），并注明依据；不倒填过去状态，不将A标为done，B/C既有状态保留。Git历史只读核查到该状态文件已有2026-11-04、11-15、11-23三次提交，本轮未提交，不能把文件哈希或本地快照称为Git提交。
+功能完成状态与专项测试覆盖范围分别记录。以下内容说明现有证据能够支持的结论，不改变已接受故事的done状态。
 
-## 尚未完成的团队工作与已知边界
+课件要求每条NFR有测试证据；下列具体测试规模、性能阈值和干净环境复现条件来自本项目[PRD第7节](../_bmad-output/planning-artifacts/PRD.md#7-非功能需求)。它们不是三份额外的课程必交文件，可通过测试报告、原始输出和实际复现记录共同证明。
 
-- A/B/C各自故事与人工接受仍由所属成员核对；A条目已按现有自测材料补为review，不代替其人工接受。C对D的团队交叉检查尚缺明确完成记录，自动复审及本人的接受不代替C签认。
-- C主导预约完整并发证据，B主导设备性能报告；非编写者独立初始化和完整流程由全组交叉安排。D提供已有联调证据，不承接所有全组缺口。
-- 其他成员AI使用信息、决策原始依据、录屏、最终仓库发布和提交由全组分工；实验B、每周汇报不补做。
-- 既有非阻塞边界仍保留：超大JavaScript数字ID处理、部分锁竞争交错未专项验证、辅助工具曾以form类型请求触发现有公共错误映射500。有效JSON请求的权限验证已有记录；本轮不改A公共处理、不改变业务规则或扩展测试。
-- 契约01重复审批措辞已依据FR-09、D-011、`ReservationReviewTransactionService`及既有测试统一：同动作200且不重写审计字段，跨动作／取消／过期409。本次仅修正文档，未改变审批实现。
+- **NFR-01并发一致性：** [新增真实MySQL报告](../evidence/nfr/README.md)已补10独立连接×20轮、HTTP抢占、60轮审批／取消／过期竞争、终态及锁后时间校验，均通过并留存逐轮输出。D历史使用记录专项仍单独保留。
+- **NFR-03设备性能：** [本机测量](../evidence/nfr/performance.json)按100设备／1000预约、各10次预热及100次采样执行；列表p95为7.4759ms、可用性6.7174ms，均通过500ms目标。
+- **NFR-04可复现交付：** 已补[干净副本README启动及自动HTTP业务链路](../evidence/nfr/README.md#4-nfr-04自动化复现及真人确认)；[徐思颖已确认登录及D使用链路](../evidence/nfr/human-reproduction.md)。自动初始化、完整HTTP链路与人工检查分别留存；注册、设备创建、预约提交与审批未另作人工确认。
+- **交接核对：** C已在[C交接](C-module-handoff.md#4-cd-接口交接与事后核对)记录对D的数据、权限及锁顺序静态核对；D联合接受记录保留实际业务流程反馈。静态核对与专项并发测试分别理解。
+- **决策与实验：** 27条日志达到数量要求；真实否决／实质修改应按具体建议、人工判断及改动依据判定。历史消息轮号、规划耗时和部分实验指标没有完整记录的，继续按复盘中的可观察范围解释。
+- **既有技术边界：** 超大JavaScript数字ID、部分锁竞争交错及非JSON请求的公共错误映射保留历史说明。本次补充仅新增NFR测试与隔离脚本，未修改业务规则；范围与结果见[专项报告](../evidence/nfr/README.md)。
 
-A历史工具版本及模型信息待本人提供；C历史模型版本未留存，README原指向的`chat.md`未在当前提交目录找到，需补齐关键会话或正确路径。20条决策已达到数量要求，但“至少5次真实否决或实质修改”须按实际建议、人工取舍和改动依据核对；D-014/015明确缺少原始对话，不能只根据标题计满。第36页还要求触发轮次，未留存的准确轮号保持未知，不倒造。
+历史规格、首次评审、失败日志、原始会话及接受原话保留当时状态。当前交付状态以故事清单和冲刺进度为准；密钥、运行数据库、依赖缓存及完整实验副本不进入交付目录。
 
-历史规格、首次评审、失败日志、原始会话和接受原话不变；当前状态以本说明、故事及sprint为准。公开证据仅链接必要材料，不包含密码、运行数据库、依赖缓存或完整实验副本。本地完成不等于已提交GitHub。
+## A补充材料与团队声明
 
+A的历史规划、测试追溯、会话及实验材料见[A材料入口](member-a/README.md)，不覆盖D已接受的实现与实验结果。A与D分别独立完成实验A，D为主报告，A为补充案例。
 
-## A补充材料纳入后的交接更新
-
-A的新增材料已按[A入口](member-a/README.md)纳入，保留本说明中的D已接受状态与原始测试结果。A局部需求、ADR、故事及T01～T11追溯已能查阅；其精确模型与早期会话仍有留存限制，不能全部视为已补齐。
-
-本次没有执行D→A或A→B人工交叉检查，没有把A实验副本修复应用到主程序，也没有替成员确认主项目故事done。B性能、C并发和非编写者独立复现待办保持。A的公共请求及严格类型发现另列于A入口，留待相关成员判断，不改变当前D接受结果。
+四位成员的实际工具、模型与关键会话入口集中在[README的AI使用声明](../README.md#7-ai使用声明)。

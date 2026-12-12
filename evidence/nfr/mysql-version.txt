@@ -1,0 +1,1 @@
+C:\Users\xsy\Documents\Codex\2026-11-03\github-c-users-xsy-desktop-bmad\outputs\BMAD-Lab-Booking\.local\tools\mysql\mysql-8.4.13-winx64\bin\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)

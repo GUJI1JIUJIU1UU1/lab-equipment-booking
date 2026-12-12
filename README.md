@@ -22,7 +22,9 @@
 | 1 | 王叶婷 | 史诗E1（US-01～03） | 完成史诗E1、实验A |
 | 2 | 李怡涵 | 史诗E2（US-04～06） | 完成史诗E2、演示视频录制 |
 | 3 | 郭婷婷 | 史诗E3（US-07～09） | 完成史诗E3、并发控制 |
-| 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A |
+| 4 | 徐思颖 | 史诗E4（US-10～12） | 完成史诗E4、实验A，补齐非功能验证材料并完成使用链路人工验收 |
+
+王叶婷和徐思颖均自发开展了实验A，实际开发过程中分别独立完成，并未共同实施同一份实验。两份结果均已保存供检查，其中以D的US-11／US-12对照实验为[主报告](retrospective.md)，A的US-02／US-03作为[补充案例](docs/member-a/README.md)保留。
 
 详细验收条件见[故事清单](_bmad-output/planning-artifacts/stories/README.md)，模块边界见[共同开发约定](docs/contracts/01-四模块范围与共同开发约定.md)，完整接口见[接口与数据字典](docs/contracts/02-接口与数据字典.md)及[OpenAPI](docs/contracts/openapi.json)。
 
@@ -105,6 +107,7 @@ npm run dev
 
 ```powershell
 $env:US10_MYSQL_ENABLED='false'
+$env:NFR_MYSQL_ENABLED='false'
 $env:TZ='UTC'
 mvn -f backend/pom.xml '-Dspring.profiles.active=test' test
 npm --prefix frontend ci
@@ -112,7 +115,9 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-自动化测试覆盖账号、设备、预约和使用管理。真实MySQL专项、浏览器验收及非功能需求的覆盖范围，以[验证证据](evidence/README.md)和各模块交接为准，不能以H2通过代替所有数据库验证。
+自动化测试覆盖账号、设备、预约和使用管理。[非功能专项报告](evidence/nfr/README.md)提供真实MySQL并发、设备性能、干净副本启动及完整HTTP流程证据，并附重跑方法。真实MySQL专项、浏览器验收及非功能需求的覆盖范围，以[验证证据](evidence/README.md)和各模块交接为准，不能以H2通过代替所有数据库验证。
+
+NFR-04允许任一组员（含开发成员）在干净项目目录、独立空数据库中按本README复现，完成初始化、启动和完整业务流程后，记录执行人、项目版本及实际结果；具体步骤见[复现说明](evidence/nfr/README.md#4-nfr-04自动化复现及真人确认)。已确认的登录及使用链路页面操作见[徐思颖的验收记录](evidence/nfr/human-reproduction.md)，自动化验证与人工操作范围分别注明。
 
 | 模块 | 交接与验证入口 |
 | --- | --- |
@@ -163,8 +168,7 @@ BMAD-Team-Project/
 ├─ evidence/                        关键会话、评审、测试及验收证据
 ├─ scripts/                         后端启动、HTTP冒烟及历史修复脚本
 ├─ third-party/                     BMAD许可文件
-├─ demo/                            演示材料预留目录
-├─ src/、tests/                     初期预留目录
+├─ demo/演示视频.mp4                 系统演示录屏（Git LFS）
 ├─ compose.yaml                     可选MySQL开发环境
 ├─ .env.example                     本地配置模板
 └─ .gitignore                       忽略密钥、缓存和构建产物
@@ -203,6 +207,8 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 
 ## 8. 课程交付物与演示
 
+Word格式说明见[README.docx](README.docx)，内容与本README同步。
+
 | 产物 | 入口 |
 | --- | --- |
 | 1. 产品简报 | [product-brief.md](_bmad-output/planning-artifacts/product-brief.md) |
@@ -210,10 +216,12 @@ AI参与需求分析、方案讨论、代码与测试编写、评审修正及文
 | 3. 架构及ADR | [architecture.md](_bmad-output/planning-artifacts/architecture.md) |
 | 4. 史诗与故事 | [epics.md](_bmad-output/planning-artifacts/epics.md)、[故事清单](_bmad-output/planning-artifacts/stories/README.md) |
 | 5. 项目规则与版本 | [project-context.md](_bmad-output/project-context.md) |
-| 6. 冲刺进度 | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)；过程以实际Git历史为准 |
+| 6. 冲刺进度 | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)；4个史诗、12个故事均已完成，状态流转见Git历史 |
 | 7. 源码与测试 | [backend](backend/)、[frontend](frontend/)、[验证证据](evidence/README.md) |
 | 8. 人机决策 | [decision-log.md](decision-log.md) |
 | 9. 复盘与实验A | [retrospective.md](retrospective.md) |
-| 10. 使用说明与演示 | 本README；10分钟演示录屏链接待补充 |
+| 10. 使用说明与演示 | 本README；[演示录屏](demo/演示视频.mp4) |
 
-**实验A评分入口：**[主报告](retrospective.md)采用D的US-11／US-12对照实验；A的US-02／US-03作为[补充案例](docs/member-a/README.md)保留，不合并统计。
+视频使用Git LFS存储；若GitHub页面不支持直接播放，可点击下载后观看。本地克隆时若跳过了LFS文件下载，在仓库根目录执行 `git lfs pull` 后即可播放。
+
+交付状态以当前故事清单和冲刺进度为准；历史会话、阶段评审及测试日志保留当时状态，用于查看从开发、修正到完成的过程。
